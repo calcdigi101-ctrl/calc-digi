@@ -43,9 +43,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     add(`${SITE_URL}${calc.href}`, calcDate, "monthly", 0.8);
   }
 
-  // 5. Blog Articles
+  // 5. Blog Articles (exclude consolidated/redirected duplicate slugs)
+  const REDIRECTED_BLOG_SLUGS = new Set([
+    "how-much-house-can-i-afford",
+    "how-much-house-can-you-afford-2025",
+    "2025-federal-tax-brackets",
+  ]);
   const articles = await getArticles();
   for (const a of articles) {
+    if (REDIRECTED_BLOG_SLUGS.has(a.slug)) continue;
     add(`${SITE_URL}/pages/blog/${a.slug}`, new Date(a.updated_at), "monthly", 0.7);
   }
 
