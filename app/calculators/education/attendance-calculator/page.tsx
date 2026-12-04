@@ -6,25 +6,24 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { AttendanceRateImpactThresholdChart } from "@/components/flagship/education/editorial-charts";
 
 const PATH = "/calculators/education/attendance-calculator";
-const TITLE = "Attendance Calculator: Class Percentage and Bunk Planner | CalcDigi";
+const TITLE = "Attendance & Bunk Calculator (75% Rule)";
+const FULL_TITLE = "Attendance & Bunk Calculator (75% Rule) | CalcDigi";
 const DESCRIPTION =
-  "Free attendance calculator. Calculate your current class attendance percentage, check how many classes you need for 75%, and see how many classes you can safely miss.";
+  "Calculate current class attendance percentage and see exact classes to attend or safely miss to maintain your 75% or 85% requirement.";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: TITLE,
-  },
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     type: "website",
     url: PATH,
     siteName: "CalcDigi",
     images: [{ url: "https://www.calcdigi.com/og-image.png", width: 1200, height: 630, alt: "Attendance Calculator - CalcDigi" }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, creator: "@CalcDigi", site: "@CalcDigi" },
+  twitter: { card: "summary_large_image", title: FULL_TITLE, description: DESCRIPTION, creator: "@CalcDigi", site: "@CalcDigi" },
 };
 
 const BUNK_REFERENCE_ROWS = [
@@ -82,6 +81,7 @@ export default function AttendanceCalculatorPage() {
       related={RELATED_CALCULATORS}
       faq={FAQ_ITEMS}
       dateModifiedOverride="2026-11-23"
+      showEmbedBox={true}
       exactFaq={true}
       article={
         <>

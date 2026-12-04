@@ -66,34 +66,6 @@ export function CalculatorPage({
             ))}
           </ol>
         </nav>
-        {/* Printable Official Invoice Header */}
-        <div className="fx-print-invoice-header hidden print:block mb-6 border-b-2 border-slate-900 pb-4">
-          <div className="flex items-start justify-between">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl font-black tracking-tight text-slate-900" style={{ letterSpacing: "-0.03em" }}>
-                  CalcDigi
-                </span>
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
-              </div>
-              <p className="text-xs text-slate-600 font-medium mt-0.5">
-                www.calcdigi.com • High-Precision Digital Calculation Engine
-              </p>
-            </div>
-            <div className="text-right">
-              <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-900 rounded border border-slate-300">
-                Official Calculation Summary
-              </span>
-              <p className="text-[11px] text-slate-500 mt-1 font-mono">
-                Document Ref: CD-{title.replace(/[^a-zA-Z0-9]/g, "").slice(0, 8).toUpperCase()}
-              </p>
-            </div>
-          </div>
-          <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
-            <div className="text-xl font-bold text-slate-900">{title}</div>
-            <span className="text-xs text-slate-600 font-medium">Verified Result Sheet</span>
-          </div>
-        </div>
 
         <div className="fx-no-print">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white break-words" style={{ fontFamily: "var(--font-sans)" }}>
@@ -155,6 +127,35 @@ export function CalculatorPage({
             </div>
           </div>
         ) : null}
+
+        {/* Printable Official Invoice Header (positioned below content in DOM so crawlers index H1 immediately) */}
+        <div className="fx-print-invoice-header hidden print:block mb-6 border-b-2 border-slate-900 pb-4">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl font-black tracking-tight text-slate-900" style={{ letterSpacing: "-0.03em" }}>
+                  CalcDigi
+                </span>
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+              </div>
+              <p className="text-xs text-slate-600 font-medium mt-0.5">
+                www.calcdigi.com • High-Precision Digital Calculation Engine
+              </p>
+            </div>
+            <div className="text-right">
+              <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-900 rounded border border-slate-300">
+                Official Calculation Summary
+              </span>
+              <p className="text-[11px] text-slate-500 mt-1 font-mono">
+                Document Ref: CD-{title.replace(/[^a-zA-Z0-9]/g, "").slice(0, 8).toUpperCase()}
+              </p>
+            </div>
+          </div>
+          <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+            <div className="text-xl font-bold text-slate-900">{title}</div>
+            <span className="text-xs text-slate-600 font-medium">Verified Result Sheet</span>
+          </div>
+        </div>
 
         {/* Printable Official Invoice Footer */}
         <div className="fx-print-invoice-footer hidden print:block mt-8 pt-4 border-t border-slate-300 text-center text-xs text-slate-500">

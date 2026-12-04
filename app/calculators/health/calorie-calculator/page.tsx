@@ -7,16 +7,17 @@ import { CalcPage } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 
 const PATH = "/calculators/health/calorie-calculator";
-const TITLE = "Calorie Calculator: Daily Intake for Fat Loss & Muscle";
+const TITLE = "Calorie Calculator: Daily Fat Loss & TDEE";
+const FULL_TITLE = "Calorie Calculator: Daily Fat Loss & TDEE | CalcDigi";
 const DESCRIPTION =
-  "Free daily calorie calculator. Calculate your exact maintenance, fat loss, and muscle gain calories using clinically validated Mifflin-St Jeor and TDEE formulas.";
+  "Calculate daily maintenance, fat loss, and muscle gain calories using clinically validated Mifflin-St Jeor and TDEE formulas.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     type: "website",
     url: PATH,
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     creator: "@CalcDigi",
     site: "@CalcDigi",

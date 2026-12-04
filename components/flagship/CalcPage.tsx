@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { CalculatorPage, Editorial, Faq, JsonLd, RelatedLinks } from "./shell";
+import { EmbedWidgetBox } from "./EmbedWidgetBox";
 import { SITE_URL } from "@/lib/site";
 import { MATH_SOLVERS, type MathSolverConfig } from "@/lib/mathSolvers";
 import { getCompleteCalculatorFaqs } from "@/lib/calcFaqs";
@@ -30,6 +31,7 @@ export function CalcPage({
   howToNameOverride,
   exactFaq = false,
   hideEmbedAttribution,
+  showEmbedBox = false,
   faqTitle,
   children,
 }: {
@@ -54,6 +56,7 @@ export function CalcPage({
   howToNameOverride?: string;
   exactFaq?: boolean;
   hideEmbedAttribution?: boolean;
+  showEmbedBox?: boolean;
   faqTitle?: string;
   children: ReactNode;
 }) {
@@ -261,6 +264,7 @@ export function CalcPage({
         <Suspense fallback={<div className="mt-6 h-[520px] rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />}>
           {children}
         </Suspense>
+        {showEmbedBox ? <EmbedWidgetBox title={breadcrumbLabel || title} slug={path} /> : null}
         {siblingCalculators.length ? (
           <section className="fx-no-print mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-4 flex items-center justify-between">

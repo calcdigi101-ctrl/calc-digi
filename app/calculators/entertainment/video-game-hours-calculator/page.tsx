@@ -6,9 +6,10 @@ import { VideoGameCostPerHourValueChart } from "@/components/flagship/entertainm
 
 const PATH = "/calculators/entertainment/video-game-hours-calculator";
 const CANONICAL_URL = "https://www.calcdigi.com/calculators/entertainment/video-game-hours-calculator";
-const TITLE = "Video Game Hours Calculator: Estimate Time to Beat Backlog";
+const TITLE = "Video Game Backlog Hours Calculator";
+const FULL_TITLE = "Video Game Backlog Hours Calculator | CalcDigi";
 const DESCRIPTION =
-  "Calculate how long it takes to clear your video game backlog based on daily playtime, game length categories, and completionist goals.";
+  "Calculate how many days and hours it takes to finish your video game backlog based on daily playtime, story length, and completionist goals.";
 const INTRO =
   "Calculate how long it takes to clear your video game backlog queue and determine the cost per hour of entertainment value across Main Story, Side Quests, and 100% Completionist playthroughs.";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: CANONICAL_URL },
   openGraph: {
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     type: "website",
     url: CANONICAL_URL,
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     images: ["https://www.calcdigi.com/og/video-game-hours-calculator.png"],
     creator: "@CalcDigi",

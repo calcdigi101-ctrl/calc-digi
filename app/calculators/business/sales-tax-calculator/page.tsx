@@ -5,9 +5,10 @@ import { CalcPage } from "@/components/flagship/CalcPage";
 import { DataTable } from "@/components/flagship/shell";
 
 const PATH = "/calculators/business/sales-tax-calculator";
-const TITLE = "Sales Tax Calculator: Add or Reverse Tax (US) | CalcDigi";
+const TITLE = "Sales Tax Calculator: 2026 US Rates & Reverse";
+const FULL_TITLE = "Sales Tax Calculator: 2026 US Rates & Reverse | CalcDigi";
 const DESCRIPTION =
-  "Free sales tax calculator. Calculate total sales tax, final checkout price, or reverse pre-tax cost from receipts using current US state and local tax rates.";
+  "Calculate US state sales tax, final checkout totals, or reverse pre-tax price from receipts using 2026 state and local tax rates.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -16,8 +17,8 @@ export const metadata: Metadata = {
     canonical: "https://www.calcdigi.com/calculators/business/sales-tax-calculator",
   },
   openGraph: {
-    title: TITLE,
-    description: "Calculate sales tax, total price, or pre-tax amount from receipt totals instantly with US state and local rates.",
+    title: FULL_TITLE,
+    description: DESCRIPTION,
     url: "https://www.calcdigi.com/calculators/business/sales-tax-calculator",
     type: "website",
   },
@@ -111,6 +112,7 @@ export default function SalesTaxCalculatorPage() {
         description={DESCRIPTION}
         appCategory="BusinessApplication"
         dateModifiedOverride="2026-11-25"
+        showEmbedBox={true}
         exactFaq={true}
         faqTitle="Frequently Asked Questions About Sales Tax Calculations"
         faq={FAQ_ITEMS}
