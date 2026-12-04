@@ -47,6 +47,14 @@ const nextConfig: NextConfig = {
       // Legacy / broken link fallbacks
       { source: "/calculators/conversion/length-converter", destination: "/calculators/measurements/length-converter", permanent: true },
       { source: "/calculators/health/protein-calculator", destination: "/calculators/health/protein-intake-calculator", permanent: true },
+      // Moved calculator 404 recovery redirects (all destinations verified HTTP 200)
+      { source: "/calculators/engineering/ohms-law-calculator", destination: "/calculators/electronics/ohms-law-calculator", permanent: true },
+      { source: "/calculators/finance/discount-calculator", destination: "/calculators/business/discount-calculator", permanent: true },
+      { source: "/calculators/finance/tip-calculator", destination: "/calculators/food/tip-calculator", permanent: true },
+      { source: "/calculators/engineering/torque-calculator", destination: "/calculators/physics/torque-calculator", permanent: true },
+      { source: "/calculators/everyday/pace-calculator", destination: "/calculators/health/pace-calculator", permanent: true },
+      { source: "/calculators/time/exact-age-calculator", destination: "/calculators/datetime/age-calculator", permanent: true },
+      { source: "/calculators/engineering/heat-loss-calculator", destination: "/calculators/engineering/heat-transfer-calculator", permanent: true },
     ];
   },
 };
