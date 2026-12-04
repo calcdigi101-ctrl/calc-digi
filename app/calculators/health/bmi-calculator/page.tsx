@@ -8,16 +8,17 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { WHO_CLASSES } from "@/lib/bmi";
 
 const PATH = "/calculators/health/bmi-calculator";
-const TITLE = "BMI Calculator: Free Adult Body Mass Index and Weight Chart";
+const TITLE = "BMI Calculator: Adult Index & Chart";
+const FULL_TITLE = "BMI Calculator: Adult Index & Chart | CalcDigi";
 const DESCRIPTION =
-  "Calculate your Body Mass Index (BMI) instantly using standard or metric units. Includes official WHO weight categories and healthy ranges.";
+  "Calculate your Body Mass Index (BMI) instantly using US or metric units. Includes official WHO healthy weight ranges and category chart.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     type: "website",
     url: PATH,
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     creator: "@CalcDigi",
     site: "@CalcDigi",
@@ -108,6 +109,7 @@ export default function BmiCalculatorPage() {
       title="BMI Calculator"
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      showEmbedBox={true}
       mathExpression="\text{BMI} = \frac{\text{mass (kg)}}{[\text{height (m)}]^2}"
       related={RELATED}
       faq={FAQ_ITEMS}

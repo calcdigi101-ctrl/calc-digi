@@ -6,18 +6,17 @@ import { CalcPage } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 
 const PATH = "/calculators/math/percentage-calculator";
-const TITLE = "Percentage Calculator: Calculate Percent, Increase and Difference | CalcDigi";
+const TITLE = "Percentage Calculator: Percent & Change";
+const FULL_TITLE = "Percentage Calculator: Percent & Change | CalcDigi";
 const DESCRIPTION =
-  "Free online percentage calculator. Quickly calculate the percentage of a number, percentage increase or decrease, and common discounts with simple formulas.";
+  "Free online percentage calculator. Instantly find percent of a number, percentage increase or decrease, and reverse discounts with steps.";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: TITLE,
-  },
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     type: "website",
     url: PATH,
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     creator: "@CalcDigi",
     site: "@CalcDigi",

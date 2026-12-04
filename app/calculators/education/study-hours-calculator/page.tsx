@@ -7,17 +7,18 @@ import { CarnegieStudyHoursAllocationChart } from "@/components/flagship/educati
 
 const PATH = "/calculators/education/study-hours-calculator";
 const CANONICAL_URL = "https://www.calcdigi.com/calculators/education/study-hours-calculator";
-const TITLE = "Study Hours Calculator: Carnegie 2:1 Rule and Weekly Schedule";
-const FULL_TITLE = "Study Hours Calculator: Carnegie 2:1 Rule and Weekly Schedule | CalcDigi";
+const TITLE = "Study Hours Calculator: Carnegie 2:1 Rule";
+const FULL_TITLE = "Study Hours Calculator: Carnegie 2:1 Rule | CalcDigi";
+const H1_TITLE = "Study Hours Calculator: Carnegie 2:1 Rule and Weekly Schedule";
 const DESCRIPTION =
-  "Calculate required college study time with the Carnegie 2:1 rule. Includes 12, 15, and 18 credit hour workload tables, STEM multipliers, and a weekly schedule planner.";
+  "Calculate weekly college study hours with the Carnegie 2:1 rule. Includes 12, 15, and 18 credit hour workload tables and difficulty planning.";
 
 export const metadata: Metadata = {
-  title: { absolute: FULL_TITLE },
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: CANONICAL_URL },
   openGraph: {
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     type: "website",
     url: CANONICAL_URL,
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     images: ["https://www.calcdigi.com/og/study-hours-calculator.png"],
     creator: "@CalcDigi",
@@ -94,13 +95,15 @@ export default function StudyHoursCalculatorPage() {
       path={PATH}
       intro={DESCRIPTION}
       category={{ href: "/pages/education", label: "Education and School" }}
-      title={TITLE}
+      title={H1_TITLE}
+      breadcrumbLabel="Study Hours Calculator"
       description={DESCRIPTION}
       appCategory="EducationalApplication"
       related={RELATED_CALCULATORS}
       faq={FAQ_ITEMS}
       exactFaq={true}
-      howToNameOverride={TITLE}
+      showEmbedBox={true}
+      howToNameOverride={H1_TITLE}
       authorOverride={{
         "@type": "Person",
         name: "CalcDigi Academic Team",

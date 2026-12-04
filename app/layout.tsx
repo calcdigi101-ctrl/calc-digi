@@ -11,22 +11,22 @@ import "./flagship.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.calcdigi.com"),
   title: {
-    default: "Calc Digi: 330+ Free Online Calculators (Fast & Ad-Free)",
+    default: "Calc Digi: Free Online Calculator & 330+ Tools | CalcDigi",
     template: "%s | CalcDigi",
   },
-  description: "Free online calculation suite with 330+ tools for finance, math, health, science, and daily precision. Instant, private, and ad-free.",
+  description: "Calc Digi (CalcDigi) offers a free online calculator and 330+ tools for finance, math, study hours, and health. Instant answers, zero ads.",
   openGraph: {
-    title: "Calc Digi: 330+ Free Online Calculators (Fast & Ad-Free)",
-    description: "Free online calculation suite with 330+ tools for finance, math, health, science, and daily precision. Instant, private, and ad-free.",
+    title: "Calc Digi: Free Online Calculator & 330+ Tools | CalcDigi",
+    description: "Calc Digi (CalcDigi) offers a free online calculator and 330+ tools for finance, math, study hours, and health. Instant answers, zero ads.",
     type: "website",
     url: "https://www.calcdigi.com",
     siteName: "CalcDigi",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CalcDigi: Free Online Calculators" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Calc Digi (CalcDigi): Free Online Calculators" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Calc Digi: 330+ Free Online Calculators (Fast & Ad-Free)",
-    description: "Free online calculation suite with 330+ tools for finance, math, health, science, and daily precision. Instant, private, and ad-free.",
+    title: "Calc Digi: Free Online Calculator & 330+ Tools | CalcDigi",
+    description: "Calc Digi (CalcDigi) offers a free online calculator and 330+ tools for finance, math, study hours, and health. Instant answers, zero ads.",
     images: ["/og-image.png"],
   },
   verification: {
@@ -43,7 +43,7 @@ const ASSET_VERSION = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 10) ?? "dev";
 
 // Runs before first paint: marks JS as available (scroll-reveal only hides
 // content when it can be revealed again) and applies the saved theme.
-const HEAD_SCRIPT = "document.documentElement.classList.add('js');try{if(new URLSearchParams(location.search).get('embed')==='true'||window.self!==window.top){document.documentElement.classList.add('is-embedded')}}catch(e){}";
+const HEAD_SCRIPT = "document.documentElement.classList.add('js');try{const e=new URLSearchParams(location.search).get('embed');if(e==='true'||e==='1'||window.self!==window.top){document.documentElement.classList.add('is-embedded')}}catch(e){}";
 const THEME_SCRIPT = "try{if(localStorage.getItem('cd-dark')==='1')document.body.classList.add('dark')}catch(e){}";
 
 export default function RootLayout({

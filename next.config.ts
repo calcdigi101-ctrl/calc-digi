@@ -2,6 +2,19 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   trailingSlash: false,
+  async headers() {
+    return [
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: '</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap", </index.md>; rel="alternate"; type="text/markdown"',
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Deduplicated calculators (301 permanent redirects to main URLs)
@@ -21,6 +34,8 @@ const nextConfig: NextConfig = {
       { source: "/calculators/housing/mortgage-calculator", destination: "/calculators/finance/mortgage-calculator", permanent: true },
       // Year dropped from the slug so the article URL doesn't go stale.
       { source: "/pages/blog/how-much-house-can-you-afford-2025", destination: "/pages/blog/how-much-house-can-you-afford", permanent: true },
+      { source: "/pages/blog/how-much-house-can-i-afford", destination: "/pages/blog/how-much-house-can-you-afford", permanent: true },
+      { source: "/pages/blog/2025-federal-tax-brackets", destination: "/pages/blog/federal-income-tax-brackets-2026", permanent: true },
       // Category index fallbacks to canonical /pages/[category] landing pages
       { source: "/calculators/geography", destination: "/pages/geography", permanent: true },
       { source: "/calculators/baby", destination: "/pages/baby", permanent: true },

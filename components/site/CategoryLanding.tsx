@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { CATEGORIES, categoryPath, getCategory, type CategoryId } from "@/lib/calculators";
 import { CategoryInteractiveGrid } from "@/components/site/CategoryInteractiveGrid";
 import { SITE_URL } from "@/lib/site";
+import { CATEGORY_CONTENT } from "@/lib/categoryData";
 
 /** Short topic list per category; counts and names always come from lib/calculators. */
 const TOPICS: Record<CategoryId, string> = {
@@ -76,26 +77,69 @@ export function categoryMetadata(id: CategoryId): Metadata {
 /** Landing page for one calculator category, generated from the calculator data. */
 export function CategoryLanding({ id, children }: { id: CategoryId; children?: ReactNode }) {
   const { cat, count, description } = copy(id);
+  const content = CATEGORY_CONTENT[id];
   const [first, ...rest] = cat.label.split(" ");
   const url = `${SITE_URL}${categoryPath(id)}`;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: `${cat.label} Calculators`, item: url },
+
+  const graph: object[] = [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: `${cat.label} Calculators`, item: url },
+      ],
+    },
+    {
+      "@type": "CollectionPage",
+      name: `${cat.label} Calculators`,
+      description,
+      url,
+      datePublished: "2026-01-01",
+      dateModified: "2026-11-03",
+      author: {
+        "@type": "Organization",
+        name: "CalcDigi Editorial Team",
+        url: `${SITE_URL}/pages/about`,
+        sameAs: [
+          "https://x.com/CalcDigi",
+          "https://www.linkedin.com/in/calc-digi-b684a6449/",
         ],
       },
-      {
-        "@type": "CollectionPage",
-        name: `${cat.label} Calculators`,
-        description,
-        url,
-        hasPart: cat.calculators.map((c) => ({ "@type": "WebApplication", name: c.name, url: `${SITE_URL}${c.href}` })),
+      publisher: {
+        "@type": "Organization",
+        name: "CalcDigi",
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/og-image.png`,
       },
-    ],
+      hasPart: cat.calculators.map((c) => ({ "@type": "WebApplication", name: c.name, url: `${SITE_URL}${c.href}` })),
+    },
+  ];
+
+  if (content?.faqs?.length) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      inLanguage: "en-US",
+      dateModified: "2026-11-03",
+      publisher: {
+        "@type": "Organization",
+        name: "CalcDigi",
+        url: `${SITE_URL}/`,
+      },
+      mainEntity: content.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.a,
+        },
+      })),
+    });
+  }
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": graph,
   };
 
   return (
@@ -112,7 +156,7 @@ export function CategoryLanding({ id, children }: { id: CategoryId; children?: R
             {cat.emoji} {count} Free Calculators · No Sign-Up
           </div>
           <h1>
-            {first} {rest.join(" ")}
+            {first} {rest.join(" ")}{" "}
             <br />
             <em>Calculators</em>
           </h1>
@@ -154,6 +198,76 @@ export function CategoryLanding({ id, children }: { id: CategoryId; children?: R
           />
         </div>
       </section>
+
+      {content ? (
+        <section className="section bg-slate-50/70 dark:bg-slate-900/50 border-t border-slate-200/80 dark:border-slate-800 py-12">
+          <div className="container max-w-4xl mx-auto px-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/60 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 mb-4">
+                <span>📘</span> Verified Calculation Guide &amp; Standards
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white" style={{ fontFamily: "var(--font-sans)" }}>
+                {content.introTitle}
+              </h2>
+              <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+                {content.guideParagraphs.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
+                  Key Features &amp; Calculation Standards
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {content.keyFeatures.map((feat, i) => (
+                    <div key={i} className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        {feat.title}
+                      </div>
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {feat.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {content.faqs.length ? (
+                <div className="mt-10 pt-8 border-t border-slate-100 dark:border-slate-800">
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                      Frequently Asked Questions
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      Common questions about {cat.label.toLowerCase()} calculations, formulas, and data privacy.
+                    </p>
+                  </div>
+                  <div className="space-y-3">
+                    {content.faqs.map((faq, i) => (
+                      <details
+                        key={i}
+                        className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 transition-all [&_summary::-webkit-details-marker]:hidden"
+                      >
+                        <summary className="flex cursor-pointer items-center justify-between font-semibold text-slate-900 dark:text-white text-sm sm:text-[15px] select-none">
+                          <span>{faq.q}</span>
+                          <span className="ml-4 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180">
+                            ▼
+                          </span>
+                        </summary>
+                        <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                          {faq.a}
+                        </p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

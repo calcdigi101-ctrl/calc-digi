@@ -5,21 +5,20 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { StreamingCellularDataBitrateChart } from "@/components/flagship/entertainment/editorial-charts";
 
 const PATH = "/calculators/entertainment/spotify-listening-stats-calculator";
-const TITLE = "Spotify Data Usage and Listening Stats Calculator (MB per Hour) | CalcDigi";
+const TITLE = "Spotify Listening Stats & Data Calculator";
+const FULL_TITLE = "Spotify Listening Stats & Data Calculator | CalcDigi";
 const DESCRIPTION =
-  "Calculate how much data Spotify uses per hour and per month on mobile data or Wi-Fi. Estimate your annual listening hours, total songs streamed, and audio bandwidth free.";
+  "Calculate your Spotify listening hours, yearly song counts, and mobile data usage per hour across Normal, High, and Very High streaming.";
 const H1_TITLE = "Spotify Data Usage and Listening Time Stats Calculator";
 const INTRO =
   "Calculate how much data Spotify uses per hour and per month on mobile data or Wi-Fi. Estimate your annual listening hours, total songs streamed, and audio bandwidth free.";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: TITLE,
-  },
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     type: "website",
     url: PATH,
@@ -35,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: FULL_TITLE,
     description: DESCRIPTION,
     images: ["https://www.calcdigi.com/og-image.png"],
     creator: "@CalcDigi",

@@ -49,6 +49,7 @@ export default function Page() {
       intro="Calculate exact monthly payments, total lifetime interest, and year-by-year amortization schedules for fixed-rate installment loans. Model accelerated payoffs with custom extra monthly principal contributions."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      showEmbedBox={true}
       mathExpression="M = P \times \left[ \frac{r(1 + r)^n}{(1 + r)^n - 1} \right]"
             article={
         <>
