@@ -241,6 +241,8 @@ html.is-embedded body {
 
 html.is-embedded #site-nav,
 html.is-embedded #site-footer,
+html.is-embedded body > header,
+html.is-embedded body > footer,
 html.is-embedded #back-to-top,
 html.is-embedded [data-open-ai],
 html.is-embedded nav[aria-label="Breadcrumb"],
