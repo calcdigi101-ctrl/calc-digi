@@ -71,7 +71,7 @@ export function Footer() {
               </div>
 
               <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm">
-                CalcDigi is a privacy-first calculation platform engineered to deliver instant, high-precision results across finance, health, science, and everyday math. All algorithms are benchmarked against official IRS, WHO, and NIST standards.
+                CalcDigi (Calc Digi) is a privacy-first online calculator platform engineered to deliver instant, high-precision results across finance, health, science, and everyday math. All algorithms are benchmarked against official IRS, WHO, and NIST standards.
               </p>
 
               {/* Google / User Trust Badges: compact wrapping row on mobile */}
