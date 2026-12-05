@@ -336,6 +336,31 @@
         padding-right: 5rem;
       }
     }
+    /* Compact proportional Guides & Articles cards (matching other homepage card heights) */
+    #guides .article-card {
+      border-radius: 24px;
+      text-decoration: none !important;
+    }
+    #guides .article-card:hover {
+      text-decoration: none !important;
+    }
+    #guides .article-card-banner {
+      height: 104px;
+      padding: 16px;
+    }
+    #guides .article-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      font-size: 24px;
+    }
+    #guides .article-card-body {
+      padding: 18px 20px 10px 20px;
+    }
+    #guides .article-card-meta {
+      padding: 4px 20px 18px 20px;
+    }
+
     .trust-mask {
       mask-image: linear-gradient(to right, transparent, black 32px, black calc(100% - 32px), transparent);
       -webkit-mask-image: linear-gradient(to right, transparent, black 32px, black calc(100% - 32px), transparent);
@@ -3018,56 +3043,54 @@
   </section>
 
   <!-- ================= 9. GUIDES & ARTICLES (LEARNING CENTER) ================= -->
-  <section id="guides" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-[#070b12] relative transition-colors">
+  <section id="guides" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-[#070b12] relative transition-colors">
     <div class="max-w-6xl mx-auto">
       
-      <!-- Eyebrow Badge (Left-Aligned as in screenshot) -->
+      <!-- Eyebrow Badge -->
       <div class="flex items-center gap-1.5 text-[11px] font-bold tracking-widest uppercase text-emerald-700 dark:text-emerald-400 mb-2">
         <span>📖</span>
         <span>LEARNING CENTER</span>
       </div>
 
-      <!-- Main Heading (Left-Aligned as in screenshot) -->
+      <!-- Main Heading -->
       <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 dark:text-white tracking-tight mb-2.5">
         Guides & Articles
       </h2>
 
       <!-- Subtitle -->
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed mb-10">
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed mb-8">
         In-depth guides to help you understand your numbers and make smarter decisions.
       </p>
 
-      <!-- 3 Article Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- 3 Article Cards Grid (Proportional height matching Popular / Directory / Scenario cards) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         
         <!-- Card 1: Compound Interest -->
         <a 
           href="/pages/blog/power-of-compound-interest" 
-          class="article-card block bg-white dark:bg-slate-900 rounded-[28px] border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
+          class="article-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-emerald-500 dark:hover:border-emerald-400 transition-all flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
         >
           <div>
-            <!-- Banner Graphic Container -->
-            <div class="h-44 sm:h-48 bg-gradient-to-br from-blue-50 to-indigo-50/70 dark:from-slate-800/80 dark:to-indigo-950/40 flex items-center justify-center p-6 border-b border-slate-100 dark:border-slate-800/60">
-              <div class="w-16 h-16 rounded-2xl bg-white/90 dark:bg-slate-800/90 shadow-sm flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+            <div class="article-card-banner bg-gradient-to-br from-blue-50 to-indigo-50/70 dark:from-slate-800/80 dark:to-indigo-950/40 flex items-center justify-center border-b border-slate-100 dark:border-slate-800/60">
+              <div class="article-card-icon bg-white/90 dark:bg-slate-800/90 shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform">
                 📈
               </div>
             </div>
             
-            <!-- Article Body -->
-            <div class="p-6">
-              <div class="text-[10px] font-bold tracking-widest uppercase text-emerald-700 dark:text-emerald-400 mb-2">
+            <div class="article-card-body">
+              <div class="text-[10px] font-bold tracking-widest uppercase text-emerald-700 dark:text-emerald-400 mb-1.5">
                 FINANCE
               </div>
-              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base sm:text-lg mb-2 leading-snug group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base leading-snug mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                 The Power of Compound Interest Explained
               </h3>
-              <p class="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+              <p class="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
                 How compound interest works, why starting early matters so much, and worked examples showing how regular saving grows over time.
               </p>
             </div>
           </div>
 
-          <div class="px-6 pb-6 pt-1 text-[11px] text-slate-400 dark:text-slate-500 font-medium">
+          <div class="article-card-meta text-[11px] text-slate-400 dark:text-slate-500 font-medium">
             6 min read • Finance
           </div>
         </a>
@@ -3075,29 +3098,29 @@
         <!-- Card 2: Home Affordability -->
         <a 
           href="/pages/blog/how-much-house-can-you-afford" 
-          class="article-card block bg-white dark:bg-slate-900 rounded-[28px] border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
+          class="article-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-emerald-500 dark:hover:border-emerald-400 transition-all flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
         >
           <div>
-            <div class="h-44 sm:h-48 bg-gradient-to-br from-sky-50 to-blue-50/70 dark:from-slate-800/80 dark:to-sky-950/40 flex items-center justify-center p-6 border-b border-slate-100 dark:border-slate-800/60">
-              <div class="w-16 h-16 rounded-2xl bg-white/90 dark:bg-slate-800/90 shadow-sm flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+            <div class="article-card-banner bg-gradient-to-br from-sky-50 to-blue-50/70 dark:from-slate-800/80 dark:to-sky-950/40 flex items-center justify-center border-b border-slate-100 dark:border-slate-800/60">
+              <div class="article-card-icon bg-white/90 dark:bg-slate-800/90 shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform">
                 🏡
               </div>
             </div>
 
-            <div class="p-6">
-              <div class="text-[10px] font-bold tracking-widest uppercase text-emerald-700 dark:text-emerald-400 mb-2">
+            <div class="article-card-body">
+              <div class="text-[10px] font-bold tracking-widest uppercase text-emerald-700 dark:text-emerald-400 mb-1.5">
                 FINANCE
               </div>
-              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base sm:text-lg mb-2 leading-snug group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base leading-snug mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                 How Much House Can I Afford in 2026?
               </h3>
-              <p class="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+              <p class="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
                 Use the 28/36 rule, your down payment and today's mortgage rates to estimate a safe home-buying budget for your income and debts.
               </p>
             </div>
           </div>
 
-          <div class="px-6 pb-6 pt-1 text-[11px] text-slate-400 dark:text-slate-500 font-medium">
+          <div class="article-card-meta text-[11px] text-slate-400 dark:text-slate-500 font-medium">
             7 min read • Finance
           </div>
         </a>
@@ -3105,37 +3128,37 @@
         <!-- Card 3: Healthy BMI -->
         <a 
           href="/pages/blog/healthy-bmi-for-adults" 
-          class="article-card block bg-white dark:bg-slate-900 rounded-[28px] border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
+          class="article-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-emerald-500 dark:hover:border-emerald-400 transition-all flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
         >
           <div>
-            <div class="h-44 sm:h-48 bg-gradient-to-br from-teal-50 to-emerald-50/70 dark:from-slate-800/80 dark:to-teal-950/40 flex items-center justify-center p-6 border-b border-slate-100 dark:border-slate-800/60">
-              <div class="w-16 h-16 rounded-2xl bg-white/90 dark:bg-slate-800/90 shadow-sm flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+            <div class="article-card-banner bg-gradient-to-br from-teal-50 to-emerald-50/70 dark:from-slate-800/80 dark:to-teal-950/40 flex items-center justify-center border-b border-slate-100 dark:border-slate-800/60">
+              <div class="article-card-icon bg-white/90 dark:bg-slate-800/90 shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform">
                 📊
               </div>
             </div>
 
-            <div class="p-6">
-              <div class="text-[10px] font-bold tracking-widest uppercase text-emerald-700 dark:text-emerald-400 mb-2">
+            <div class="article-card-body">
+              <div class="text-[10px] font-bold tracking-widest uppercase text-emerald-700 dark:text-emerald-400 mb-1.5">
                 HEALTH
               </div>
-              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base sm:text-lg mb-2 leading-snug group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base leading-snug mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                 What Is a Healthy BMI for Adults?
               </h3>
-              <p class="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+              <p class="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
                 What your BMI number means, the adult BMI ranges, where BMI falls short, and when it's worth talking to a doctor.
               </p>
             </div>
           </div>
 
-          <div class="px-6 pb-6 pt-1 text-[11px] text-slate-400 dark:text-slate-500 font-medium">
+          <div class="article-card-meta text-[11px] text-slate-400 dark:text-slate-500 font-medium">
             5 min read • Health
           </div>
         </a>
 
       </div>
 
-      <!-- Bottom Button (Matching screenshot) -->
-      <div class="mt-12 text-center">
+      <!-- Bottom Button -->
+      <div class="mt-10 text-center">
         <a 
           href="/pages/blog" 
           class="px-7 py-3 rounded-full border-2 border-emerald-500 bg-[#eefbf4] dark:bg-emerald-950/60 hover:bg-[#d4f5e4] text-slate-900 dark:text-white text-xs sm:text-sm font-bold shadow-xs hover:shadow-md active:scale-98 transition-all inline-flex items-center gap-2.5 group cursor-pointer"
