@@ -58,17 +58,34 @@ export function Footer() {
             
             {/* Col 1 & 2: Brand, Purpose & Compliance Trust Signals (Spans 2 cols on mobile & lg) */}
             <div className="col-span-2 lg:col-span-2 space-y-3 sm:space-y-4">
-              <div className="flex items-center gap-2.5">
-                <div className="size-8 sm:size-9 rounded-xl bg-gradient-to-tr from-[#18533b] to-emerald-500 text-white flex items-center justify-center font-bold text-base sm:text-lg shadow-xs">
-                  ∑
-                </div>
-                <span className="font-serif font-bold text-lg sm:text-xl text-slate-900 dark:text-white tracking-tight">
-                  Calc<span className="text-emerald-700 dark:text-emerald-400">Digi</span>
+              <a
+                href="/"
+                className="inline-flex items-center gap-2.5 group !no-underline"
+                aria-label="CalcDigi Home"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 64 64"
+                  className="size-8 sm:size-9 rounded-xl shadow-xs shrink-0"
+                  aria-hidden="true"
+                >
+                  <rect width="64" height="64" rx="14" fill="#1a5c3a" />
+                  <path
+                    d="M41 22.5a13 13 0 1 0 0 19"
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="48" cy="44" r="4" fill="#6ee7b7" />
+                </svg>
+                <span className="inline-flex items-center gap-1">
+                  <span className="font-serif font-bold text-xl sm:text-2xl tracking-tight text-slate-900 dark:text-white">
+                    CalcDigi
+                  </span>
+                  <span className="inline-block w-2 h-2 rounded-full bg-[#18533b] dark:bg-emerald-400 mb-0.5 group-hover:scale-125 transition-transform"></span>
                 </span>
-                <span className="text-xs sm:text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
-                  Verified
-                </span>
-              </div>
+              </a>
 
               <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm">
                 CalcDigi (Calc Digi) is a privacy-first online calculator platform engineered to deliver instant, high-precision results across finance, health, science, and everyday math. All algorithms are benchmarked against official IRS, WHO, and NIST standards.
