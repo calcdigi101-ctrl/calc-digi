@@ -336,6 +336,45 @@
         padding-right: 5rem;
       }
     }
+    /* Center hero copy, search, trending row, and calculator card below desktop (< 1024px) */
+    .hero-copy-col,
+    .hero-calc-col {
+      min-width: 0;
+    }
+    @media (max-width: 1023px) {
+      .hero-copy-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .hero-copy-col > p {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+      .hero-copy-col > #hero-search-container,
+      .hero-copy-col > .hero-trending-row {
+        width: 100%;
+        max-width: 36rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-copy-col > #hero-search-container {
+        text-align: left;
+      }
+      .hero-calc-col {
+        width: 100%;
+        justify-content: center;
+      }
+      .hero-calc-col > div {
+        width: 100%;
+        max-width: min(430px, 100%);
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
     /* Compact proportional Guides & Articles cards (matching other homepage card heights) */
     #guides .article-card {
       border-radius: 24px;
@@ -468,7 +507,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
         
         <!-- Left Column: Copy, Badge, Search & Trending Tags -->
-        <div class="lg:col-span-7 space-y-6">
+        <div class="hero-copy-col lg:col-span-7 space-y-6">
           
           <!-- Top Badge: 100% AD-FREE • 330+ TOOLS -->
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#e6f7ed] dark:bg-emerald-950/60 border border-[#a7f3d0] dark:border-emerald-800/80 text-[#059669] dark:text-emerald-300">
@@ -534,7 +573,7 @@
           </div>
 
           <!-- Trending Tags: Smooth Rightward Moving Track -->
-          <div class="w-full max-w-xl relative flex items-center pt-1 text-xs overflow-hidden">
+          <div class="hero-trending-row w-full max-w-xl relative flex items-center pt-1 text-xs overflow-hidden">
             <div class="shrink-0 z-10 flex items-center pr-2 bg-gradient-to-r from-[#FCFDFD] via-[#FCFDFD] to-transparent dark:from-[#090e1a] dark:via-[#090e1a]">
               <span class="text-[#9ca3af] dark:text-slate-500 font-bold uppercase tracking-wider text-[11px] shrink-0 select-none mr-0.5 sm:mr-1">
                 TRENDING:
@@ -603,7 +642,7 @@
         </div>
 
         <!-- Right Column: The Hero Floating Card -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="hero-calc-col lg:col-span-5 flex justify-center lg:justify-end">
           <div class="w-full max-w-[430px] bg-white dark:bg-slate-900 rounded-[32px] border border-slate-100 dark:border-slate-800 shadow-hero-card p-6 sm:p-7 relative">
             
 <!-- Top internal tab bar: [⚡ Calculator] [🏠 Mortgage] [⚖️ BMI] [% Percentage] [🥗 Calorie] -->
