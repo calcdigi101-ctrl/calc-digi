@@ -375,9 +375,20 @@
       }
     }
 
-    /* Scenarios 3-card section: clean 2-col bento layout at tablet (768px-1023px) & single-line CTA */
+    /* Scenarios 3-card section: centered card content, single-line CTA & tablet 2-col layout */
+    #scenario-cards-container .scenario-card {
+      align-items: center;
+      text-align: center;
+    }
+    #scenario-cards-container .scenario-card > div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
     #scenario-cards-container .scenario-card > a {
       white-space: nowrap;
+      align-self: center;
     }
     @media (min-width: 768px) and (max-width: 1023px) {
       #scenarios .max-w-6xl {
@@ -391,9 +402,6 @@
       }
       #scenario-cards-container .scenario-card:last-child {
         grid-column: 1 / -1;
-      }
-      #scenario-cards-container .scenario-card > a {
-        align-self: flex-start;
       }
     }
 
