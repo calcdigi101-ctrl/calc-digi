@@ -375,6 +375,28 @@
       }
     }
 
+    /* Scenarios 3-card section: clean 2-col bento layout at tablet (768px-1023px) & single-line CTA */
+    #scenario-cards-container .scenario-card > a {
+      white-space: nowrap;
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #scenarios .max-w-6xl {
+        padding: 2rem 1.75rem;
+      }
+      #scenario-cards-container {
+        gap: 1.25rem;
+      }
+      #scenario-cards-container .scenario-card {
+        padding: 1.375rem;
+      }
+      #scenario-cards-container .scenario-card:last-child {
+        grid-column: 1 / -1;
+      }
+      #scenario-cards-container .scenario-card > a {
+        align-self: flex-start;
+      }
+    }
+
     /* Compact proportional Guides & Articles cards (matching other homepage card heights) */
     #guides .article-card {
       border-radius: 24px;
@@ -2881,7 +2903,7 @@
       </div>
 
       <!-- 3 Scenario Cards Container (Exact cards matching screenshot) -->
-      <div id="scenario-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div id="scenario-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
         <!-- Card 1: Home (Highlighted 2px border from screenshot) -->
         <div class="scenario-card bg-white dark:bg-slate-900 rounded-[24px] border-2 border-emerald-400/90 dark:border-emerald-500 p-6 sm:p-7 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
@@ -2896,7 +2918,7 @@
               Compare loan options, calculate monthly payments including taxes and insurance, and find out how much house you can truly afford.
             </p>
           </div>
-          <a href="/calculators/finance/mortgage-calculator" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-emerald-500/30 hover:border-emerald-500 bg-[#eefbf4] dark:bg-emerald-950/60 hover:bg-[#d4f5e4] text-slate-900 dark:text-white text-xs font-bold transition-all group/link">
+          <a href="/calculators/finance/mortgage-calculator" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-emerald-500/30 hover:border-emerald-500 bg-[#eefbf4] dark:bg-emerald-950/60 hover:bg-[#d4f5e4] text-slate-900 dark:text-white text-xs font-bold whitespace-nowrap transition-all group/link">
             <span>Try Mortgage Calculator</span>
             <span class="group-hover/link:translate-x-1 transition-transform">&rarr;</span>
           </a>
@@ -2915,7 +2937,7 @@
               Dial in maintenance calories, plan a sustainable deficit, and track body fat percentages with medical-grade precision.
             </p>
           </div>
-          <a href="/calculators/health/tdee-calculator" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-emerald-500/30 hover:border-emerald-500 bg-[#eefbf4] dark:bg-emerald-950/60 hover:bg-[#d4f5e4] text-slate-900 dark:text-white text-xs font-bold transition-all group/link">
+          <a href="/calculators/health/tdee-calculator" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-emerald-500/30 hover:border-emerald-500 bg-[#eefbf4] dark:bg-emerald-950/60 hover:bg-[#d4f5e4] text-slate-900 dark:text-white text-xs font-bold whitespace-nowrap transition-all group/link">
             <span>Try TDEE Calculator</span>
             <span class="group-hover/link:translate-x-1 transition-transform">&rarr;</span>
           </a>
@@ -2934,7 +2956,7 @@
               Calculate gross margins, find break-even production volume, and forecast cash flow runways without complex spreadsheets.
             </p>
           </div>
-          <a href="/calculators/business/profit-margin-calculator" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-emerald-500/30 hover:border-emerald-500 bg-[#eefbf4] dark:bg-emerald-950/60 hover:bg-[#d4f5e4] text-slate-900 dark:text-white text-xs font-bold transition-all group/link">
+          <a href="/calculators/business/profit-margin-calculator" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-emerald-500/30 hover:border-emerald-500 bg-[#eefbf4] dark:bg-emerald-950/60 hover:bg-[#d4f5e4] text-slate-900 dark:text-white text-xs font-bold whitespace-nowrap transition-all group/link">
             <span>Try Margin Calculator</span>
             <span class="group-hover/link:translate-x-1 transition-transform">&rarr;</span>
           </a>
@@ -4698,7 +4720,7 @@
               escapeHtml(item.desc) +
             '</p>' +
           '</div>' +
-          '<a href="' + item.url + '" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-emerald-500/30 hover:border-emerald-500 bg-[#eefbf4] dark:bg-emerald-950/60 hover:bg-[#d4f5e4] text-[#065f46] dark:text-emerald-300 text-xs font-bold transition-all group/link">' +
+          '<a href="' + item.url + '" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-emerald-500/30 hover:border-emerald-500 bg-[#eefbf4] dark:bg-emerald-950/60 hover:bg-[#d4f5e4] text-[#065f46] dark:text-emerald-300 text-xs font-bold whitespace-nowrap transition-all group/link">' +
             '<span>' + escapeHtml(item.ctaText) + '</span>' +
             '<span class="group-hover/link:translate-x-1 transition-transform">&rarr;</span>' +
           '</a>' +
