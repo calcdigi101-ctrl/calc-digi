@@ -6,10 +6,10 @@ import { CalcPage } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 
 const PATH = "/calculators/math/percentage-calculator";
-const TITLE = "Percentage Calculator: Percent & Change";
-const FULL_TITLE = "Percentage Calculator: Percent & Change | CalcDigi";
+const TITLE = "Percentage Calculator: Percent of, Change & Table";
+const FULL_TITLE = "Percentage Calculator: Percent of, Change & Table | CalcDigi";
 const DESCRIPTION =
-  "Free online percentage calculator. Instantly find percent of a number, percentage increase or decrease, and reverse discounts with steps.";
+  "Free online percentage calculator with instant steps. Solve P% of X, test scores (like 27/31 × 100), percentage increase or decrease, and reverse discounts.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -61,8 +61,12 @@ const FAQ_ITEMS = [
     a: "Because the second percentage is calculated off a larger base number. If you start with 100 and add 10%, you have 110. Taking 10% off 110 subtracts 11, leaving you with 99 instead of 100.",
   },
   {
-    q: "How do I calculate what percentage one number is of another?",
-    a: "Divide the part by the whole and multiply by 100: Percentage = (Part / Total) * 100. For example, if you scored 45 out of 60 on a test, divide 45 by 60 to get 0.75, which equals 75%.",
+    q: "How do I calculate what percentage one number is of another (like 27 out of 31)?",
+    a: "Divide the part by the whole and multiply by 100: Percentage = (Part / Total) * 100. For example, for 27 out of 31 (27 / 31 * 100), divide 27 by 31 to get 0.870967, then multiply by 100 to get 87.10%. If you scored 45 out of 60 on a test, divide 45 by 60 to get 0.75, or 75%.",
+  },
+  {
+    q: "How do stacked or successive discounts work (e.g., 20% off plus an extra 10% off)?",
+    a: "Successive discounts apply one after the other, not added together. On a $100 item, 20% off brings the price to $80, and an extra 10% off $80 subtracts $8, making the final price $72 (a 28% total discount, not 30%).",
   },
 ];
 
@@ -104,7 +108,7 @@ const FRACTION_ROWS = [
 ];
 
 const RELATED = [
-  { href: "/calculators/finance/discount-calculator", icon: "🏷️", name: "Discount Calculator" },
+  { href: "/calculators/business/discount-calculator", icon: "🏷️", name: "Discount Calculator" },
   { href: "/calculators/business/sales-tax-calculator", icon: "🧾", name: "Sales Tax Calculator" },
   { href: "/calculators/math/fraction-calculator", icon: "½", name: "Fraction Calculator" },
   { href: "/calculators/math/ratio-calculator", icon: "⚖️", name: "Ratio Calculator" },
@@ -129,11 +133,11 @@ export default function Page() {
       authorOverride={{
         "@type": "Person",
         name: "CalcDigi Math Team",
-        url: "https://www.calcdigi.com/about",
+        url: "https://www.calcdigi.com/pages/about",
       }}
       howToNameOverride="How to Calculate Percentages Online"
       datePublishedOverride="2026-01-01"
-      dateModifiedOverride="2026-11-20"
+      dateModifiedOverride="2026-12-08"
       exactFaq={true}
       hideEmbedAttribution={true}
       related={RELATED}
@@ -146,7 +150,7 @@ export default function Page() {
               Verified Mathematical Standards
             </span>
             <span>•</span>
-            <span>Last updated: November 2026</span>
+            <span>Last updated: December 2026</span>
             <span>•</span>
             <span>Step-by-Step Accuracy</span>
           </div>
@@ -217,7 +221,7 @@ export default function Page() {
           </p>
           <Formula>{"\\text{Percentage (\\%)} = \\left( \\frac{\\text{Part}}{\\text{Whole}} \\right) \\times 100"}</Formula>
           <p>
-            <em>Example:</em> If an inspection finds 34 defective items in a batch of 850 units, the defect rate is (34 / 850) * 100 = 4.00%.
+            <em>Example:</em> If an inspection finds 34 defective items in a batch of 850 units, the defect rate is (34 / 850) * 100 = 4.00%. Similarly, for a quiz score like 27 out of 31, (27 / 31) * 100 = 87.10% (which you can also track across assignments with our <Link href="/calculators/education/grade-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">grade calculator</Link>).
           </p>
 
           <h3>3. Percentage Increase or Decrease (Percentage Change)</h3>
@@ -312,7 +316,7 @@ export default function Page() {
               <strong>Finding a Tip:</strong> To find a 20% tip on a $65 restaurant bill, multiply 65 by 0.20 to get $13.
             </li>
             <li>
-              <strong>Finding a Discount:</strong> A $120 jacket with a 25% discount means you save $30 (120 x 0.25), so the final price is $90. You can also calculate sale prices with our <Link href="/calculators/finance/discount-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">discount calculator</Link>.
+              <strong>Finding a Discount (and Stacked Discounts):</strong> A $120 jacket with a 25% discount means you save $30 (120 × 0.25), so the final price is $90. If a store adds an extra 10% clearance discount at checkout, apply it to $90 ($90 × 0.90 = $81), which is a 32.5% total reduction rather than 35%. Calculate multi-step sale prices with our <Link href="/calculators/business/discount-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">discount calculator</Link> or compare pricing markup with our <Link href="/calculators/business/profit-margin-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">profit margin calculator</Link>.
             </li>
             <li>
               <strong>Percentage Increase:</strong> If your rent goes from $1,200 to $1,320, the increase is $120. Divide 120 by 1,200 to get 0.10, which is a 10% increase.

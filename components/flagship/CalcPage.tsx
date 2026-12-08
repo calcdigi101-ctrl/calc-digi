@@ -62,8 +62,19 @@ export function CalcPage({
 }) {
   const publisher = {
     "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
     name: "CalcDigi",
-    alternateName: ["CalcDigi", "Calc Digi"],
+    alternateName: [
+      "CalcDigi",
+      "Calc Digi",
+      "calcdigi",
+      "calc digi",
+      "Digi Calc",
+      "Digi Calculator",
+      "DigiCalc",
+      "Calc-Digi",
+      "calcdigi.com",
+    ],
     url: `${SITE_URL}/`,
     logo: {
       "@type": "ImageObject",
@@ -72,10 +83,25 @@ export function CalcPage({
       height: 630,
     },
     sameAs: [
+      "https://github.com/calcdigi101-ctrl/calcdigi-core-calculators",
+      "https://www.producthunt.com/@calcdigi",
+      "https://huggingface.co/calcdigi",
+      "https://stackshare.io/calcdigi101/calcdigi-web-stack",
+      "https://www.saashub.com/calcdigi",
+      "https://www.g2.com/products/calcdigi-business-suite",
+      "https://medium.com/@calcdigi101",
+      "https://calcdigi.substack.com",
+      "https://dev.to/calcdigi",
+      "https://calcdigi.hashnode.dev",
+      "https://devpost.com/software/calcdigi",
+      "https://www.f6s.com/calc-digi1",
+      "https://startupbase.io/products/calc-digi",
+      "https://www.sideprojectors.com/project/113939/calcdigi",
+      "https://sourceforge.net/u/calcdigi/",
+      "https://www.reddit.com/user/CalcDigi/",
       "https://x.com/CalcDigi",
       "https://www.instagram.com/calc.digi",
       "https://www.linkedin.com/in/calc-digi-b684a6449/",
-      "https://www.producthunt.com/@calcdigi",
       "https://alternativeto.net/software/calcdigi/"
     ],
   };
@@ -145,6 +171,12 @@ export function CalcPage({
       softwareVersion: "2026.1",
       datePublished,
       dateModified,
+      isPartOf: {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "Calc Digi",
+        url: `${SITE_URL}/`,
+      },
       author,
       publisher,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -156,6 +188,12 @@ export function CalcPage({
       inLanguage: "en-US",
       datePublished,
       dateModified,
+      isPartOf: {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "Calc Digi",
+        url: `${SITE_URL}/`,
+      },
       author,
       publisher,
       step: [
@@ -184,6 +222,12 @@ export function CalcPage({
       inLanguage: "en-US",
       datePublished,
       dateModified,
+      isPartOf: {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "Calc Digi",
+        url: `${SITE_URL}/`,
+      },
       author,
       publisher,
       mainEntity: allFaqs.map((f) => ({
@@ -207,6 +251,12 @@ export function CalcPage({
       inLanguage: "en-US",
       datePublished,
       dateModified,
+      isPartOf: {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "Calc Digi",
+        url: `${SITE_URL}/`,
+      },
       author,
       publisher,
       aspect: ["Overview", "Calculation", "Clinical Guidelines", "Reference Ranges"],
@@ -258,7 +308,15 @@ export function CalcPage({
         intro={intro}
         canonicalUrl={`${SITE_URL}${path}`}
         author={authorOverride ? { name: authorOverride.name, url: authorOverride.url?.replace(SITE_URL, "") } : undefined}
-        lastUpdated={dateModifiedOverride ? "November 2026" : undefined}
+        lastUpdated={
+          dateModifiedOverride
+            ? new Date(`${dateModifiedOverride}T00:00:00Z`).toLocaleDateString("en-US", {
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC",
+              })
+            : undefined
+        }
         hideEmbedAttribution={hideEmbedAttribution}
       >
         <Suspense fallback={<div className="mt-6 h-[520px] rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />}>
