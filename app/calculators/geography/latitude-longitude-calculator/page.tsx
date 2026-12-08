@@ -6,10 +6,10 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { LatitudeLongitudeConvergenceChart } from "@/components/flagship/geography/editorial-charts";
 
 const PATH = "/calculators/geography/latitude-longitude-calculator";
-const TITLE = "Latitude & Longitude Calculator: DD to DMS & UTM";
-const FULL_TITLE = "Latitude & Longitude Calculator: DD to DMS & UTM | CalcDigi";
+const TITLE = "Latitude & Longitude Calculator & Lat Long Converter";
+const FULL_TITLE = "Latitude & Longitude Calculator & Lat Long Converter | CalcDigi";
 const DESCRIPTION =
-  "Free latitude and longitude calculator. Convert Decimal Degrees (DD) to DMS, find UTM zones, antipode coordinates, and 1° longitude distance on WGS84.";
+  "Free latitude and longitude calculator and lat long converter. Convert Decimal Degrees (DD) to DMS, find UTM zones, antipodes, and distance with steps.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -66,7 +66,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How many decimal places should I keep for accurate GPS coordinates in 2026?",
-    a: "Four decimal places (0.0001°) cover roughly 11.1 meters, which matches older single-band smartphone GPS. Five decimal places (0.00001°) resolve to ~1.11 meters—ideal for modern dual-frequency (L1+L5) 2026 phones, delivery drop-offs, and GIS pins. Six decimal places (~11.1 cm) are used for RTK drone and land surveying.",
+    a: "Four decimal places (0.0001°) cover roughly 11.1 meters, which matches older single-band smartphone GPS. Five decimal places (0.00001°) resolve to ~1.11 meters, ideal for modern dual-frequency (L1+L5) 2026 phones, delivery drop-offs, and GIS pins. Six decimal places (~11.1 cm) are used for RTK drone and land surveying.",
   },
   {
     q: "What is the WGS84 standard and how do UTM zones work?",
@@ -84,6 +84,12 @@ export default function LatitudeLongitudePage() {
       intro="Convert GPS coordinates between Decimal Degrees (DD) and Degrees-Minutes-Seconds (DMS), find your UTM zone, measure 1° longitude ground width, and calculate exact antipodal points on the WGS84 reference frame."
       description={DESCRIPTION}
       appCategory="UtilityApplication"
+      mathExpression="DD = Deg + (Min / 60) + (Sec / 3600)"
+      mathSolver={{
+        name: "Latitude and Longitude Coordinate Converter",
+        assesses: ["Coordinate Conversion", "Decimal Degrees to DMS", "Meridian Convergence"],
+        eduQuestionType: ["Coordinate Geometry"],
+      }}
       authorOverride={{
         "@type": "Person",
         name: "CalcDigi Geography Team",
@@ -93,6 +99,7 @@ export default function LatitudeLongitudePage() {
       datePublishedOverride="2026-01-01"
       dateModifiedOverride="2026-12-08"
       exactFaq={true}
+      showEmbedBox={true}
       faq={FAQ_ITEMS}
       related={RELATED_CALCULATORS}
       article={
@@ -115,10 +122,10 @@ export default function LatitudeLongitudePage() {
 
           <div className="not-prose mb-8 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/60 to-indigo-50/40 p-5 dark:border-blue-900/40 dark:from-blue-950/20 dark:to-indigo-950/10">
             <div className="mb-2 text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="text-blue-600 dark:text-blue-400">💡</span> Quick Answer: Latitude vs. Longitude &amp; DD to DMS
+              <span className="text-blue-600 dark:text-blue-400">💡</span> Quick Answer &amp; Formula: Lat Long Conversion
             </div>
             <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              <strong>Latitude</strong> measures north–south position from the Equator (<code>-90°</code> South to <code>+90°</code> North), while <strong>Longitude</strong> measures east–west position from the Prime Meridian in Greenwich (<code>-180°</code> West to <code>+180°</code> East). To convert Decimal Degrees (DD) to Degrees-Minutes-Seconds (DMS), keep the integer as degrees, multiply the remainder by <code>60</code> for minutes, and multiply the next remainder by <code>60</code> for seconds. Need the straight-line flight distance between two coordinate pairs? Use our{" "}
+              This <strong>lat long converter</strong> transforms Decimal Degrees (DD) into Degrees-Minutes-Seconds (DMS) using <code>Deg = floor(|DD|)</code>, <code>Min = floor(rem × 60)</code>, and <code>Sec = rem2 × 60</code>, while reversing via <code>DD = Deg + Min/60 + Sec/3600</code>. Ground width of 1° longitude follows <code>111.32 × cos(lat) km</code>. Need straight-line miles? Try our{" "}
               <Link href="/calculators/geography/distance-between-cities-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">
                 distance between cities calculator
               </Link>
@@ -247,9 +254,9 @@ export default function LatitudeLongitudePage() {
 
           <h2>3 Quick Checks Before Pasting Coordinates</h2>
           <ul>
-            <li><strong>Watch for Double Negatives:</strong> Use either <code>-73.9855°</code> or <code>73.9855° W</code>—never <code>-73.9855° W</code>, which some parsers flip into the Eastern Hemisphere.</li>
+            <li><strong>Watch for Double Negatives:</strong> Use either <code>-73.9855°</code> or <code>73.9855° W</code>, and never <code>-73.9855° W</code>, which some parsers flip into the Eastern Hemisphere.</li>
             <li><strong>Confirm Lat/Lon Order:</strong> Human-facing tools (Google Maps, CalcDigi) expect <code>Latitude, Longitude</code>, whereas GeoJSON and PostGIS store <code>[Longitude, Latitude]</code>.</li>
-            <li><strong>Verify Your Datum:</strong> GPS and web maps use WGS84. Legacy paper topo maps (NAD27 in North America, OSGB36 in the UK) can sit 100–300 meters off if entered without reprojection.</li>
+            <li><strong>Verify Your Datum:</strong> GPS and web maps use WGS84. Legacy paper topo maps (NAD27 in North America, OSGB36 in the UK) can sit 100 to 300 meters off if entered without reprojection.</li>
           </ul>
         </>
       }

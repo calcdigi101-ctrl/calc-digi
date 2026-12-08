@@ -73,6 +73,17 @@ const SCHEMA_DATA = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: "CalcDigi",
+      alternateName: [
+        "CalcDigi",
+        "Calc Digi",
+        "calcdigi",
+        "calc digi",
+        "Digi Calc",
+        "Digi Calculator",
+        "DigiCalc",
+        "Calc-Digi",
+        "calcdigi.com",
+      ],
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/og-image.png`,
       parentOrganization: {
