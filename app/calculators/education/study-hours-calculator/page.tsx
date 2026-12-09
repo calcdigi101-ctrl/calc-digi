@@ -7,11 +7,11 @@ import { CarnegieStudyHoursAllocationChart } from "@/components/flagship/educati
 
 const PATH = "/calculators/education/study-hours-calculator";
 const CANONICAL_URL = "https://www.calcdigi.com/calculators/education/study-hours-calculator";
-const TITLE = "Study Hours Calculator: Weekly Schedule & 2:1 Rule";
-const FULL_TITLE = "Study Hours Calculator: Weekly Schedule & 2:1 Rule | CalcDigi";
+const TITLE = "Study Hours Calculator: Credit Hours & 2:1 Rule (2026)";
+const FULL_TITLE = "Study Hours Calculator: Credit Hours & 2:1 Rule (2026) | CalcDigi";
 const H1_TITLE = "Study Hours Calculator: Carnegie 2:1 Rule & Weekly Schedule";
 const DESCRIPTION =
-  "Free study hours calculator using the Carnegie 2:1 rule. Plan weekly college study time by credit hours, STEM rigor, daily average hours, and target GPA.";
+  "Free study hours calculator using the 2026 Carnegie 2:1 rule. Plan weekly credit hours, 4-class schedules, STEM study time, and daily averages with steps.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -56,7 +56,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How many study hours are needed for 15 credit hours?",
-    a: "A standard 15-credit full-time load calls for 30 hours of weekly study outside class (15 × 2) plus 15 hours in lecture, totaling 45 academic hours per week—roughly the same time demand as a full-time job.",
+    a: "A standard 15-credit full-time load calls for 30 hours of weekly study outside class (15 × 2) plus 15 hours in lecture, totaling 45 academic hours per week, roughly the same time demand as a full-time job.",
   },
   {
     q: "How do you calculate average study hours per day (e.g., 22.5 hours over 3.5 days)?",
@@ -72,7 +72,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Do STEM, pre-med, and engineering classes need more than 2 hours per credit?",
-    a: "Yes. Quantitative STEM classes with weekly lab reports, proofs, or coding assignments typically require a 3:1 ratio—3 outside study hours per credit hour, or 9 hours weekly for a 3-credit class.",
+    a: "Yes. Quantitative STEM classes with weekly lab reports, proofs, or coding assignments typically require a 3:1 ratio: 3 outside study hours per credit hour, or 9 hours weekly for a 3-credit class.",
   },
 ];
 
@@ -86,6 +86,12 @@ export default function StudyHoursCalculatorPage() {
       breadcrumbLabel="Study Hours Calculator"
       description={DESCRIPTION}
       appCategory="EducationalApplication"
+      mathExpression="Study_Hours = Credits * Rigor_Multiplier * Grade_Multiplier"
+      mathSolver={{
+        name: "Study Hours & Carnegie Rule Calculator",
+        assesses: ["Carnegie 2:1 Study Hours", "Credit Hour Weekly Schedule", "Daily Study Average"],
+        eduQuestionType: ["Time Management", "Academic Planning"],
+      }}
       related={RELATED_CALCULATORS}
       faq={FAQ_ITEMS}
       exactFaq={true}
@@ -97,19 +103,19 @@ export default function StudyHoursCalculatorPage() {
         url: "https://www.calcdigi.com/pages/about",
       }}
       datePublishedOverride="2026-01-01"
-      dateModifiedOverride="2026-12-08"
+      dateModifiedOverride="2026-12-09"
       article={
         <>
           <div className="not-prose mb-8 rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/70 to-blue-50/40 p-5 dark:border-indigo-900/40 dark:from-indigo-950/20 dark:to-blue-950/10">
             <div className="mb-2 text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="text-indigo-600 dark:text-indigo-400">💡</span> Quick Answer: The Carnegie 2:1 Study Hours Rule
+              <span className="text-indigo-600 dark:text-indigo-400">💡</span> Quick Answer &amp; Formula: Carnegie 2:1 Study Hours Rule
             </div>
             <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              Under the US federal Carnegie Unit guideline (<strong>34 CFR §600.2</strong>), college students should plan <strong>2 hours of outside study per credit hour</strong> each week in a 15-week semester (or <strong>3 hours per credit</strong> for STEM and lab courses). On a <strong>15-credit schedule</strong>, that equals <strong>30 hours of independent study</strong> plus 15 classroom hours (<strong>45 hours total</strong>). Need to estimate what you must score on upcoming finals? Check our{" "}
+              Under federal Carnegie guidelines (<strong>34 CFR §600.2</strong>), budget <code>Weekly Study = Credits × 2</code> hours (<code>× 3</code> for STEM) in a 15-to-16 week semester, and <code>Daily Average = Total Hours ÷ Days</code>. Four 3-credit classes (12 credits) require <strong>24 study hours</strong> plus 12 class hours (<strong>36 hours/week</strong>). Plan grades with our{" "}
               <Link href="/calculators/education/final-grade-calculator" className="font-semibold text-indigo-700 underline dark:text-indigo-300">
                 final grade calculator
               </Link>{" "}
-              or project your cumulative term average with our{" "}
+              and{" "}
               <Link href="/calculators/education/gpa-calculator" className="font-semibold text-indigo-700 underline dark:text-indigo-300">
                 GPA calculator
               </Link>
@@ -151,20 +157,20 @@ export default function StudyHoursCalculatorPage() {
             In the calculator above, <strong>Introductory</strong> courses use <code>1.5 hrs/credit</code>, <strong>Standard</strong> courses use the statutory Carnegie <code>2.0 hrs/credit</code>, and <strong>Rigorous STEM</strong> courses use <code>3.0 hrs/credit</code>. Target grade multipliers adjust effort for an <strong>A</strong> (<code>1.20×</code>), <strong>B</strong> (<code>1.00×</code>), or passing <strong>C</strong> (<code>0.75×</code>).
           </p>
 
-          <h2>Worked Examples: Semester Loads &amp; Daily Averages</h2>
+          <h2>Worked Examples: 4-Class Semester Loads &amp; Daily Averages</h2>
           <div className="not-prose my-5 grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400 mb-1">
-                Example 1: 16-Credit STEM Schedule (Target A)
+                Example 1: Four 3-Credit Classes (16-Week Semester)
               </div>
               <p className="text-sm font-semibold text-slate-900 dark:text-white mb-2">
-                Engineering student taking 16 credits (3.0× STEM, 1.2× Grade A)
+                Student taking 4 classes × 3 credits each (12 total credits, 2:1 rule)
               </p>
               <ul className="text-xs space-y-1.5 text-slate-700 dark:text-slate-300">
-                <li><strong>Base Study Hours:</strong> 16 × 3.0 = <strong>48.0 hrs/week</strong></li>
-                <li><strong>Grade A Adjustment:</strong> 48.0 × 1.20 = <strong>57.6 study hrs/week</strong></li>
-                <li><strong>Total Academic Load:</strong> 16 class + 57.6 study = <strong>73.6 hrs/week</strong></li>
-                <li><strong>6-Day Daily Target:</strong> 57.6 ÷ 6 = <strong>9.6 hrs/day</strong> (5-day: 11.5 hrs/day)</li>
+                <li><strong>In-Class Time:</strong> 4 classes × 3 hrs = <strong>12 hours/week</strong></li>
+                <li><strong>Outside Study Time (2:1):</strong> 12 credits × 2 = <strong>24 study hours/week</strong></li>
+                <li><strong>Total Weekly Schedule:</strong> 12 + 24 = <strong>36 academic hours/week</strong></li>
+                <li><strong>STEM Note:</strong> Swap to 3:1 STEM rigor (12 × 3) for 36 study hrs + 12 class hrs = <strong>48 hrs/week</strong>.</li>
               </ul>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
