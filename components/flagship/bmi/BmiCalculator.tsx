@@ -1,9 +1,11 @@
 "use client";
 
+import { Suspense, useCallback, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { parseAsFloat, parseAsStringLiteral, useQueryStates } from "nuqs";
+import { parseAsFloat, parseAsStringLiteral } from "nuqs";
+import { QuerySync } from "@/components/flagship/engine/QuerySync";
 import { Button } from "@/components/ui/button";
 import { NumberField, Label } from "@/components/ui/field";
 import { Segmented } from "@/components/ui/segmented";
@@ -13,6 +15,7 @@ import { CalculationInvoice } from "@/components/flagship/engine/CalculationInvo
 import { BmiGauge } from "./BmiGauge";
 import {
   BMI_LIMITS,
+  HEALTHY_DISPLAY_MAX,
   HEALTHY_MAX,
   HEALTHY_MIN,
   LB_TO_KG,
@@ -97,7 +100,8 @@ function InfoTooltip({ text }: { text: string }) {
 }
 
 export function BmiCalculator() {
-  const [q, setQ] = useQueryStates(urlParsers, { history: "replace", scroll: false });
+  const [q, setQState] = useState(DEFAULTS);
+  const setQRef = useRef<((next: Partial<Record<string, number | string | null>> | null) => void) | null>(null);
 
   // Never trust hand-edited URLs: out-of-range params fall back to defaults.
   const age = within(q.age, "age") ? q.age : DEFAULTS.age;
@@ -125,6 +129,24 @@ export function BmiCalculator() {
     },
   });
   const { register, handleSubmit, formState, watch, setValue, getValues, setFocus, reset } = form;
+
+  const handleUrlSync = useCallback(
+    (urlQ: typeof DEFAULTS) => {
+      setQState(urlQ);
+      const nextAge = within(urlQ.age, "age") ? urlQ.age : DEFAULTS.age;
+      reset({
+        unit: urlQ.u,
+        sex: urlQ.sex,
+        age: str(nextAge, 0),
+        ft: str(urlQ.ft, 0),
+        inch: str(urlQ.in),
+        lb: str(urlQ.lb),
+        cm: str(urlQ.cm),
+        kg: str(urlQ.kg),
+      });
+    },
+    [reset]
+  );
   const watchedAll = watch();
   const unit = watchedAll.unit;
   const sex = watchedAll.sex;
@@ -138,9 +160,13 @@ export function BmiCalculator() {
   function commit(v: FormValues) {
     const common = { age: Number(v.age), sex: v.sex };
     if (v.unit === "us") {
-      void setQ({ ...common, u: "us", ft: Number(v.ft), in: Number(v.inch), lb: Number(v.lb), cm: null, kg: null });
+      const next = { ...DEFAULTS, ...common, u: "us" as const, ft: Number(v.ft), in: Number(v.inch), lb: Number(v.lb) };
+      setQState(next);
+      setQRef.current?.({ ...common, u: "us", ft: Number(v.ft), in: Number(v.inch), lb: Number(v.lb), cm: null, kg: null });
     } else {
-      void setQ({ ...common, u: "metric", cm: Number(v.cm), kg: Number(v.kg), ft: null, in: null, lb: null });
+      const next = { ...DEFAULTS, ...common, u: "metric" as const, cm: Number(v.cm), kg: Number(v.kg) };
+      setQState(next);
+      setQRef.current?.({ ...common, u: "metric", cm: Number(v.cm), kg: Number(v.kg), ft: null, in: null, lb: null });
     }
   }
 
@@ -177,7 +203,8 @@ export function BmiCalculator() {
       cm: str(DEFAULTS.cm),
       kg: str(DEFAULTS.kg),
     });
-    void setQ(null);
+    setQState(DEFAULTS);
+    setQRef.current?.(null);
   }
 
   const isUs = q.u === "us";
@@ -330,7 +357,7 @@ export function BmiCalculator() {
           <dl className="mt-5 divide-y divide-slate-200 text-sm dark:divide-slate-800">
             <div className="flex items-center justify-between gap-4 py-2.5">
               <dt className="text-slate-600 dark:text-slate-400 leading-snug flex-1 min-w-0 pr-2 break-words">Healthy BMI range</dt>
-              <dd className="text-right font-semibold tabular-nums text-slate-900 dark:text-slate-100 leading-snug break-words shrink-0 max-w-[50%]">{`${HEALTHY_MIN} – ${HEALTHY_MAX} kg/m²`}</dd>
+              <dd className="text-right font-semibold tabular-nums text-slate-900 dark:text-slate-100 leading-snug break-words shrink-0 max-w-[50%]">{`${HEALTHY_MIN} – ${HEALTHY_DISPLAY_MAX} kg/m²`}</dd>
             </div>
             <div className="flex items-center justify-between gap-4 py-2.5">
               <dt className="text-slate-600 dark:text-slate-400 leading-snug flex-1 min-w-0 pr-2 break-words">Healthy weight for your height</dt>
@@ -416,6 +443,9 @@ export function BmiCalculator() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <QuerySync parsers={urlParsers} onSync={handleUrlSync} setQRef={setQRef} />
+      </Suspense>
       <div className="fx-web-tool">
         <ToolGrid form={formPanel} result={resultPanel} />
       </div>

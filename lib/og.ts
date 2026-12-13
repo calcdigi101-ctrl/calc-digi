@@ -379,10 +379,10 @@ const BLOG_OG_SPECS: Record<string, BlogOgSpec> = {
     title: "2026 Federal Income Tax Brackets & Rates",
     category: "Taxes & Deductions",
     chartTitle: "Effective vs. Marginal Rate ($95k Single Filer)",
-    highlight: "22% Marginal Bracket = 13.17% Effective Tax Rate",
+    highlight: "22% Marginal Bracket = 12.71% Effective Tax Rate",
     bars: [
       { label: "Marginal Bracket", value: 60, display: "22.0%" },
-      { label: "Effective Fed Tax", value: 36, display: "13.2%" },
+      { label: "Effective Fed Tax", value: 35, display: "12.7%" },
       { label: "FICA Payroll Tax", value: 21, display: "7.65%" },
     ],
   },

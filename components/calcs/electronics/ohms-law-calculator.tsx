@@ -48,15 +48,6 @@ export const ohmsLawConfig: CalcConfig = {
         `Power (P) = V × I = ${v} V × ${currentAmps.toFixed(4)} A = ${powerWatts.toFixed(2)} W`,
         `Alternative Power: P = V² / R = (${v})² / ${r} = ${powerWatts.toFixed(2)} W`,
       ],
-      chart: {
-        type: "donut",
-        title: "Power Dissipation & Thermal Margin",
-        format: "pct",
-        data: [
-          { name: "Active Dissipated Power", value: 75, color: "#10b981" },
-          { name: "Thermal Safety Headroom", value: 25, color: "#f59e0b" },
-        ],
-      },
     };
   },
 };

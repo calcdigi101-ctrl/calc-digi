@@ -3,6 +3,12 @@
 import { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
 import { TOTAL_CALCULATOR_COUNT, type Category, type CategoryId, categoryPath } from "@/lib/calculators";
+import {
+  DIRECTORY_PAGE_SIZE,
+  sortDirectoryCalculators,
+  type DirectorySortOrder,
+} from "@/lib/directorySort";
+import DESCRIPTIONS from "@/lib/calculatorDescriptions.json";
 
 interface CategoryInteractiveGridProps {
   currentCategoryId: CategoryId;
@@ -16,6 +22,8 @@ export function CategoryInteractiveGrid({
   allCategories,
 }: CategoryInteractiveGridProps) {
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<DirectorySortOrder>("popular");
+  const [showAll, setShowAll] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -41,16 +49,23 @@ export function CategoryInteractiveGrid({
     };
   }, [menuOpen]);
 
-  // Filter calculators by search query
+  // Filter and sort calculators
   const filteredCalculators = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return category.calculators;
-    return category.calculators.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.slug.toLowerCase().includes(q)
-    );
-  }, [searchQuery, category.calculators]);
+    const matched = !q
+      ? category.calculators
+      : category.calculators.filter(
+          (c) =>
+            c.name.toLowerCase().includes(q) ||
+            c.slug.toLowerCase().includes(q)
+        );
+    return sortDirectoryCalculators(matched, sortBy);
+  }, [searchQuery, category.calculators, sortBy]);
+
+  const pagedCalculators = useMemo(
+    () => (showAll ? filteredCalculators : filteredCalculators.slice(0, DIRECTORY_PAGE_SIZE)),
+    [filteredCalculators, showAll]
+  );
 
   return (
     <div className="w-full">
@@ -152,38 +167,76 @@ export function CategoryInteractiveGrid({
           </div>
         </div>
 
-        {/* Results Counter / Filter Indicator */}
-        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1 pt-0.5">
+        {/* Results Counter & Sort Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 px-1 pt-0.5">
           <span>
             Showing <strong className="text-slate-900 dark:text-white">{filteredCalculators.length}</strong> of {category.calculators.length} {category.label} calculators
             {searchQuery ? ` matching "${searchQuery}"` : ""}
           </span>
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="text-emerald-600 hover:underline font-semibold dark:text-emerald-400 min-h-[32px] inline-flex items-center"
-            >
-              Reset search
-            </button>
-          )}
+          <div className="flex items-center gap-3">
+            <label className="inline-flex items-center gap-1.5 font-semibold text-slate-600 dark:text-slate-300">
+              <span>Sort:</span>
+              <select
+                aria-label="Sort category calculators"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as DirectorySortOrder)}
+                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer"
+              >
+                <option value="popular">Popular First</option>
+                <option value="az">A to Z</option>
+                <option value="za">Z to A</option>
+              </select>
+            </label>
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="text-emerald-600 hover:underline font-semibold dark:text-emerald-400 min-h-[32px] inline-flex items-center"
+              >
+                Reset search
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
       {/* Calculator Grid */}
-      {filteredCalculators.length > 0 ? (
+      {pagedCalculators.length > 0 ? (
+        <>
         <div className="calc-grid">
-          {filteredCalculators.map((c) => (
-            <Link key={c.href} href={c.href} className="cat-card group">
-              <div className="cat-card-icon group-hover:scale-105 transition-transform" aria-hidden>
-                {c.icon}
-              </div>
-              <div className="cat-card-name group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                {c.name}
-              </div>
-            </Link>
-          ))}
+          {pagedCalculators.map((c) => {
+            const desc = (DESCRIPTIONS as Record<string, string>)[c.href] ?? "";
+            return (
+              <Link key={c.href} href={c.href} className="cat-card group flex-col items-start text-left gap-1.5">
+                <div className="flex items-center gap-2.5 w-full">
+                  <div className="cat-card-icon shrink-0 group-hover:scale-105 transition-transform" aria-hidden>
+                    {c.icon}
+                  </div>
+                  <div className="cat-card-name group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                    {c.name}
+                  </div>
+                </div>
+                {desc ? (
+                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                    {desc}
+                  </p>
+                ) : null}
+              </Link>
+            );
+          })}
         </div>
+        {!showAll && filteredCalculators.length > DIRECTORY_PAGE_SIZE && (
+          <div className="mt-6 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Show All {filteredCalculators.length} Calculators
+            </button>
+          </div>
+        )}
+        </>
       ) : (
         <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 p-8 text-center bg-white dark:bg-slate-900/50 my-4">
           <span className="text-3xl">🔍</span>

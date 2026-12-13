@@ -96,9 +96,9 @@ export default function Page() {
             The IRS restricts direct Roth IRA contributions for higher-income earners based on Modified Adjusted Gross Income (MAGI):
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
-            <li><strong>Annual Contribution Limit:</strong> $7,000 for 2024 ($7,000 for 2025), plus a $1,000 catch-up contribution for savers age 50 and older ($8,000 total).</li>
-            <li><strong>Single Filer Phase-Out Window:</strong> MAGI between $146,000 and $161,000 (2024). Direct contributions are prohibited once MAGI reaches $161,000.</li>
-            <li><strong>Married Filing Jointly Window:</strong> MAGI between $230,000 and $240,000 (2024). Direct contributions phase out completely at $240,000.</li>
+            <li><strong>2026 Annual Contribution Limit:</strong> $7,500 for 2026, plus a $1,100 catch-up contribution for savers age 50 and older ($8,600 total).</li>
+            <li><strong>Single Filer Phase-Out Window:</strong> MAGI between $153,000 and $168,000 (2026). Direct contributions are prohibited once MAGI reaches $168,000.</li>
+            <li><strong>Married Filing Jointly Window:</strong> MAGI between $242,000 and $252,000 (2026). Direct contributions phase out completely at $252,000.</li>
           </ul>
 
           <h2>The Backdoor Roth IRA Strategy for High Earners</h2>

@@ -177,7 +177,7 @@
   "/calculators/housing/electricity-cost-calculator": "2026-11-13",
   "/calculators/measurements/length-converter": "2026-11-13",
   "/calculators/measurements/weight-converter": "2026-11-26",
-  "/calculators/measurements/temperature-converter": "2026-11-13",
+  "/calculators/measurements/temperature-converter": "2026-12-13",
   "/calculators/measurements/volume-converter": "2026-11-26",
   "/calculators/measurements/speed-converter": "2026-11-13",
   "/calculators/measurements/area-converter": "2026-11-13",
@@ -351,5 +351,7 @@
   "/calculators/baby/diaper-cost-calculator": "2026-10-24",
   "/calculators/baby/baby-sleep-calculator": "2026-10-24",
   "/calculators/baby/childcare-cost-calculator": "2026-10-24",
-  "/calculators/baby/baby-name-popularity-calculator": "2026-10-24"
+  "/calculators/baby/baby-name-popularity-calculator": "2026-10-24",
+  "/pages/blog/federal-income-tax-brackets-2026": "2026-12-13",
+  "/calculators/science/ohms-law-calculator": "2026-12-13"
 }

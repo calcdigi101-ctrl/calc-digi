@@ -119,7 +119,7 @@ export default function Page() {
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li><strong>Non-Exempt Employees:</strong> Entitled to overtime pay at <strong>1.5 times regular hourly wage</strong> for all hours worked exceeding 40 hours in a single workweek.</li>
-            <li><strong>Exempt Salaried Employees:</strong> Paid a fixed salary regardless of hours worked, with zero overtime eligibility, provided they meet the statutory salary threshold ($43,888 in 2024, rising to $58,656 in 2025) and execute executive, professional, or administrative duties.</li>
+            <li><strong>Exempt Salaried Employees:</strong> Paid a fixed salary regardless of hours worked, with zero overtime eligibility, provided they meet the statutory federal FLSA salary threshold ($35,568 per year / $684 per week baseline, or higher state thresholds such as CA/NY/WA) and execute executive, professional, or administrative duties.</li>
           </ul>
 
           <h2>Salary Negotiation Framework: Converting Offers to Hourly True Worth</h2>

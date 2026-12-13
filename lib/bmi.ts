@@ -12,18 +12,19 @@ export const BMI_CATEGORIES: { id: BmiCategoryId; label: string; from: number; t
 
 /** WHO adult classification, used for the detailed label and the reference table. */
 export const WHO_CLASSES = [
-  { label: "Severe Thinness", range: "< 16", max: 16 },
-  { label: "Moderate Thinness", range: "16 – 17", max: 17 },
-  { label: "Mild Thinness", range: "17 – 18.5", max: 18.5 },
-  { label: "Normal", range: "18.5 – 25", max: 25 },
-  { label: "Overweight", range: "25 – 30", max: 30 },
-  { label: "Obese Class I", range: "30 – 35", max: 35 },
-  { label: "Obese Class II", range: "35 – 40", max: 40 },
-  { label: "Obese Class III", range: "≥ 40", max: Infinity },
+  { label: "Severe Thinness", range: "< 16.0", max: 16 },
+  { label: "Moderate Thinness", range: "16.0 – 16.9", max: 17 },
+  { label: "Mild Thinness", range: "17.0 – 18.4", max: 18.5 },
+  { label: "Normal", range: "18.5 – 24.9", max: 25 },
+  { label: "Overweight", range: "25.0 – 29.9", max: 30 },
+  { label: "Obese Class I", range: "30.0 – 34.9", max: 35 },
+  { label: "Obese Class II", range: "35.0 – 39.9", max: 40 },
+  { label: "Obese Class III", range: "≥ 40.0", max: Infinity },
 ] as const;
 
 export const HEALTHY_MIN = 18.5;
 export const HEALTHY_MAX = 25;
+export const HEALTHY_DISPLAY_MAX = 24.9;
 
 export interface BmiResult {
   bmi: number;

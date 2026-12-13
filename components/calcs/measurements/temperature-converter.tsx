@@ -81,15 +81,6 @@ export const temperatureConverterConfig: CalcConfig = {
         `Apply target transform to °${to}: Result = ${result.toFixed(2)} °${to}.`,
         `Absolute thermodynamic state: T = ${kelvin.toFixed(2)} Kelvin.`,
       ],
-      chart: {
-        type: "donut",
-        title: "Thermodynamic Energy Scale Share",
-        format: "pct",
-        data: [
-          { name: "Absolute Thermal State (K)", value: Math.min(100, Math.max(5, Math.round((kelvin / 373.15) * 100))), color: "#ef4444" },
-          { name: "Reference Range Headroom", value: Math.max(0, 100 - Math.min(100, Math.max(5, Math.round((kelvin / 373.15) * 100)))), color: "#3b82f6" },
-        ],
-      },
     };
   },
 };

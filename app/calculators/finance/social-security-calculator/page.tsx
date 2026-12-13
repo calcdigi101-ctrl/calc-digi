@@ -19,6 +19,7 @@ export default function Page() {
       intro="Analyze your estimated Social Security retirement benefits across claiming ages 62 to 70. Model lifetime cumulative payouts, delayed retirement credits, and actuarial break-even ages under current Social Security Administration formulas."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      dateModifiedOverride="2026-12-13"
       mathExpression="\\text{Benefit} = \\text{PIA} \\times (1 - \\text{Reduction}_{<\\text{FRA}}) \\quad \\text{or} \\quad \\text{Benefit} = \\text{PIA} \\times (1 + 0.08 \\times (\\text{Age} - \\text{FRA}))"
       article={
         <>
@@ -39,7 +40,7 @@ export default function Page() {
 
           <Formula>{"\\text{PIA} = 0.90 \\times \\min(\\text{AIME}, b_1) + 0.32 \\times \\max(0, \\min(\\text{AIME}, b_2) - b_1) + 0.15 \\times \\max(0, \\text{AIME} - b_2)"}</Formula>
           <p>
-            For tax year 2024, the statutory bend points are <Formula>{"b_1 = \\$1{,}174"}</Formula> and <Formula>{"b_2 = \\$7{,}078"}</Formula>.
+            For 2026 eligibility, the statutory SSA bend points are <Formula>{"b_1 = \\$1{,}286"}</Formula> and <Formula>{"b_2 = \\$7{,}749"}</Formula>, with a maximum taxable earnings cap of <strong>$184,500</strong>.
           </p>
           <p>
             Depending on your elected claiming age relative to Full Retirement Age (FRA = 67), the SSA applies exact actuarial percentage adjustments:
@@ -107,8 +108,8 @@ export default function Page() {
             If you claim benefits before Full Retirement Age while continuing to work, the SSA withholds benefits if earnings exceed statutory caps:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
-            <li><strong>Under FRA:</strong> The SSA withholds $1 of benefits for every $2 earned above the annual earnings limit ($22,320 in 2024).</li>
-            <li><strong>Year Reaching FRA:</strong> The limit increases to $59,520, withholding $1 for every $3 earned above the limit.</li>
+            <li><strong>Under FRA:</strong> The SSA withholds $1 of benefits for every $2 earned above the 2026 annual earnings limit ($24,480 in 2026).</li>
+            <li><strong>Year Reaching FRA:</strong> The 2026 limit increases to $65,160, withholding $1 for every $3 earned above the limit in months prior to Full Retirement Age.</li>
             <li><strong>Benefit Recalculation:</strong> Withheld benefits are not permanently lost; upon reaching FRA, the SSA recalculates your monthly check upward to credit the withheld months.</li>
           </ul>
 
@@ -117,7 +118,7 @@ export default function Page() {
             <li><strong>Full Retirement Age (FRA):</strong> The statutory age (66 to 67 depending on birth year) at which an individual qualifies for 100% of their unreduced PIA.</li>
             <li><strong>Delayed Retirement Credits (DRCs):</strong> A 2/3 of 1% monthly benefit increase (8% annually) awarded for each month a worker postpones claiming past FRA up to age 70.</li>
             <li><strong>COLA (Cost-of-Living Adjustment):</strong> Annual percentage adjustments to Social Security benefits based on third-quarter CPI-W inflation metrics.</li>
-            <li><strong>Windfall Elimination Provision (WEP):</strong> A statutory formula reducing Social Security benefits for individuals who receive pensions from non-covered employment (e.g. state teachers).</li>
+            <li><strong>Social Security Fairness Act (WEP &amp; GPO Repealed):</strong> Signed into law on January 5, 2025 (effective retroactively to January 2024), Congress repealed both the Windfall Elimination Provision (WEP) and Government Pension Offset (GPO), restoring full unreduced Social Security benefits for public-sector workers with non-covered pensions.</li>
           </ul>
 
           <div className="space-y-3 pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
@@ -143,7 +144,7 @@ export default function Page() {
         },
         {
           q: "What happens if I continue working after claiming Social Security?",
-          a: "If you are younger than Full Retirement Age, earning above the annual limit ($22,320 in 2024) triggers temporary benefit withholding ($1 for every $2 over the cap). Once you reach Full Retirement Age, the earnings test disappears and you can earn unlimited income with zero benefit reductions.",
+          a: "If you are younger than Full Retirement Age in 2026, earning above the annual limit ($24,480 in 2026) triggers temporary benefit withholding ($1 for every $2 over the cap; $65,160 in the year you reach FRA at $1 per $3). Once you reach Full Retirement Age, the earnings test disappears and you can earn unlimited income with zero benefit reductions.",
         },
         {
           q: "Does my monthly benefit increase if I wait past age 70?",

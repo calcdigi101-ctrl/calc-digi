@@ -8,6 +8,12 @@ import {
   type Category,
   type CategoryId,
 } from "@/lib/calculators";
+import {
+  DIRECTORY_PAGE_SIZE,
+  sortDirectoryCalculators,
+  type DirectorySortOrder,
+} from "@/lib/directorySort";
+import DESCRIPTIONS from "@/lib/calculatorDescriptions.json";
 
 interface CalculatorsExplorerProps {
   categories: Category[];
@@ -27,8 +33,9 @@ export default function CalculatorsExplorer({
 }: CalculatorsExplorerProps) {
   const [activeFilter, setActiveFilter] = useState<FilterId>(defaultFilter);
   const [searchInput, setSearchInput] = useState("");
+  const [sortBy, setSortBy] = useState<DirectorySortOrder>("popular");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [expandedFor, setExpandedFor] = useState<string | null>(null);
+  const [pageMultiplier, setPageMultiplier] = useState<{ key: string; count: number }>({ key: "", count: 1 });
 
   const uniqueCalculators = useMemo(() => buildUniqueCalculators(categories), [categories]);
 
@@ -51,20 +58,27 @@ export default function CalculatorsExplorer({
 
   const query = searchInput.trim().toLowerCase();
 
-  const visibleCalculators = useMemo(
-    () => filterDirectoryCalculators(uniqueCalculators, categories, activeFilter, query),
-    [uniqueCalculators, categories, activeFilter, query]
+  const visibleCalculators = useMemo(() => {
+    const filtered = filterDirectoryCalculators(uniqueCalculators, categories, activeFilter, query);
+    return sortDirectoryCalculators(filtered, sortBy);
+  }, [uniqueCalculators, categories, activeFilter, query, sortBy]);
+
+  const listKey = `${activeFilter}|${query}|${sortBy}`;
+  const multiplier = pageMultiplier.key === listKey ? pageMultiplier.count : 1;
+  const visibleLimit = Math.min(visibleCalculators.length, multiplier * DIRECTORY_PAGE_SIZE);
+  const pagedCalculators = useMemo(
+    () => visibleCalculators.slice(0, visibleLimit),
+    [visibleCalculators, visibleLimit]
   );
+  const remainingCount = Math.max(0, visibleCalculators.length - pagedCalculators.length);
 
-  const listKey = `${activeFilter}|${query}`;
-  const expanded = expandedFor === listKey || query !== "" || activeFilter !== "all";
-  const hiddenOnMobile = expanded ? 0 : Math.max(0, visibleCalculators.length - MOBILE_PREVIEW_COUNT);
-
-  const hasActiveFilters = activeFilter !== defaultFilter || searchInput.trim() !== "";
+  const hasActiveFilters = activeFilter !== defaultFilter || searchInput.trim() !== "" || sortBy !== "popular";
 
   const resetFilters = () => {
     setActiveFilter(defaultFilter);
     setSearchInput("");
+    setSortBy("popular");
+    setPageMultiplier({ key: "", count: 1 });
   };
 
   const headingText = query
@@ -215,39 +229,72 @@ export default function CalculatorsExplorer({
       </aside>
 
       <div className="calc-main">
-        <div className="calc-main-header">
-          <h2>{headingText}</h2>
-          <span className="calc-result-count" aria-live="polite">
-            {formatShowingCount(visibleCalculators.length, uniqueCalculators.length)}
-          </span>
+        <div className="calc-main-header flex-wrap gap-3">
+          <div>
+            <h2>{headingText}</h2>
+            <span className="calc-result-count block mt-0.5" aria-live="polite">
+              {formatShowingCount(visibleCalculators.length, uniqueCalculators.length)}
+              {visibleCalculators.length > DIRECTORY_PAGE_SIZE ? ` (displaying ${pagedCalculators.length})` : ""}
+            </span>
+          </div>
+          <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <span>Sort:</span>
+            <select
+              aria-label="Sort calculators"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as DirectorySortOrder)}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-emerald-500 cursor-pointer"
+            >
+              <option value="popular">Popular First</option>
+              <option value="az">Name (A to Z)</option>
+              <option value="za">Name (Z to A)</option>
+            </select>
+          </label>
         </div>
 
-        {visibleCalculators.length > 0 ? (
+        {pagedCalculators.length > 0 ? (
           <>
           <div className="calc-results-grid">
-            {visibleCalculators.map((calc, i) => {
+            {pagedCalculators.map((calc) => {
               const displayCatId = activeFilter !== "all" ? activeFilter : calc.category;
+              const desc = (DESCRIPTIONS as Record<string, string>)[calc.href] ?? "";
               return (
                 <a
                   key={calc.href}
                   href={calc.href}
-                  className={`health-calc-card${!expanded && i >= MOBILE_PREVIEW_COUNT ? " is-extra" : ""}`}
+                  className="health-calc-card items-start"
                 >
-                  <div className="health-calc-card-icon">{calc.icon}</div>
-                  <div>
+                  <div className="health-calc-card-icon shrink-0">{calc.icon}</div>
+                  <div className="min-w-0 flex-1">
                     <div className="health-calc-card-name">{calc.name}</div>
                     <div className="health-calc-card-cat">{categoryLabelById.get(displayCatId)}</div>
+                    {desc ? (
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-snug">
+                        {desc}
+                      </p>
+                    ) : null}
                   </div>
                 </a>
               );
             })}
           </div>
-          {hiddenOnMobile > 0 && (
-            <button type="button" className="calc-show-all" onClick={() => setExpandedFor(listKey)}>
-              {visibleCalculators.length === 1
-                ? "Show 1 calculator"
-                : `Show all ${visibleCalculators.length} calculators`}
-            </button>
+          {remainingCount > 0 && (
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors cursor-pointer"
+                onClick={() => setPageMultiplier({ key: listKey, count: multiplier + 1 })}
+              >
+                Load {Math.min(DIRECTORY_PAGE_SIZE, remainingCount)} More Calculators ({remainingCount} remaining)
+              </button>
+              <button
+                type="button"
+                className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-500 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors cursor-pointer"
+                onClick={() => setPageMultiplier({ key: listKey, count: Math.ceil(visibleCalculators.length / DIRECTORY_PAGE_SIZE) })}
+              >
+                Show All {visibleCalculators.length}
+              </button>
+            </div>
           )}
           </>
         ) : (

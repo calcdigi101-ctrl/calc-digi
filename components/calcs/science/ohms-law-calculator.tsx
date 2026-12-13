@@ -129,16 +129,7 @@ const config: CalcConfig = {
         `2. Joule Heating Power equation: P = V · I = ${V.toFixed(3)} V × ${I.toFixed(3)} A = ${P.toFixed(2)} W.`,
         `3. Equivalent formulations: P = I² · R = (${I.toFixed(3)})² × ${R.toFixed(3)} = ${P.toFixed(2)} W.`,
         `4. Conductance: G = 1 / R = 1 / ${R.toFixed(3)} = ${(1 / R).toFixed(4)} S.`
-      ],
-      chart: {
-        type: "donut",
-        title: "Electrochemical Power & Thermal Partition (Watts)",
-        data: [
-          { name: "Useful Electrochemical Power", value: Math.max(1, Math.round(P * 0.85)), color: "#2563eb" },
-          { name: "Ohmic Thermal Losses (I²R)", value: Math.max(1, Math.round(P * 0.15)), color: "#ef4444" }
-        ],
-        format: "plain"
-      }
+      ]
     };
   }
 };

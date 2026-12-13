@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { parseAsFloat, parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
+import { parseAsFloat, parseAsInteger, parseAsString, parseAsStringLiteral } from "nuqs";
+import { QuerySync } from "@/components/flagship/engine/QuerySync";
 import { Button } from "@/components/ui/button";
 import { Label, NumberField } from "@/components/ui/field";
 import { Segmented } from "@/components/ui/segmented";
@@ -45,6 +46,8 @@ const CURRENCIES = [
   { symbol: "A$", label: "AUD ($)" },
   { symbol: "₹", label: "INR (₹)" },
 ] as const;
+
+const SSR_FALLBACK_START = "2027-01";
 
 function nextMonth() {
   const d = new Date();
@@ -164,8 +167,42 @@ function InfoTooltip({ text }: { text: string }) {
   );
 }
 
+type MortgageQuery = {
+  price: number;
+  down: number;
+  term: number;
+  rate: number;
+  start: string | null;
+  tax: number;
+  taxu: TaxUnit;
+  ins: number;
+  pmi: number;
+  hoa: number;
+  xm: number;
+  xy: number;
+  xo: number;
+  xod: string | null;
+};
+
+const SSR_DEFAULT_QUERY: MortgageQuery = {
+  price: DEFAULTS.price,
+  down: DEFAULTS.down,
+  term: DEFAULTS.term,
+  rate: DEFAULTS.rate,
+  start: null,
+  tax: DEFAULTS.tax,
+  taxu: DEFAULTS.taxu,
+  ins: DEFAULTS.ins,
+  pmi: DEFAULTS.pmi,
+  hoa: DEFAULTS.hoa,
+  xm: DEFAULTS.xm,
+  xy: DEFAULTS.xy,
+  xo: DEFAULTS.xo,
+  xod: null,
+};
+
 /** Coerce URL state into a safe input */
-function inputFromUrl(q: ReturnType<typeof useQueryStates<typeof urlParsers>>[0], fallbackStart: string): MortgageInput {
+function inputFromUrl(q: MortgageQuery, fallbackStart: string): MortgageInput {
   const ok = (n: number, min: number, max: number) => Number.isFinite(n) && n >= min && n <= max;
   const price = ok(q.price, 1000, 1e9) ? q.price : DEFAULTS.price;
   const down = ok(q.down, 0, price - 1) ? q.down : Math.min(DEFAULTS.down, price * 0.2);
@@ -211,8 +248,7 @@ function MonthYear({
   onMonth: (v: string) => void;
   onYear: (v: string) => void;
 }) {
-  const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 41 }, (_, i) => String(currentYear - 10 + i));
+  const years = useMemo(() => Array.from({ length: 41 }, (_, i) => String(2016 + i)), []);
   return (
     <div className="min-w-0">
       <Label hint={hint}>{label}</Label>
@@ -253,13 +289,25 @@ function MonthYear({
 }
 
 export function MortgageCalculator() {
-  const [q, setQ] = useQueryStates(urlParsers, { history: "replace", scroll: false });
-  const [fallbackStart] = useState(nextMonth);
+  const [q, setQState] = useState<MortgageQuery>(SSR_DEFAULT_QUERY);
+  const setQRef = useRef<((next: Partial<MortgageQuery> | null) => void) | null>(null);
+  const [fallbackStart, setFallbackStart] = useState(SSR_FALLBACK_START);
   const input = useMemo(() => inputFromUrl(q, fallbackStart), [q, fallbackStart]);
   const result = useMemo(() => computeMortgage(input), [input]);
   const [tableMode, setTableMode] = useState<"annual" | "monthly">("annual");
   const [frequency, setFrequency] = useState<Frequency>("monthly");
   const [currency, setCurrency] = useState<string>("$");
+
+  useEffect(() => {
+    const realStart = nextMonth();
+    if (realStart !== SSR_FALLBACK_START) {
+      setFallbackStart(realStart);
+    }
+  }, []);
+
+  const handleUrlSync = useCallback((urlQ: MortgageQuery) => {
+    setQState(urlQ);
+  }, []);
 
   const startStr = q.start ?? fallbackStart;
   const xodStr = q.xod ?? startStr;
@@ -364,7 +412,7 @@ export function MortgageCalculator() {
   });
 
   function commit(v: FormValues) {
-    void setQ({
+    const next: MortgageQuery = {
       price: num(v.price),
       down: num(v.down),
       term: Number(v.term),
@@ -379,7 +427,9 @@ export function MortgageCalculator() {
       xy: num(v.xy),
       xo: num(v.xo),
       xod: num(v.xo) > 0 ? `${v.xoYear}-${v.xoMonth}` : null,
-    });
+    };
+    setQState(next);
+    setQRef.current?.(next);
   }
 
   function onReset() {
@@ -402,7 +452,8 @@ export function MortgageCalculator() {
       xoMonth: fallbackStart.slice(5, 7),
       xoYear: fallbackStart.slice(0, 4),
     });
-    void setQ(null);
+    setQState(SSR_DEFAULT_QUERY);
+    setQRef.current?.(null);
   }
 
   function downloadCSV() {
@@ -869,6 +920,9 @@ export function MortgageCalculator() {
         <ToolGrid form={formPanel} result={resultPanel} />
 
       {/* Amortization Schedule with CSV Download Button */}
+      <Suspense fallback={null}>
+        <QuerySync parsers={urlParsers} onSync={handleUrlSync} setQRef={setQRef} />
+      </Suspense>
       {!hasInvalidInputs && (
       <section aria-labelledby="mc-amort-h" className={cn(card, "mt-8 p-5 sm:p-6")}>
         <div className="flex flex-wrap items-center justify-between gap-3">

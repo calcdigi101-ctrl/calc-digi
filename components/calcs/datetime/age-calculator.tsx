@@ -49,9 +49,14 @@ export const ageCalculatorConfig: CalcConfig = {
       months += 12;
     }
 
-    const approxLifeExp = 82;
-    const pastYears = Math.min(approxLifeExp, Math.max(0, years));
-    const remYears = Math.max(0, approxLifeExp - pastYears);
+    // Exact calendar-date days until next birthday anniversary (handles leap years cleanly)
+    let nextBdayYear = aDate.getUTCFullYear();
+    const candidate = new Date(Date.UTC(nextBdayYear, bDate.getUTCMonth(), bDate.getUTCDate()));
+    if (candidate <= aDate) {
+      nextBdayYear += 1;
+    }
+    const nextBday = new Date(Date.UTC(nextBdayYear, bDate.getUTCMonth(), bDate.getUTCDate()));
+    const daysToNextBirthday = Math.round((nextBday.getTime() - aDate.getTime()) / (1000 * 60 * 60 * 24));
 
     return {
       hero: {
@@ -60,20 +65,11 @@ export const ageCalculatorConfig: CalcConfig = {
         sub: `Total elapsed: ${totalDays.toLocaleString()} days (~${totalWeeks.toLocaleString()} weeks)`,
         tone: "good",
       },
-      chart: {
-        type: "donut",
-        title: "Actuarial Lifespan & Current Epoch Allocation",
-        data: [
-          { name: "Completed Years", value: Math.max(1, years), color: "#10b981" },
-          { name: "Months Elapsed in Current Year", value: Math.max(1, months), color: "#3b82f6" },
-          { name: "Projected Remaining Horizon (Years)", value: Math.max(1, remYears), color: "#f59e0b" },
-        ],
-      },
       metrics: [
         { label: "Total Days Lived", value: `${totalDays.toLocaleString()} days` },
         { label: "Total Weeks Elapsed", value: `${totalWeeks.toLocaleString()} wks` },
         { label: "Total Hours Lived", value: `${totalHours.toLocaleString()} hrs` },
-        { label: "Next Birthday Milestone", value: `In ${365 - (totalDays % 365)} days` },
+        { label: "Next Birthday Milestone", value: months === 0 && days === 0 ? "Today!" : `In ${daysToNextBirthday} days` },
       ],
       breakdown: [
         { label: "Birth Date Anchor", value: bStr },

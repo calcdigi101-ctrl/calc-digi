@@ -95,23 +95,23 @@ export default function Page() {
             ]}
           />
 
-          <h2>IRS Contribution Limits &amp; SECURE 2.0 Act Enhancements</h2>
+          <h2>IRS Contribution Limits &amp; SECURE 2.0 Act Enhancements (2026)</h2>
           <p>
-            The IRS establishes annual statutory ceilings for 401(k), 403(b), and most 457 plans:
+            The IRS establishes annual statutory ceilings under IRS Notice 2025-67 for 401(k), 403(b), and most 457 plans:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
-            <li><strong>Elective Salary Deferral Cap:</strong> $23,000 for tax year 2024 ($23,500 for 2025) across pre-tax and Roth 401(k) employee contributions.</li>
-            <li><strong>Standard Age 50+ Catch-Up:</strong> Individuals age 50 and older can contribute an additional $7,500 in catch-up contributions.</li>
-            <li><strong>SECURE 2.0 Super Catch-Up (Ages 60 to 63):</strong> Starting in 2025, employees aged 60, 61, 62, and 63 can contribute a higher catch-up of up to $11,250 (or 150% of the standard catch-up).</li>
-            <li><strong>Overall Defined Contribution Limit (IRC § 415(c)):</strong> Total additions combining employee deferrals, employer matching, and profit sharing cannot exceed $69,000 (2024) / $70,000 (2025).</li>
+            <li><strong>Elective Salary Deferral Cap:</strong> $24,500 for tax year 2026 across pre-tax and Roth 401(k) employee contributions.</li>
+            <li><strong>Standard Age 50+ Catch-Up:</strong> Individuals age 50 and older can contribute an additional $8,000 in catch-up contributions ($32,500 total) in 2026.</li>
+            <li><strong>SECURE 2.0 Super Catch-Up (Ages 60 to 63):</strong> Employees aged 60, 61, 62, and 63 qualify for an enhanced catch-up limit of $11,250 ($35,750 total elective deferral) in 2026.</li>
+            <li><strong>Overall Defined Contribution Limit (IRC § 415(c)):</strong> Total additions combining employee deferrals, employer matching, and profit sharing cannot exceed $72,000 in 2026 (plus applicable catch-up).</li>
           </ul>
 
           <h2>Mega-Backdoor Roth: Maximizing After-Tax 401(k) Conversions</h2>
           <p>
-            High-earning employees who max out their standard elective salary deferral ($23,000 in 2024) can supercharge wealth accumulation using the <strong>Mega-Backdoor Roth</strong> strategy if their employer's plan permits after-tax contributions:
+            High-earning employees who max out their standard elective salary deferral ($24,500 in 2026) can supercharge wealth accumulation using the <strong>Mega-Backdoor Roth</strong> strategy if their employer&apos;s plan permits after-tax contributions:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
-            <li><strong>Reaching the IRC § 415(c) Limit:</strong> Employees can contribute up to the full $69,000 (2024) overall addition limit using voluntary after-tax payroll contributions.</li>
+            <li><strong>Reaching the IRC § 415(c) Limit:</strong> Employees can contribute up to the full $72,000 (2026) overall addition limit using voluntary after-tax payroll contributions.</li>
             <li><strong>In-Plan Roth Conversion:</strong> Immediately converting after-tax contributions to a designated Roth 401(k) or Roth IRA shields all subsequent decades of growth from future taxation.</li>
             <li><strong>Zero Annual Income Limits:</strong> Unlike traditional Roth IRAs which phase out for high earners, 401(k) after-tax contributions have zero income eligibility limits.</li>
           </ul>
@@ -168,8 +168,8 @@ export default function Page() {
           a: "Withdrawing funds from a 401(k) before age 59½ generally incurs ordinary federal and state income taxes plus a mandatory 10% IRS early withdrawal penalty, unless qualifying for specific IRS exceptions (such as the Rule of 55, total disability, or medical expenses).",
         },
         {
-          q: "What are the 2024 and 2025 401(k) contribution limits?",
-          a: "For 2024, the employee elective deferral limit is $23,000 ($23,500 in 2025). Workers age 50 and older can contribute an additional $7,500 catch-up. Total contributions from all sources (employee plus employer) are capped at $69,000 in 2024 ($70,000 in 2025).",
+          q: "What are the 2026 401(k) contribution limits?",
+          a: "For 2026, the IRS employee elective deferral limit is $24,500. Workers age 50 and older can add an $8,000 catch-up ($32,500 total), while workers aged 60 to 63 qualify for the $11,250 SECURE 2.0 super catch-up. Total combined contributions from employee and employer are capped at $72,000 before catch-ups.",
         },
         {
           q: "What is the Rule of 55 for 401(k) withdrawals?",
