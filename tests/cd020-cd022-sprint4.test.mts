@@ -7,8 +7,10 @@ const REPO = process.cwd();
 
 test("CD-020: Support email, report-error links, and owned social profiles are wired consistently", () => {
   const contactPage = fs.readFileSync(path.join(REPO, "app/pages/contact/page.tsx"), "utf8");
-  assert.match(contactPage, /mailto:\$\{SUPPORT_EMAIL\}|admin@calcdigi\.com/);
+  assert.match(contactPage, /mailto:\$\{SUPPORT_EMAIL\}|support@calcdigi\.com/);
   assert.match(contactPage, /SUPPORT_EMAIL/);
+  assert.match(contactPage, /FORMULAS_EMAIL/);
+  assert.match(contactPage, /PRIVACY_EMAIL/);
   assert.doesNotMatch(contactPage, /calcdigi101@gmail\.com/);
 
   const contactForm = fs.readFileSync(path.join(REPO, "app/pages/contact/ContactForm.tsx"), "utf8");
@@ -16,7 +18,7 @@ test("CD-020: Support email, report-error links, and owned social profiles are w
   assert.match(contactForm, /p\.get\("tool"\)/);
 
   const footer = fs.readFileSync(path.join(REPO, "components/site/Footer.tsx"), "utf8");
-  assert.match(footer, /mailto:\$\{SUPPORT_EMAIL\}|admin@calcdigi\.com/);
+  assert.match(footer, /mailto:\$\{SUPPORT_EMAIL\}|support@calcdigi\.com/);
   assert.doesNotMatch(footer, /calcdigi101@gmail\.com/);
   assert.match(footer, /x\.com\/CalcDigi/);
   assert.match(footer, /linkedin\.com\/in\/calc-digi-b684a6449/);
@@ -24,7 +26,7 @@ test("CD-020: Support email, report-error links, and owned social profiles are w
   assert.match(footer, /github\.com\/calcdigi101-ctrl\/calcdigi-core-calculators/);
 
   const landing = fs.readFileSync(path.join(REPO, "public/landing.html"), "utf8");
-  assert.match(landing, /mailto:admin@calcdigi\.com/);
+  assert.match(landing, /mailto:support@calcdigi\.com/);
   assert.doesNotMatch(landing, /calcdigi101@gmail\.com/);
   assert.match(landing, /github\.com\/calcdigi101-ctrl\/calcdigi-core-calculators/);
 
