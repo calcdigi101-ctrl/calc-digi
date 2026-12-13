@@ -2,6 +2,7 @@ import { Children, cloneElement, isValidElement, type ReactElement, type ReactNo
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isInlineMathExpression, renderLatexToHtml } from "@/lib/latex";
+import { buildReportErrorUrl } from "@/lib/site";
 
 export const card =
   "rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 min-w-0 max-w-full";
@@ -94,6 +95,13 @@ export function CalculatorPage({
               </svg>
               Verified for Accuracy
             </span>
+            <span>•</span>
+            <a
+              href={buildReportErrorUrl(targetUrl)}
+              className="inline-flex items-center gap-1 font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 underline underline-offset-2"
+            >
+              Report an error
+            </a>
           </div>
         </div>
         {children}

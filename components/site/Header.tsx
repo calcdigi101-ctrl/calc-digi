@@ -150,7 +150,7 @@ export function Header() {
       </div>
 
       {/* Existing AI Assistant Dialog Panel (Preserves full chat functionality) */}
-      <div className="ai-assistant-panel" id="ai-panel" role="dialog" aria-label="AI Calculator Assistant">
+      <div className="ai-assistant-panel" id="ai-panel" role="dialog" aria-modal="true" aria-label="AI Calculator Assistant">
         <div className="ai-panel-header">
           <div className="ai-panel-title">
             <span>✨</span> CalcDigi AI Assistant
@@ -158,6 +158,12 @@ export function Header() {
           <button type="button" className="ai-panel-close" id="ai-panel-close" aria-label="Close AI panel">
             ✕
           </button>
+        </div>
+        <div
+          id="ai-disclosure-banner"
+          className="px-4 py-2 text-[11px] leading-snug border-b border-amber-200/80 bg-amber-50/90 text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200"
+        >
+          <strong>AI Disclosure:</strong> Responses are AI-generated for educational help only and are not financial, medical, tax, or legal advice.
         </div>
         <div className="ai-panel-messages" id="ai-panel-messages" aria-live="polite">
           <div className="ai-msg bot">

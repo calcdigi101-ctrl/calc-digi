@@ -169,7 +169,7 @@ export function CategoryInteractiveGrid({
 
         {/* Results Counter & Sort Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 px-1 pt-0.5">
-          <span>
+          <span aria-live="polite" aria-atomic="true">
             Showing <strong className="text-slate-900 dark:text-white">{filteredCalculators.length}</strong> of {category.calculators.length} {category.label} calculators
             {searchQuery ? ` matching "${searchQuery}"` : ""}
           </span>

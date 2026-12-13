@@ -88,6 +88,35 @@ export function MacroCalculator() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  // Live sync URL query params when inputs change so Share links capture active parameters
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!window.location.search && unit === "us" && sex === "male" && age === "28" && ft === "5" && inch === "10" && lb === "170" && activity === 1.55 && goal === "maintain" && dietPlan === "balanced") {
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set("u", unit);
+    url.searchParams.set("sex", sex);
+    url.searchParams.set("age", age);
+    url.searchParams.set("act", String(activity));
+    url.searchParams.set("goal", goal);
+    url.searchParams.set("diet", dietPlan);
+    if (unit === "us") {
+      url.searchParams.set("ft", ft);
+      url.searchParams.set("in", inch);
+      url.searchParams.set("lb", lb);
+      url.searchParams.delete("cm");
+      url.searchParams.delete("kg");
+    } else {
+      url.searchParams.set("cm", cm);
+      url.searchParams.set("kg", kg);
+      url.searchParams.delete("ft");
+      url.searchParams.delete("in");
+      url.searchParams.delete("lb");
+    }
+    window.history.replaceState({}, "", url.toString());
+  }, [unit, sex, age, ft, inch, cm, lb, kg, activity, goal, dietPlan]);
+
   // Convert inputs to metric for Mifflin-St Jeor calculation
   let weightKg = 0;
   let heightCm = 0;
@@ -473,7 +502,7 @@ export function MacroCalculator() {
           </div>
 
           {/* Primary Hero Display */}
-          <div className="mb-4">
+          <div className="mb-4" role="status" aria-live="polite" aria-atomic="true">
             <div className="text-xs text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1">
               <Flame className="w-3.5 h-3.5 text-emerald-500" />
               <span>Target Calorie Intake:</span>

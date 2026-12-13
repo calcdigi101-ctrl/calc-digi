@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/flagship/shell";
-import { SITE_URL } from "@/lib/site";
+import { FORMULAS_EMAIL, PRIVACY_EMAIL, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 import type { Metadata } from "next";
 import { ContactForm } from "./ContactForm";
 
@@ -53,6 +53,21 @@ const SCHEMA_DATA = {
         "@type": "Organization",
         name: "CalcDigi",
         url: `${SITE_URL}/`,
+        email: SUPPORT_EMAIL,
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: SUPPORT_EMAIL,
+            availableLanguage: "English",
+          },
+          {
+            "@type": "ContactPoint",
+            contactType: "technical support",
+            email: FORMULAS_EMAIL,
+            availableLanguage: "English",
+          },
+        ],
         logo: {
           "@type": "ImageObject",
           url: `${SITE_URL}/icon.svg`
@@ -89,7 +104,30 @@ export default function Page() {
                   </div>
                 </div>
               ))}
-              <div style={{ marginTop: 32, padding: 20, background: "var(--c-rule2)", borderRadius: 12, border: "1px solid var(--c-rule)" }}>
+              <div style={{ marginTop: 28, padding: 20, background: "var(--c-surface)", borderRadius: 12, border: "1px solid var(--c-rule)" }}>
+                <strong style={{ display: "block", marginBottom: 10, fontSize: ".95rem" }}>Direct Email Channels</strong>
+                <div style={{ display: "grid", gap: 8, fontSize: ".88rem", color: "var(--c-ink2)" }}>
+                  <div>
+                    Support &amp; Feedback:{" "}
+                    <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: "var(--c-accent-text)", fontWeight: 600, textDecoration: "underline" }}>
+                      {SUPPORT_EMAIL}
+                    </a>
+                  </div>
+                  <div>
+                    Formula Corrections:{" "}
+                    <a href={`mailto:${FORMULAS_EMAIL}`} style={{ color: "var(--c-accent-text)", fontWeight: 600, textDecoration: "underline" }}>
+                      {FORMULAS_EMAIL}
+                    </a>
+                  </div>
+                  <div>
+                    Privacy Inquiries:{" "}
+                    <a href={`mailto:${PRIVACY_EMAIL}`} style={{ color: "var(--c-accent-text)", fontWeight: 600, textDecoration: "underline" }}>
+                      {PRIVACY_EMAIL}
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div style={{ marginTop: 18, padding: 20, background: "var(--c-rule2)", borderRadius: 12, border: "1px solid var(--c-rule)" }}>
                 <p style={{ fontSize: ".85rem", color: "var(--c-ink2)", margin: 0, lineHeight: 1.7 }}>
                   <strong>Note:</strong> CalcDigi calculators are for informational purposes only. For medical emergencies, call 911. For
                   financial advice, consult a licensed professional.

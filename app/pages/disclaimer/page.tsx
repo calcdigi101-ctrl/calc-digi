@@ -3,11 +3,11 @@ import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  "title": "Disclaimer",
-  "description": "CalcDigi Disclaimer — important information about the accuracy and limitations of our online calculators.",
-  "openGraph": {
-    "title": "Disclaimer",
-    "description": "CalcDigi Disclaimer — important information about the accuracy and limitations of our online calculators.",
+  title: "Disclaimer",
+  description: "CalcDigi Disclaimer: important information about the accuracy and limitations of our online calculators.",
+  openGraph: {
+    title: "Disclaimer",
+    description: "CalcDigi Disclaimer: important information about the accuracy and limitations of our online calculators.",
     "type": "website",
     "url": `${SITE_URL}/pages/disclaimer`,
     "siteName": "CalcDigi",

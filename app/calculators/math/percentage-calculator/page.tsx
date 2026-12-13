@@ -105,7 +105,7 @@ const FRACTION_ROWS = [
 ];
 
 const RELATED = [
-  { href: "/calculators/finance/discount-calculator", icon: "🏷️", name: "Discount Calculator" },
+  { href: "/calculators/business/discount-calculator", icon: "🏷️", name: "Discount Calculator" },
   { href: "/calculators/business/sales-tax-calculator", icon: "🧾", name: "Sales Tax Calculator" },
   { href: "/calculators/math/fraction-calculator", icon: "½", name: "Fraction Calculator" },
   { href: "/calculators/math/ratio-calculator", icon: "⚖️", name: "Ratio Calculator" },
@@ -313,7 +313,7 @@ export default function Page() {
               <strong>Finding a Tip:</strong> To find a 20% tip on a $65 restaurant bill, multiply 65 by 0.20 to get $13.
             </li>
             <li>
-              <strong>Finding a Discount:</strong> A $120 jacket with a 25% discount means you save $30 (120 x 0.25), so the final price is $90. You can also calculate sale prices with our <Link href="/calculators/finance/discount-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">discount calculator</Link>.
+              <strong>Finding a Discount:</strong> A $120 jacket with a 25% discount means you save $30 (120 x 0.25), so the final price is $90. You can also calculate sale prices with our <Link href="/calculators/business/discount-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">discount calculator</Link>.
             </li>
             <li>
               <strong>Percentage Increase:</strong> If your rent goes from $1,200 to $1,320, the increase is $120. Divide 120 by 1,200 to get 0.10, which is a 10% increase.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { sendContactMessage, type ContactState } from "./actions";
 
 const TOPICS = ["General Feedback", "Bug Report", "Calculator Suggestion", "Privacy Question", "Business Inquiry", "Other"];
@@ -8,6 +8,28 @@ const TOPICS = ["General Feedback", "Bug Report", "Calculator Suggestion", "Priv
 export function ContactForm() {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContactMessage, { status: "idle", message: "" });
   const f = state.status === "error" ? state.fields : undefined;
+  const [topicValue, setTopicValue] = useState(f?.topic ?? "");
+  const [prefillMessage, setPrefillMessage] = useState(f?.message ?? "");
+
+  useEffect(() => {
+    if (f?.topic) setTopicValue(f.topic);
+    if (f?.message) setPrefillMessage(f.message);
+  }, [f?.topic, f?.message]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const p = new URLSearchParams(window.location.search);
+    const topic = p.get("topic");
+    const tool = p.get("tool");
+    if (topic && TOPICS.includes(topic)) {
+      setTopicValue(topic);
+    }
+    if (tool) {
+      setPrefillMessage((prev) =>
+        prev || `Calculator URL: https://www.calcdigi.com${tool.startsWith("/") ? tool : `/${tool}`}\n\nIssue or expected result:\n`
+      );
+    }
+  }, []);
 
   return (
     <form className="contact-form" action={action} key={state.status === "ok" ? "sent" : "form"}>
@@ -22,9 +44,9 @@ export function ContactForm() {
       </div>
       <div className="cf-group">
         <label htmlFor="cf-subject">Subject</label>
-        <select id="cf-subject" name="topic" required defaultValue={f?.topic ?? ""}>
+        <select id="cf-subject" name="topic" required value={topicValue} onChange={(e) => setTopicValue(e.target.value)}>
           <option value="" disabled>
-            — Select a topic —
+            -- Select a topic --
           </option>
           {TOPICS.map((t) => (
             <option key={t}>{t}</option>
@@ -33,7 +55,16 @@ export function ContactForm() {
       </div>
       <div className="cf-group">
         <label htmlFor="cf-msg">Message</label>
-        <textarea id="cf-msg" name="message" required minLength={10} maxLength={5000} defaultValue={f?.message} placeholder="Tell us what's on your mind..." />
+        <textarea
+          id="cf-msg"
+          name="message"
+          required
+          minLength={10}
+          maxLength={5000}
+          value={prefillMessage}
+          onChange={(e) => setPrefillMessage(e.target.value)}
+          placeholder="Tell us what's on your mind..."
+        />
       </div>
       {/* Honeypot for bots; hidden from people and assistive tech. */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
