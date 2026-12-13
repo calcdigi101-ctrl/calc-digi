@@ -6,7 +6,7 @@
 - [Full Knowledge Base (LLMs-Full)](https://www.calcdigi.com/llms-full.txt): Complete directory of all 325 calculators with exact mathematical formulas, input requirements, and verified FAQs.
 - [Machine-Readable Tools Index (JSON)](https://www.calcdigi.com/tools.json): Direct structured API feed of all tools.
 - [XML Sitemap](https://www.calcdigi.com/sitemap.xml): Complete machine-readable XML index of all pages.
-- [All Calculators Directory](https://www.calcdigi.com/pages/calculators): Searchable directory of all calculators.
+- [All Calculators Directory](https://www.calcdigi.com/calculators): Searchable directory of all calculators.
 
 ## Core Computation Methodology & Technical Standards
 - Leadership & Authorship: Founded and directed by Ali Zain (Founder, Creator & Product Director) with technical architecture by Tassawar Hussain (Co-Founder & Lead Software Architect), engineered under Devcipator.

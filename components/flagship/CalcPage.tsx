@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/site";
 import { MATH_SOLVERS, type MathSolverConfig } from "@/lib/mathSolvers";
 import { getCompleteCalculatorFaqs } from "@/lib/calcFaqs";
 import { ALL_CALCULATORS } from "@/lib/calculators";
+import { getCalcOgUrl } from "@/lib/og";
 
 /**
  * Shared server-rendered frame for every redesigned calculator: JSON-LD,
@@ -292,6 +293,7 @@ export function CalcPage({
 }
 
 export function calcMetadata(path: string, title: string, description: string): Metadata {
+  const ogImage = getCalcOgUrl(path);
   return {
     title,
     description,
@@ -304,7 +306,7 @@ export function calcMetadata(path: string, title: string, description: string): 
       siteName: "CalcDigi",
       images: [
         {
-          url: `${SITE_URL}/og-image.png`,
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: `${title} - CalcDigi`,
@@ -315,7 +317,7 @@ export function calcMetadata(path: string, title: string, description: string): 
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}/og-image.png`],
+      images: [ogImage],
       creator: "@CalcDigi",
       site: "@CalcDigi",
     },

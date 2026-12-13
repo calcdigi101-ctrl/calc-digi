@@ -21,6 +21,15 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://www.calcdigi.com/calculators/business/sales-tax-calculator",
     type: "website",
+    images: [{ url: "https://www.calcdigi.com/api/og?type=calc&slug=sales-tax-calculator", width: 1200, height: 630, alt: "CalcDigi sales-tax-calculator card" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["https://www.calcdigi.com/api/og?type=calc&slug=sales-tax-calculator"],
+    creator: "@CalcDigi",
+    site: "@CalcDigi",
   },
 };
 

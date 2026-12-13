@@ -107,7 +107,7 @@ export default function StudyHoursCalculatorPage() {
       authorOverride={{
         "@type": "Person",
         name: "CalcDigi Academic Team",
-        url: "https://www.calcdigi.com/about",
+        url: "https://www.calcdigi.com/pages/about",
       }}
       datePublishedOverride="2026-11-01"
       dateModifiedOverride="2026-11-15"

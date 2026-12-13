@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: "CalcDigi",
     images: [
       {
-        url: "https://www.calcdigi.com/og-image.png",
+        url: "https://www.calcdigi.com/api/og?type=calc&slug=percentage-calculator",
         width: 1200,
         height: 630,
         alt: "Percentage Calculator - CalcDigi",
@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: ["https://www.calcdigi.com/api/og?type=calc&slug=percentage-calculator"],
     title: FULL_TITLE,
     description: DESCRIPTION,
     creator: "@CalcDigi",
@@ -129,7 +130,7 @@ export default function Page() {
       authorOverride={{
         "@type": "Person",
         name: "CalcDigi Math Team",
-        url: "https://www.calcdigi.com/about",
+        url: "https://www.calcdigi.com/pages/about",
       }}
       howToNameOverride="How to Calculate Percentages Online"
       datePublishedOverride="2026-01-01"

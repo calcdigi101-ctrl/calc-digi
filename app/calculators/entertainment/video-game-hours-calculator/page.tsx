@@ -91,7 +91,7 @@ export default function VideoGameHoursPage() {
       authorOverride={{
         "@type": "Person",
         name: "CalcDigi Gaming Team",
-        url: "https://www.calcdigi.com/about",
+        url: "https://www.calcdigi.com/pages/about",
       }}
       datePublishedOverride="2026-10-25"
       dateModifiedOverride="2026-11-17"
