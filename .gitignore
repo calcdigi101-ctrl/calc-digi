@@ -14,3 +14,6 @@ out/
 scripts/.legacy_counts.json
 __pycache__/
 !.env.example
+
+.vercel
+.env*

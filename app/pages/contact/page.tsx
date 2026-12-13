@@ -105,24 +105,12 @@ export default function Page() {
                 </div>
               ))}
               <div style={{ marginTop: 28, padding: 20, background: "var(--c-surface)", borderRadius: 12, border: "1px solid var(--c-rule)" }}>
-                <strong style={{ display: "block", marginBottom: 10, fontSize: ".95rem" }}>Direct Email Channels</strong>
+                <strong style={{ display: "block", marginBottom: 10, fontSize: ".95rem" }}>Direct Email Contact</strong>
                 <div style={{ display: "grid", gap: 8, fontSize: ".88rem", color: "var(--c-ink2)" }}>
                   <div>
-                    Support &amp; Feedback:{" "}
+                    Support, Formula Corrections &amp; Privacy:{" "}
                     <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: "var(--c-accent-text)", fontWeight: 600, textDecoration: "underline" }}>
                       {SUPPORT_EMAIL}
-                    </a>
-                  </div>
-                  <div>
-                    Formula Corrections:{" "}
-                    <a href={`mailto:${FORMULAS_EMAIL}`} style={{ color: "var(--c-accent-text)", fontWeight: 600, textDecoration: "underline" }}>
-                      {FORMULAS_EMAIL}
-                    </a>
-                  </div>
-                  <div>
-                    Privacy Inquiries:{" "}
-                    <a href={`mailto:${PRIVACY_EMAIL}`} style={{ color: "var(--c-accent-text)", fontWeight: 600, textDecoration: "underline" }}>
-                      {PRIVACY_EMAIL}
                     </a>
                   </div>
                 </div>
