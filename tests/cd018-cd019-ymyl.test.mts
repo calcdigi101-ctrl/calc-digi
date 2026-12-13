@@ -44,4 +44,10 @@ test("CD-019: Finance & Social Security YMYL pages use 2026 statutory figures an
   const free = fs.readFileSync(path.join(REPO, "app/calculators/finance/freelancer-tax-calculator/page.tsx"), "utf8");
   assert.match(free, /72\.5 cents/);
   assert.match(free, /\$184,500/);
+
+  const articles = fs.readFileSync(path.join(REPO, "lib", "articles.ts"), "utf8");
+  assert.match(articles, /remoteDay > localDay/);
+  assert.match(articles, /\$12,400/);
+  assert.match(articles, /\$16,100/);
+  assert.match(articles, /"updated_at": "2026-12-13"/);
 });

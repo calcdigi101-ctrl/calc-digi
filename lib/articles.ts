@@ -7,7 +7,8 @@ import { CONSOLIDATED_BLOG_SLUGS } from "@/lib/blogAttribution";
  *
  * Built-in articles live here so every environment (Preview, local builds)
  * renders them; articles published in Supabase (Production only) are merged
- * in and win on a slug clash.
+ * in and win only when a Supabase row does not exist locally or has a strictly
+ * newer updated_at date than the version-controlled entry.
  */
 
 export type Article = {
@@ -167,7 +168,11 @@ export async function getArticles(): Promise<Article[]> {
     LOCAL_ARTICLES.filter((a) => !CONSOLIDATED_BLOG_SLUGS.has(a.slug)).map((a) => [a.slug, a])
   );
   for (const a of remote) {
-    if (!CONSOLIDATED_BLOG_SLUGS.has(a.slug)) {
+    if (CONSOLIDATED_BLOG_SLUGS.has(a.slug)) continue;
+    const local = bySlug.get(a.slug);
+    const remoteDay = (a.updated_at || a.published_at || "").slice(0, 10);
+    const localDay = (local?.updated_at || local?.published_at || "").slice(0, 10);
+    if (!local || remoteDay > localDay) {
       bySlug.set(a.slug, a);
     }
   }
