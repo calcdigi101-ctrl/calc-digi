@@ -110,7 +110,7 @@ export function BabyNamePopularityEraSpectrumChart() {
           <div className="flex items-center gap-2">
             <span className="text-xl">✨</span>
             <h3 className="text-base font-bold text-slate-900 dark:text-white sm:text-lg">
-              Historical Baby Name Diversification Spectrum (1880–2026)
+              Historical Baby Name Diversification Spectrum (1880–2023)
             </h3>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">

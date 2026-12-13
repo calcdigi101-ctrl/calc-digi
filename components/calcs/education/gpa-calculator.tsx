@@ -15,7 +15,6 @@ export const gpaConfig: CalcConfig = {
       label: "Current Cumulative GPA (Prior Terms)",
       default: 3.45,
       min: 0.0,
-      max: 5.0,
     },
     {
       kind: "number",
