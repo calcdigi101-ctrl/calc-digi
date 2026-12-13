@@ -1,8 +1,8 @@
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.calcdigi.com";
 
-export const SUPPORT_EMAIL = "support@calcdigi.com";
-export const FORMULAS_EMAIL = "formulas@calcdigi.com";
-export const PRIVACY_EMAIL = "privacy@calcdigi.com";
+export const SUPPORT_EMAIL = "admin@calcdigi.com";
+export const FORMULAS_EMAIL = "admin@calcdigi.com";
+export const PRIVACY_EMAIL = "admin@calcdigi.com";
 
 export const SOCIAL_PROFILES = [
   { label: "X (Twitter)", href: "https://x.com/CalcDigi" },
