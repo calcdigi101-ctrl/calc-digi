@@ -107,15 +107,15 @@ export default function AgeCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Computing exact age between a birth date B = (Y_b, M_b, D_b) and an observation date A = (Y_a, M_a, D_a) requires borrow-and-carry modulo arithmetic across non-uniform calendar bases. The naive subtraction of calendar years (Y_a - Y_b) produces an error whenever the observation date precedes the individual&apos;s annual birth anniversary.
           </p>
-          <Formula>{"\text{Age}_{\text{years}} = Y_a - Y_b - \mathbb{I}\left( (M_a < M_b) \lor (M_a = M_b \land D_a < D_b) \right)"}</Formula>
+          <Formula>{"\\text{Age}_{\\text{years}} = Y_a - Y_b - \\mathbb{I}\\left( (M_a < M_b) \\lor (M_a = M_b \\land D_a < D_b) \\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Where indicator function I evaluates to 1 if the annual anniversary has not yet occurred in the current observation year, and 0 otherwise. When decomposing residual days, if D_a &lt; D_b, the algorithm borrows the day count L_prev of the month immediately preceding M_a:
           </p>
-          <Formula>{"D_{\text{residual}} = D_a - D_b + L_{\text{prev}}(Y_a, M_a - 1), \quad M_{\text{residual}} = (M_a - M_b - 1) \pmod{12}"}</Formula>
+          <Formula>{"D_{\\text{residual}} = D_a - D_b + L_{\\text{prev}}(Y_a, M_a - 1), \\quad M_{\\text{residual}} = (M_a - M_b - 1) \\pmod{12}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For total continuous solar days elapsed, astronomical algorithms convert both calendar dates into continuous Julian Day Numbers (JDN), eliminating calendar irregularities entirely:
           </p>
-          <Formula>{"\Delta \text{Days} = \text{JDN}(Y_a, M_a, D_a) - \text{JDN}(Y_b, M_b, D_b)"}</Formula>
+          <Formula>{"\\Delta \\text{Days} = \\text{JDN}(Y_a, M_a, D_a) - \\text{JDN}(Y_b, M_b, D_b)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             This continuous day count forms the empirical basis for actuarial mortality tables, neonatal developmental screening percentiles, and commercial insurance risk scoring. To analyze how individual day totals impact long-term financial milestones, explore our <Link href="/calculators/finance/retirement-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">retirement calculator</Link> and calculate compounding health metrics in our <Link href="/calculators/health/bmi-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">BMI calculator</Link>.
           </p>
@@ -181,7 +181,7 @@ export default function AgeCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In quantitative actuarial science and demographic life insurance underwriting, human mortality hazard rates obey the Gompertz-Makeham law of mortality. The mathematical formulation defines the force of mortality mu(x) at chronological age x as the sum of an age-independent extrinsic hazard component alpha and an age-dependent intrinsic senescent component that scales exponentially with chronological age:
           </p>
-          <Formula>{"\mu(x) = \alpha + \beta \cdot e^{\gamma x}"}</Formula>
+          <Formula>{"\\mu(x) = \\alpha + \\beta \\cdot e^{\\gamma x}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Where alpha accounts for accidental deaths and extrinsic environmental hazards, beta represents basal vulnerability, and gamma characterizes the biological rate of exponential aging (typically corresponding to a mortality doubling time of roughly 8.0 years in modern industrialized nations). By incorporating Gompertzian hazard dynamics into institutional pension risk management, life insurance actuaries price defined-benefit annuities and forecast aggregate pension solvency over multi-decade horizons.
           </p>

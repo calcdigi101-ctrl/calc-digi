@@ -99,15 +99,15 @@ export default function SolarPanelCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The required daily direct current generation (E_DC, in kWh) accounting for system derate factor (η_sys = 1 - Loss% / 100) is:
           </p>
-          <Formula>{"E_{DC} = \frac{E_{target} (kWh/day)}{\eta_{sys}}"}</Formula>
+          <Formula>{"E_{DC} = \\frac{E_{target} (kWh/day)}{\\eta_{sys}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The required DC array nameplate capacity (P_array, in kW) and total panel quantity (N_panels) based on regional Peak Sun Hours (PSH) are:
           </p>
-          <Formula>{"P_{array} (kW) = \frac{E_{DC}}{PSH}, \quad N_{panels} = \left\lceil \frac{P_{array} \times 1,000}{P_{panel} (Watts)} \right\rceil"}</Formula>
+          <Formula>{"P_{array} (kW) = \\frac{E_{DC}}{PSH}, \\quad N_{panels} = \\left\\lceil \\frac{P_{array} \\times 1,000}{P_{panel} (Watts)} \\right\\rceil"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Expected annual AC energy yield (E_annual, in kWh/year) is computed as:
           </p>
-          <Formula>{"E_{annual} = P_{installed} (kW) \times PSH \times \eta_{sys} \times 365 days"}</Formula>
+          <Formula>{"E_{annual} = P_{installed} (kW) \\times PSH \\times \\eta_{sys} \\times 365 days"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             To size string conductor runs from the roof combiner box to the inverter, calculate voltage drop in our <Link href="/calculators/electronics/wire-gauge-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">wire gauge calculator</Link> and calculate circuit resistance in our <Link href="/calculators/electronics/ohms-law-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ohms law calculator</Link>.
           </p>

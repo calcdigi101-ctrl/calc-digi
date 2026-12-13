@@ -97,19 +97,19 @@ export default function BusinessLoanCalculatorPage() {
             In commercial finance, an amortizing term loan requires equal periodic payments comprising interest on the outstanding balance and partial principal liquidation. The monthly debt service formula is derived from the present value of an ordinary annuity:
           </p>
           <Formula>
-            {"M = P \cdot \left[ \frac{r \cdot (1 + r)^n}{(1 + r)^n - 1} \right]"}
+            {"M = P \\cdot \\left[ \\frac{r \\cdot (1 + r)^n}{(1 + r)^n - 1} \\right]"}
           </Formula>
           <p>
             Where M is the monthly commercial debt service payment, P is the gross loan principal disbursed, r is the periodic monthly interest rate (r_annual / 12), and n is the total number of amortization periods (loan term in years × 12). The total cumulative repayment obligation over the complete borrowing term is:
           </p>
           <Formula>
-            {"\text{Total Repayment} = n \cdot M, \quad \text{Cumulative Interest} = (n \cdot M) - P"}
+            {"\\text{Total Repayment} = n \\cdot M, \\quad \\text{Cumulative Interest} = (n \\cdot M) - P"}
           </Formula>
           <p>
             When financial institutions assess loan affordability, they benchmark operating earnings before interest, taxes, depreciation, and amortization (EBITDA) against annual debt service obligations:
           </p>
           <Formula>
-            {"\text{DSCR} = \frac{\text{Net Operating Income}}{\text{Annual Debt Service}} = \frac{\text{EBITDA} - \text{Unfunded CapEx}}{12 \cdot M}"}
+            {"\\text{DSCR} = \\frac{\\text{Net Operating Income}}{\\text{Annual Debt Service}} = \\frac{\\text{EBITDA} - \\text{Unfunded CapEx}}{12 \\cdot M}"}
           </Formula>
           <p>
             Commercial borrowers integrate debt repayment schedules with <Link href="/calculators/business/business-revenue-calculator">annualized revenue run-rates</Link> and monitor monthly net cash burn using the <Link href="/calculators/business/burn-rate-calculator">startup burn rate calculator</Link> to ensure solvency covenants are maintained.
@@ -202,7 +202,7 @@ export default function BusinessLoanCalculatorPage() {
             Commercial loan agreements include affirmative and negative financial covenants designed to protect the lender&apos;s capital. In addition to the Debt Service Coverage Ratio (DSCR), lenders enforce Leverage Ratios and Minimum Tangible Net Worth thresholds:
           </p>
           <Formula>
-            {"\text{Leverage Ratio} = \frac{\text{Total Senior Funded Debt}}{\text{Adjusted EBITDA}} \le 3.50\times"}
+            {"\\text{Leverage Ratio} = \\frac{\\text{Total Senior Funded Debt}}{\\text{Adjusted EBITDA}} \\le 3.50\\times"}
           </Formula>
           <p>
             Violating a financial covenant constitutes a technical default, granting the lender legal authority to freeze revolving credit lines, accelerate the entire unpaid principal balance, or increase the interest rate to penalty default rates (+3.0% to +5.0%). Borrowers monitor debt ratios alongside <Link href="/calculators/business/startup-valuation-calculator">equity valuation metrics</Link> and optimize payment terms with the <Link href="/calculators/business/invoice-calculator">invoice terms calculator</Link>.
@@ -217,7 +217,7 @@ export default function BusinessLoanCalculatorPage() {
             Commercial real estate and equipment lending frequently utilize balloon note structures where monthly installments are calculated using a 20-year or 25-year theoretical amortization schedule, but the entire remaining principal balance matures after a 5-year or 7-year balloon term. Borrowers must either secure refinancing from another commercial lender, pay off the balloon balance in cash, or sell the underlying asset.
           </p>
           <Formula>
-            {"\text{Balloon Balance} = P \cdot (1 + r)^m - M \cdot \left[ \frac{(1 + r)^m - 1}{r} \right]"}
+            {"\\text{Balloon Balance} = P \\cdot (1 + r)^m - M \\cdot \\left[ \\frac{(1 + r)^m - 1}{r} \\right]"}
           </Formula>
           <p>
             Where m is the balloon maturity month. If macroeconomic credit conditions tighten or property appraisal valuations decline during the loan term, borrowers face acute refinancing shortfalls. Financial officers track debt burdens against recurring cash flow using the <Link href="/calculators/business/business-revenue-calculator">business revenue calculator</Link> and evaluate total capital returns with the <Link href="/calculators/business/roi-calculator">ROI calculator</Link> to build adequate sinking fund reserves ahead of debt maturity dates.

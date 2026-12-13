@@ -94,19 +94,19 @@ export default function FinalGradeCalculatorPage() {
             First-Principles Mathematical Derivation: The Final Exam Requirement Equation
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Let <Formula>{"C"}</Formula> represent your current course percentage average prior to taking the final exam (<Formula>{"0 \le C \le 100"}</Formula>). Let <Formula>{"W"}</Formula> denote the final examination&apos;s percentage weight expressed as a decimal (<Formula>{"0 < W < 1"}</Formula>), such that the cumulative weight of coursework completed to date is <Formula>{"1 - W"}</Formula>. Let <Formula>{"T"}</Formula> denote your target final course percentage (e.g., 90.0% for an A, or 80.0% for a B), and let <Formula>{"\text{EC}"}</Formula> represent raw extra credit course points. The cumulative course grade <Formula>{"G"}</Formula> is modeled by:
+            Let <Formula>{"C"}</Formula> represent your current course percentage average prior to taking the final exam (<Formula>{"0 \\le C \\le 100"}</Formula>). Let <Formula>{"W"}</Formula> denote the final examination&apos;s percentage weight expressed as a decimal (<Formula>{"0 < W < 1"}</Formula>), such that the cumulative weight of coursework completed to date is <Formula>{"1 - W"}</Formula>. Let <Formula>{"T"}</Formula> denote your target final course percentage (e.g., 90.0% for an A, or 80.0% for a B), and let <Formula>{"\\text{EC}"}</Formula> represent raw extra credit course points. The cumulative course grade <Formula>{"G"}</Formula> is modeled by:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"G = [C \times (1 - W)] + (F \times W) + \text{EC}"}</Formula>
+            <Formula>{"G = [C \\times (1 - W)] + (F \\times W) + \\text{EC}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Where <Formula>{"F"}</Formula> is the score achieved on the final examination. To find the minimum final exam score <Formula>{"F_{\text{req}}"}</Formula> necessary to satisfy the condition <Formula>{"G \ge T"}</Formula>, we rearrange the linear equation by isolating <Formula>{"F"}</Formula>:
+            Where <Formula>{"F"}</Formula> is the score achieved on the final examination. To find the minimum final exam score <Formula>{"F_{\\text{req}}"}</Formula> necessary to satisfy the condition <Formula>{"G \\ge T"}</Formula>, we rearrange the linear equation by isolating <Formula>{"F"}</Formula>:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"F_{\text{req}} = \frac{T - [C \times (1 - W)] - \text{EC}}{W}"}</Formula>
+            <Formula>{"F_{\\text{req}} = \\frac{T - [C \\times (1 - W)] - \\text{EC}}{W}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
@@ -114,19 +114,19 @@ export default function FinalGradeCalculatorPage() {
           </p>
           <ul className="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
-              <strong>Locked Grade (<Formula>{"F_{\text{req}} \le 0"}</Formula>):</strong> Your secured points <Formula>{"C \times (1 - W) + \text{EC}"}</Formula> already equal or exceed the target <Formula>{"T"}</Formula>. You can achieve your desired grade with zero points on the final.
+              <strong>Locked Grade (<Formula>{"F_{\\text{req}} \\le 0"}</Formula>):</strong> Your secured points <Formula>{"C \\times (1 - W) + \\text{EC}"}</Formula> already equal or exceed the target <Formula>{"T"}</Formula>. You can achieve your desired grade with zero points on the final.
             </li>
             <li>
-              <strong>High Feasibility (<Formula>{"0 < F_{\text{req}} \le 75\%"}</Formula>):</strong> The required score lies well below your historical course average, providing a substantial safety cushion.
+              <strong>High Feasibility (<Formula>{"0 < F_{\\text{req}} \\le 75\\%"}</Formula>):</strong> The required score lies well below your historical course average, providing a substantial safety cushion.
             </li>
             <li>
-              <strong>Realistic Target (<Formula>{"75\% < F_{\text{req}} \le 90\%"}</Formula>):</strong> The target requires solid mastery and focused review, modeled through our <Link href="/calculators/education/study-hours-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">study hours calculator</Link>.
+              <strong>Realistic Target (<Formula>{"75\\% < F_{\\text{req}} \\le 90\\%"}</Formula>):</strong> The target requires solid mastery and focused review, modeled through our <Link href="/calculators/education/study-hours-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">study hours calculator</Link>.
             </li>
             <li>
-              <strong>Challenging Stretch (<Formula>{"90\% < F_{\text{req}} \le 100\%"}</Formula>):</strong> Demands near-flawless exam performance, requiring comprehensive practice with our <Link href="/calculators/education/test-score-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">test score calculator</Link>.
+              <strong>Challenging Stretch (<Formula>{"90\\% < F_{\\text{req}} \\le 100\\%"}</Formula>):</strong> Demands near-flawless exam performance, requiring comprehensive practice with our <Link href="/calculators/education/test-score-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">test score calculator</Link>.
             </li>
             <li>
-              <strong>Statistically Unattainable (<Formula>{"F_{\text{req}} > 100\%"}</Formula>):</strong> The target cannot be attained under standard grading without instructor curves.
+              <strong>Statistically Unattainable (<Formula>{"F_{\\text{req}} > 100\\%"}</Formula>):</strong> The target cannot be attained under standard grading without instructor curves.
             </li>
           </ul>
 
@@ -160,7 +160,7 @@ export default function FinalGradeCalculatorPage() {
             A sophomore business student holds a current average of 91.2% in Intermediate Microeconomics heading into the final examination. The final exam represents 25% of the total course syllabus, and the student has earned 1.5 points of raw bonus extra credit through seminar participation. The student wishes to secure a final grade of A- (90.0%).
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Applying the derivation formula: completed coursework represents <Formula>{"1 - 0.25 = 0.75"}</Formula> of the syllabus. Secured course points equal <Formula>{"(91.2 \times 0.75) + 1.5 = 68.40 + 1.5 = 69.90 \text{ points}"}</Formula>. To achieve the 90.0% target, the net points required from the final exam are <Formula>{"90.0 - 69.90 = 20.10 \text{ points}"}</Formula>. Dividing by the exam weight yields: <Formula>{"F_{\text{req}} = 20.10 / 0.25 = 80.40\%"}</Formula>. The student only needs to score an 80.4% (a low B-) on the final to protect their A- grade, allowing them to shift preparation hours toward more vulnerable subjects evaluated in our <Link href="/calculators/education/cgpa-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">CGPA calculator</Link>.
+            Applying the derivation formula: completed coursework represents <Formula>{"1 - 0.25 = 0.75"}</Formula> of the syllabus. Secured course points equal <Formula>{"(91.2 \\times 0.75) + 1.5 = 68.40 + 1.5 = 69.90 \\text{ points}"}</Formula>. To achieve the 90.0% target, the net points required from the final exam are <Formula>{"90.0 - 69.90 = 20.10 \\text{ points}"}</Formula>. Dividing by the exam weight yields: <Formula>{"F_{\\text{req}} = 20.10 / 0.25 = 80.40\\%"}</Formula>. The student only needs to score an 80.4% (a low B-) on the final to protect their A- grade, allowing them to shift preparation hours toward more vulnerable subjects evaluated in our <Link href="/calculators/education/cgpa-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">CGPA calculator</Link>.
           </p>
 
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">
@@ -170,7 +170,7 @@ export default function FinalGradeCalculatorPage() {
             A pre-pharmacy student struggles with Organic Chemistry, holding an average of 64.5% across midterms and quizzes. The university requires a minimum grade of C (70.0%) for prerequisite degree credit. The final exam carries a heavy 35% syllabus weight with zero extra credit.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Coursework completed to date represents <Formula>{"1 - 0.35 = 0.65"}</Formula> of the syllabus, generating <Formula>{"64.5 \times 0.65 = 41.925 \text{ points}"}</Formula>. To cross the 70.0% passing threshold, the student requires <Formula>{"70.0 - 41.925 = 28.075 \text{ points}"}</Formula> from the final exam. The required score is: <Formula>{"F_{\text{req}} = 28.075 / 0.35 = 80.21\%"}</Formula>. Scoring an 80.21% (a B- mark) rescues the course from failing status, preserving graduation timelines and preventing academic probation on official transcripts modeled in our <Link href="/calculators/education/percentage-grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage grade calculator</Link>.
+            Coursework completed to date represents <Formula>{"1 - 0.35 = 0.65"}</Formula> of the syllabus, generating <Formula>{"64.5 \\times 0.65 = 41.925 \\text{ points}"}</Formula>. To cross the 70.0% passing threshold, the student requires <Formula>{"70.0 - 41.925 = 28.075 \\text{ points}"}</Formula> from the final exam. The required score is: <Formula>{"F_{\\text{req}} = 28.075 / 0.35 = 80.21\\%"}</Formula>. Scoring an 80.21% (a B- mark) rescues the course from failing status, preserving graduation timelines and preventing academic probation on official transcripts modeled in our <Link href="/calculators/education/percentage-grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage grade calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

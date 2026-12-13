@@ -19,7 +19,7 @@ export default function Page() {
       intro="Calculate Value Added Tax (VAT) and Goods and Services Tax (GST). Add VAT to net prices, extract embedded tax from gross receipts, and model commercial input tax credit reclamation."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Gross} = \text{Net} \times (1 + \text{VAT Rate}), \quad \text{Embedded VAT} = \text{Gross} \times \left[ \frac{\text{VAT Rate}}{1 + \text{VAT Rate}} \right]"
+      mathExpression="\\text{Gross} = \\text{Net} \\times (1 + \\text{VAT Rate}), \\quad \\text{Embedded VAT} = \\text{Gross} \\times \\left[ \\frac{\\text{VAT Rate}}{1 + \\text{VAT Rate}} \\right]"
       article={
         <>
           <h2>Direct Answer: What Is Value Added Tax (VAT) and How Does It Function?</h2>
@@ -37,39 +37,39 @@ export default function Page() {
             Calculating VAT involves two primary mathematical directions: <em>forward tax addition</em> (computing gross inclusive price from net pre-tax price) and <em>reverse tax extraction</em> (deconstructing a gross total receipt to isolate embedded VAT):
           </p>
 
-          <Formula>{"\text{Forward VAT: } \quad \text{VAT Amount} = \text{Net Price} \times r_{\text{vat}}"}</Formula>
-          <Formula>{"\text{Gross Inclusive Price} = \text{Net Price} \times (1 + r_{\text{vat}})"}</Formula>
+          <Formula>{"\\text{Forward VAT: } \\quad \\text{VAT Amount} = \\text{Net Price} \\times r_{\\text{vat}}"}</Formula>
+          <Formula>{"\\text{Gross Inclusive Price} = \\text{Net Price} \\times (1 + r_{\\text{vat}})"}</Formula>
           <p>
-            Where <Formula>{"r_{\text{vat}}"}</Formula> is the statutory VAT rate in decimal format (e.g. 0.20 for a standard 20% UK rate).
+            Where <Formula>{"r_{\\text{vat}}"}</Formula> is the statutory VAT rate in decimal format (e.g. 0.20 for a standard 20% UK rate).
           </p>
           <p>
             To extract embedded VAT backwards from a tax-inclusive gross receipt <em>G</em>:
           </p>
-          <Formula>{"\text{Net Pre-Tax Base Price} = \frac{G}{1 + r_{\text{vat}}}"}</Formula>
-          <Formula>{"\text{Embedded VAT Amount} = G - \text{Net Base} = G \times \left[ \frac{r_{\text{vat}}}{1 + r_{\text{vat}}} \right]"}</Formula>
+          <Formula>{"\\text{Net Pre-Tax Base Price} = \\frac{G}{1 + r_{\\text{vat}}}"}</Formula>
+          <Formula>{"\\text{Embedded VAT Amount} = G - \\text{Net Base} = G \\times \\left[ \\frac{r_{\\text{vat}}}{1 + r_{\\text{vat}}} \\right]"}</Formula>
           <p>
             For commercial VAT returns (e.g. HMRC or EU tax authorities), net VAT payable is:
           </p>
-          <Formula>{"\text{Net VAT Remitted to Treasury} = \text{Output VAT (Collected on Sales)} - \text{Input VAT (Paid on Purchases)}"}</Formula>
+          <Formula>{"\\text{Net VAT Remitted to Treasury} = \\text{Output VAT (Collected on Sales)} - \\text{Input VAT (Paid on Purchases)}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
-            Consider a commercial transaction in the United Kingdom or European Union with a standard <strong>20.0% statutory VAT rate</strong> (<Formula>{"r_{\text{vat}} = 0.20"}</Formula>):
+            Consider a commercial transaction in the United Kingdom or European Union with a standard <strong>20.0% statutory VAT rate</strong> (<Formula>{"r_{\\text{vat}} = 0.20"}</Formula>):
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Forward Calculation (Net to Gross):</strong> An enterprise sells enterprise consulting services with a net base fee of <strong>£2,400.00</strong>.
-              <Formula>{"\text{VAT Amount} = £2{,}400.00 \times 0.20 = £480.00"}</Formula>
-              <Formula>{"\text{Gross Invoice Billed} = £2{,}400.00 + £480.00 = £2{,}880.00"}</Formula>
+              <Formula>{"\\text{VAT Amount} = £2{,}400.00 \\times 0.20 = £480.00"}</Formula>
+              <Formula>{"\\text{Gross Invoice Billed} = £2{,}400.00 + £480.00 = £2{,}880.00"}</Formula>
             </li>
             <li>
               <strong>Reverse Extraction (Gross to Net):</strong> A business traveler receives a tax-inclusive hotel receipt totaling <strong>£720.00</strong> including 20% VAT.
-              <Formula>{"\text{Net Base Cost} = \frac{£720.00}{1 + 0.20} = \frac{£720.00}{1.20} = £600.00"}</Formula>
-              <Formula>{"\text{Embedded Recoverable VAT} = £720.00 - £600.00 = £120.00"}</Formula>
+              <Formula>{"\\text{Net Base Cost} = \\frac{£720.00}{1 + 0.20} = \\frac{£720.00}{1.20} = £600.00"}</Formula>
+              <Formula>{"\\text{Embedded Recoverable VAT} = £720.00 - £600.00 = £120.00"}</Formula>
             </li>
             <li>
               <strong>Commercial VAT Return Remittance:</strong> If that business collected £480.00 in Output VAT on sales and incurred £120.00 in Input VAT on allowable expenses:
-              <Formula>{"\text{Net Tax Remitted to Tax Authority} = £480.00 - £120.00 = £360.00"}</Formula>
+              <Formula>{"\\text{Net Tax Remitted to Tax Authority} = £480.00 - £120.00 = £360.00"}</Formula>
             </li>
           </ol>
 

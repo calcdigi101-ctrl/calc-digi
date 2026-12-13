@@ -24,7 +24,7 @@ export default function Page() {
       intro="Estimate spousal support maintenance awards and payment durations. Model state guideline formulas (AAMS, California, Texas), income differential caps, and post-2019 TCJA non-deductibility rules."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Alimony} = \min\left[ (I_1 \times 0.33) - (I_2 \times 0.50), \; 0.40(I_1 + I_2) - I_2 \right] \quad \mid \quad \text{Duration} = Y \times f(Y)"
+      mathExpression="\\text{Alimony} = \\min\\left[ (I_1 \\times 0.33) - (I_2 \\times 0.50), \\; 0.40(I_1 + I_2) - I_2 \\right] \\quad \\mid \\quad \\text{Duration} = Y \\times f(Y)"
       article={
         <>
           <h2>Direct Answer: How Is Spousal Support (Alimony) Calculated in Family Law?</h2>
@@ -42,23 +42,23 @@ export default function Page() {
             The prominent <strong>AAML (American Academy of Matrimonial Lawyers) Guideline Formula</strong> calculates monthly spousal maintenance as:
           </p>
 
-          <Formula>{"\text{Preliminary Alimony} = (I_{\text{higher}} \times 0.30) - (I_{\text{lower}} \times 0.20)"}</Formula>
+          <Formula>{"\\text{Preliminary Alimony} = (I_{\\text{higher}} \\times 0.30) - (I_{\\text{lower}} \\times 0.20)"}</Formula>
           <p>
             Many statutory state guidelines (including New York and Illinois maintenance statutes) utilize a slightly modified formula:
           </p>
-          <Formula>{"\text{State Guideline Support} = (I_{\text{higher}} \times 0.333) - (I_{\text{lower}} \times 0.50)"}</Formula>
+          <Formula>{"\\text{State Guideline Support} = (I_{\\text{higher}} \\times 0.333) - (I_{\\text{lower}} \\times 0.50)"}</Formula>
           <p>
             Where I_higher and I_lower represent respective gross monthly realized incomes.
           </p>
           <p>
             <strong>The 40% Income Equalization Statutory Cap:</strong> To prevent the supported spouse from ending up with more income than the payer, total support is legally capped so that the recipient&rsquo;s combined income plus alimony does not exceed 40% of total marital income:
           </p>
-          <Formula>{"\text{Alimony} + I_{\text{lower}} \le 0.40 \times (I_{\text{higher}} + I_{\text{lower}})"}</Formula>
-          <Formula>{"\text{Maximum Permissible Alimony} = \left[ 0.40 \times (I_{\text{higher}} + I_{\text{lower}}) \right] - I_{\text{lower}}"}</Formula>
+          <Formula>{"\\text{Alimony} + I_{\\text{lower}} \\le 0.40 \\times (I_{\\text{higher}} + I_{\\text{lower}})"}</Formula>
+          <Formula>{"\\text{Maximum Permissible Alimony} = \\left[ 0.40 \\times (I_{\\text{higher}} + I_{\\text{lower}}) \\right] - I_{\\text{lower}}"}</Formula>
           <p>
             <strong>Support Duration Benchmarks:</strong> Payment length is governed by the length of the marriage:
           </p>
-          <Formula>{"\text{Support Duration (Years)} = \text{Marriage Length (Years)} \times D_{\text{tier factor}}"}</Formula>
+          <Formula>{"\\text{Support Duration (Years)} = \\text{Marriage Length (Years)} \\times D_{\\text{tier factor}}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -125,7 +125,7 @@ export default function Page() {
           <p>
             In many marital settlement agreements, parties negotiate a <strong>one-time lump-sum alimony buyout</strong> rather than executing monthly transfers over several years. Calculating an equitable cash buyout requires discounting future monthly payments back to present cash value:
           </p>
-          <Formula>{"\text{Lump-Sum Present Value } (PV) = \sum_{t=1}^{n} \frac{\text{Monthly Alimony}}{(1 + r_{\text{discount}})^t}"}</Formula>
+          <Formula>{"\\text{Lump-Sum Present Value } (PV) = \\sum_{t=1}^{n} \\frac{\\text{Monthly Alimony}}{(1 + r_{\\text{discount}})^t}"}</Formula>
           <p>
             Discount rates typically mirror safe Treasury yields or municipal bond rates (4.0%&ndash;5.5%). A lump-sum buyout provides immediate financial finality, eliminates future default or non-payment risk, and allows the paying spouse to avoid ongoing balance sheet encumbrances.
           </p>

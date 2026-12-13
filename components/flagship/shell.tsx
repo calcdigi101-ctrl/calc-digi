@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { isInlineMathExpression, renderLatexToHtml } from "@/lib/latex";
 
 export const card =
   "rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 min-w-0 max-w-full";
@@ -204,10 +205,48 @@ export function Editorial({ children }: { children: ReactNode }) {
   );
 }
 
+function renderFormulaNode(node: ReactNode, forceDisplay?: boolean): ReactNode {
+  return Children.map(node, (child, idx) => {
+    if (typeof child === "string") {
+      const displayMode = forceDisplay ?? !isInlineMathExpression(child);
+      const { html, isLatex } = renderLatexToHtml(child, { displayMode });
+      if (isLatex) {
+        return (
+          <span
+            key={idx}
+            aria-label={child}
+            className="calcdigi-katex"
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+        );
+      }
+      return child;
+    }
+    if (isValidElement<{ children?: ReactNode }>(child) && child.props?.children !== undefined) {
+      return cloneElement(child as ReactElement<{ children?: ReactNode }>, {
+        key: idx,
+        children: renderFormulaNode(child.props.children, true),
+      });
+    }
+    return child;
+  });
+}
+
 export function Formula({ children }: { children: ReactNode }) {
+  const isSimpleString = typeof children === "string";
+  const inline = isSimpleString && isInlineMathExpression(children) && !/[=\n]/.test(children);
+
+  if (inline) {
+    return (
+      <span className="inline-flex items-center align-baseline mx-0.5 rounded bg-slate-100/90 px-1.5 py-0.5 text-[0.95em] text-slate-900 dark:bg-slate-800/80 dark:text-slate-100">
+        {renderFormulaNode(children, false)}
+      </span>
+    );
+  }
+
   return (
-    <span className="block my-4 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-3 font-mono text-xs sm:text-sm text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 leading-relaxed [overflow-wrap:anywhere]">
-      {children}
+    <span className="block my-4 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-3 text-center text-sm sm:text-base text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 leading-relaxed [overflow-wrap:anywhere]">
+      {renderFormulaNode(children, true)}
     </span>
   );
 }

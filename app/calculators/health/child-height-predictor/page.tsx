@@ -69,7 +69,7 @@ export default function ChildHeightPredictorPage() {
       intro="Forecast your child's final adult stature using the clinical Tanner-Goldstein Mid-Parental Height (MPH) formula. Review pubertal peak height velocity schedules, epiphyseal fusion milestones, and endocrinological growth standards."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="\text{Boy MPH} = \frac{\text{Father} + \text{Mother} + 13\text{ cm}}{2}, \quad \text{Girl MPH} = \frac{\text{Father} + \text{Mother} - 13\text{ cm}}{2}"
+      mathExpression="\\text{Boy MPH} = \\frac{\\text{Father} + \\text{Mother} + 13\\text{ cm}}{2}, \\quad \\text{Girl MPH} = \\frac{\\text{Father} + \\text{Mother} - 13\\text{ cm}}{2}"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

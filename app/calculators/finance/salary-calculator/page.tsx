@@ -19,7 +19,7 @@ export default function Page() {
       intro="Convert annual salary to hourly, weekly, bi-weekly, semi-monthly, and monthly paychecks. Model standard work weeks, paid time off, and payroll distribution frequencies."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Hourly} = \frac{\text{Annual Salary}}{2{,}080}, \quad \text{Bi-Weekly} = \frac{\text{Annual Salary}}{26}"
+      mathExpression="\\text{Hourly} = \\frac{\\text{Annual Salary}}{2{,}080}, \\quad \\text{Bi-Weekly} = \\frac{\\text{Annual Salary}}{26}"
       article={
         <>
           <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20 text-sm leading-relaxed mb-6">
@@ -40,12 +40,12 @@ export default function Page() {
             The mathematical formulas to convert an annual base salary <em>S</em> across statutory payroll frequencies are:
           </p>
 
-          <Formula>{"\text{Hourly Rate} = \frac{S}{\text{Hours per Week} \times 52} = \frac{S}{2{,}080 \text{ (standard)}}"}</Formula>
-          <Formula>{"\text{Daily Pay (8-hr day)} = \frac{S}{260 \text{ working days}}"}</Formula>
-          <Formula>{"\text{Weekly Pay} = \frac{S}{52}"}</Formula>
-          <Formula>{"\text{Bi-Weekly Pay} = \frac{S}{26}"}</Formula>
-          <Formula>{"\text{Semi-Monthly Pay} = \frac{S}{24}"}</Formula>
-          <Formula>{"\text{Monthly Pay} = \frac{S}{12}"}</Formula>
+          <Formula>{"\\text{Hourly Rate} = \\frac{S}{\\text{Hours per Week} \\times 52} = \\frac{S}{2{,}080 \\text{ (standard)}}"}</Formula>
+          <Formula>{"\\text{Daily Pay (8-hr day)} = \\frac{S}{260 \\text{ working days}}"}</Formula>
+          <Formula>{"\\text{Weekly Pay} = \\frac{S}{52}"}</Formula>
+          <Formula>{"\\text{Bi-Weekly Pay} = \\frac{S}{26}"}</Formula>
+          <Formula>{"\\text{Semi-Monthly Pay} = \\frac{S}{24}"}</Formula>
+          <Formula>{"\\text{Monthly Pay} = \\frac{S}{12}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -54,23 +54,23 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Calculate Standard Hourly Wage.</strong> Divide annual salary by 2,080 full-time hours:
-              <Formula>{"\text{Hourly Wage} = \frac{\$85{,}000}{2{,}080} = \$40.8654 \rightarrow \$40.87 \text{ / hour}"}</Formula>
+              <Formula>{"\\text{Hourly Wage} = \\frac{\\$85{,}000}{2{,}080} = \\$40.8654 \\rightarrow \\$40.87 \\text{ / hour}"}</Formula>
             </li>
             <li>
               <strong>Step 2: Calculate Weekly Gross Earnings (52 periods).</strong>
-              <Formula>{"\text{Weekly Pay} = \frac{\$85{,}000}{52} = \$1{,}634.615 \rightarrow \$1{,}634.62 \text{ / week}"}</Formula>
+              <Formula>{"\\text{Weekly Pay} = \\frac{\\$85{,}000}{52} = \\$1{,}634.615 \\rightarrow \\$1{,}634.62 \\text{ / week}"}</Formula>
             </li>
             <li>
               <strong>Step 3: Calculate Bi-Weekly Paycheck (26 periods).</strong>
-              <Formula>{"\text{Bi-Weekly Pay} = \frac{\$85{,}000}{26} = \$3{,}269.2308 \rightarrow \$3{,}269.23 \text{ every two weeks}"}</Formula>
+              <Formula>{"\\text{Bi-Weekly Pay} = \\frac{\\$85{,}000}{26} = \\$3{,}269.2308 \\rightarrow \\$3{,}269.23 \\text{ every two weeks}"}</Formula>
             </li>
             <li>
               <strong>Step 4: Calculate Semi-Monthly Paycheck (24 periods).</strong>
-              <Formula>{"\text{Semi-Monthly Pay} = \frac{\$85{,}000}{24} = \$3{,}541.6667 \rightarrow \$3{,}541.67 \text{ twice per month (e.g. 15th and 30th)}"}</Formula>
+              <Formula>{"\\text{Semi-Monthly Pay} = \\frac{\\$85{,}000}{24} = \\$3{,}541.6667 \\rightarrow \\$3{,}541.67 \\text{ twice per month (e.g. 15th and 30th)}"}</Formula>
             </li>
             <li>
               <strong>Step 5: Calculate Monthly Gross Earnings (12 periods).</strong>
-              <Formula>{"\text{Monthly Pay} = \frac{\$85{,}000}{12} = \$7{,}083.3333 \rightarrow \$7{,}083.33 \text{ / month}"}</Formula>
+              <Formula>{"\\text{Monthly Pay} = \\frac{\\$85{,}000}{12} = \\$7{,}083.3333 \\rightarrow \\$7{,}083.33 \\text{ / month}"}</Formula>
             </li>
           </ol>
 

@@ -99,12 +99,12 @@ export default function DateDifferenceCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             To compute exact date differences without being corrupted by non-uniform month lengths (28, 29, 30, or 31 days) and irregular leap years, astronomical algorithms convert any Gregorian calendar date (Year Y, Month M, Day D) into a continuous astronomical Julian Day Number (JDN) using integer division:
           </p>
-          <Formula>{"a = \left\lfloor \frac{14 - M}{12} \right\rfloor, \quad y = Y + 4800 - a, \quad m = M + 12a - 3"}</Formula>
-          <Formula>{"\text{JDN} = D + \left\lfloor \frac{153m + 2}{5} \right\rfloor + 365y + \left\lfloor \frac{y}{4} \right\rfloor - \left\lfloor \frac{y}{100} \right\rfloor + \left\lfloor \frac{y}{400} \right\rfloor - 32045"}</Formula>
+          <Formula>{"a = \\left\\lfloor \\frac{14 - M}{12} \\right\\rfloor, \\quad y = Y + 4800 - a, \\quad m = M + 12a - 3"}</Formula>
+          <Formula>{"\\text{JDN} = D + \\left\\lfloor \\frac{153m + 2}{5} \\right\\rfloor + 365y + \\left\\lfloor \\frac{y}{4} \\right\\rfloor - \\left\\lfloor \\frac{y}{100} \\right\\rfloor + \\left\\lfloor \\frac{y}{400} \\right\\rfloor - 32045"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Once both the start date (Y_1, M_1, D_1) and end date (Y_2, M_2, D_2) are mapped to continuous integers JDN_1 and JDN_2, the exact elapsed calendar span Delta Days is computed directly:
           </p>
-          <Formula>{"\Delta \text{Days}_{\text{exclusive}} = \text{JDN}_2 - \text{JDN}_1, \quad \Delta \text{Days}_{\text{inclusive}} = \text{JDN}_2 - \text{JDN}_1 + 1"}</Formula>
+          <Formula>{"\\Delta \\text{Days}_{\\text{exclusive}} = \\text{JDN}_2 - \\text{JDN}_1, \\quad \\Delta \\text{Days}_{\\text{inclusive}} = \\text{JDN}_2 - \\text{JDN}_1 + 1"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             From this continuous integer day count, elapsed calendar weeks W and residual days R are derived via Euclidean division: W = floor(Delta Days / 7) and R = Delta Days mod 7. In financial mathematics, these intervals drive compound interest accrual schedules; cross-reference compound returns in our <Link href="/calculators/finance/compound-interest-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">compound interest calculator</Link> and calculate percentage changes in our <Link href="/calculators/math/percentage-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage calculator</Link>.
           </p>

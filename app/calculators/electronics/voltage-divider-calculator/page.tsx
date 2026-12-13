@@ -99,15 +99,15 @@ export default function VoltageDividerCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For an ideal, unloaded series divider driven by input voltage (V_in) with upper resistor (R_1) and lower resistor (R_2), the open-circuit output voltage (V_out,open) is:
           </p>
-          <Formula>{"V_{out,open} = V_{in} \times \left( \frac{R_2}{R_1 + R_2} \right)"}</Formula>
+          <Formula>{"V_{out,open} = V_{in} \\times \\left( \\frac{R_2}{R_1 + R_2} \\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             When an external load resistance (R_L) is connected across V_out, the effective bottom-leg resistance (R_2,eff) and loaded output voltage (V_out,loaded) become:
           </p>
-          <Formula>{"R_{2,eff} = \frac{R_2 \times R_L}{R_2 + R_L}, \quad V_{out,loaded} = V_{in} \times \left( \frac{R_{2,eff}}{R_1 + R_{2,eff}} \right)"}</Formula>
+          <Formula>{"R_{2,eff} = \\frac{R_2 \\times R_L}{R_2 + R_L}, \\quad V_{out,loaded} = V_{in} \\times \\left( \\frac{R_{2,eff}}{R_1 + R_{2,eff}} \\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Under Thevenin&apos;s Theorem, the entire two-resistor network reduces to an equivalent Thevenin voltage (V_th = V_out,open) and Thevenin source resistance (R_th):
           </p>
-          <Formula>{"R_{th} = R_1 \parallel R_2 = \frac{R_1 \times R_2}{R_1 + R_2}"}</Formula>
+          <Formula>{"R_{th} = R_1 \\parallel R_2 = \\frac{R_1 \\times R_2}{R_1 + R_2}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For low-pass noise filtering on ADC input lines, calculate RC cutoff filters in our <Link href="/calculators/electronics/rc-time-constant-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">rc time constant calculator</Link> and calculate power loss in our <Link href="/calculators/electronics/power-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">power calculator</Link>.
           </p>

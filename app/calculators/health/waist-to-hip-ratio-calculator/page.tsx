@@ -49,7 +49,7 @@ export default function WaistToHipRatioPage() {
       intro="Accurately compute your Waist-to-Hip Ratio (WHR) and assess central visceral adiposity and cardiovascular disease vulnerability according to World Health Organization (WHO) epidemiological benchmarks."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="\text{WHR} = \frac{\text{Waist Circumference}}{\text{Hip Circumference}} \quad (\text{WHO Android Threshold: } \ge 0.85 \text{ female},\, \ge 0.95 \text{ male})"
+      mathExpression="\\text{WHR} = \\frac{\\text{Waist Circumference}}{\\text{Hip Circumference}} \\quad (\\text{WHO Android Threshold: } \\ge 0.85 \\text{ female},\\, \\ge 0.95 \\text{ male})"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

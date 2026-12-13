@@ -3,7 +3,7 @@ import { SearchPalette } from "@/components/flagship/SearchPalette";
 import { CATEGORIES, TOTAL_CALCULATOR_COUNT, categoryPath } from "@/lib/calculators";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | CalcDigi",
+  title: "Page Not Found",
   robots: { index: false },
 };
 

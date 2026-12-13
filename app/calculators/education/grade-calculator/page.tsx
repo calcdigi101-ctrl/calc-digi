@@ -94,31 +94,31 @@ export default function GradeCalculatorPage() {
             First-Principles Mathematical Formulations: Category Weighting & Required Final Scores
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Let <Formula>{"K"}</Formula> represent the total number of assessment categories defined in the syllabus. For each category <Formula>{"k"}</Formula>, let <Formula>{"S_k"}</Formula> denote the student&apos;s percentage average (<Formula>{"0 \le S_k \le 100"}</Formula>) and <Formula>{"W_k"}</Formula> represent the category percentage weight such that <Formula>{"\sum W_k = 100\%"}</Formula>. The final course grade <Formula>{"G"}</Formula> is expressed as:
+            Let <Formula>{"K"}</Formula> represent the total number of assessment categories defined in the syllabus. For each category <Formula>{"k"}</Formula>, let <Formula>{"S_k"}</Formula> denote the student&apos;s percentage average (<Formula>{"0 \\le S_k \\le 100"}</Formula>) and <Formula>{"W_k"}</Formula> represent the category percentage weight such that <Formula>{"\\sum W_k = 100\\%"}</Formula>. The final course grade <Formula>{"G"}</Formula> is expressed as:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"G = \sum_{k=1}^{K} \left( S_k \times \frac{W_k}{100} \right)"}</Formula>
+            <Formula>{"G = \\sum_{k=1}^{K} \\left( S_k \\times \\frac{W_k}{100} \\right)"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Prior to the final examination, students need to evaluate their interim standing across completed coursework. If categories <Formula>{"1"}</Formula> through <Formula>{"K-1"}</Formula> have been finalized while the final exam category <Formula>{"W_{\text{final}}"}</Formula> remains pending, the current interim average <Formula>{"G_{\text{current}}"}</Formula> is calculated by scaling earned points over completed weight:
+            Prior to the final examination, students need to evaluate their interim standing across completed coursework. If categories <Formula>{"1"}</Formula> through <Formula>{"K-1"}</Formula> have been finalized while the final exam category <Formula>{"W_{\\text{final}}"}</Formula> remains pending, the current interim average <Formula>{"G_{\\text{current}}"}</Formula> is calculated by scaling earned points over completed weight:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"G_{\text{current}} = \frac{\sum_{k=1}^{K-1} \left( S_k \times \frac{W_k}{100} \right)}{\sum_{k=1}^{K-1} \frac{W_k}{100}}"}</Formula>
+            <Formula>{"G_{\\text{current}} = \\frac{\\sum_{k=1}^{K-1} \\left( S_k \\times \\frac{W_k}{100} \\right)}{\\sum_{k=1}^{K-1} \\frac{W_k}{100}}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            To determine the minimum final exam score <Formula>{"S_{\text{final}}"}</Formula> necessary to secure a target letter grade threshold <Formula>{"T"}</Formula> (such as 90.0% for an A, or 80.0% for a B), let <Formula>{"E = \sum_{k=1}^{K-1} (S_k \times W_k / 100)"}</Formula> represent cumulative points earned to date. The required score is formulated as:
+            To determine the minimum final exam score <Formula>{"S_{\\text{final}}"}</Formula> necessary to secure a target letter grade threshold <Formula>{"T"}</Formula> (such as 90.0% for an A, or 80.0% for a B), let <Formula>{"E = \\sum_{k=1}^{K-1} (S_k \\times W_k / 100)"}</Formula> represent cumulative points earned to date. The required score is formulated as:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"S_{\text{final}} = \frac{T - E}{\frac{W_{\text{final}}}{100}}"}</Formula>
+            <Formula>{"S_{\\text{final}} = \\frac{T - E}{\\frac{W_{\\text{final}}}{100}}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            If <Formula>{"S_{\text{final}} \le 0"}</Formula>, the target grade has already been mathematically locked regardless of final performance. Conversely, if <Formula>{"S_{\text{final}} > 100"}</Formula>, achieving the target grade is mathematically impossible without instructor-granted curves or extra credit assignments. Students can evaluate granular score conversions through our <Link href="/calculators/education/percentage-grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage grade calculator</Link> and test accuracy impacts with our <Link href="/calculators/education/test-score-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">test score calculator</Link>.
+            If <Formula>{"S_{\\text{final}} \\le 0"}</Formula>, the target grade has already been mathematically locked regardless of final performance. Conversely, if <Formula>{"S_{\\text{final}} > 100"}</Formula>, achieving the target grade is mathematically impossible without instructor-granted curves or extra credit assignments. Students can evaluate granular score conversions through our <Link href="/calculators/education/percentage-grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage grade calculator</Link> and test accuracy impacts with our <Link href="/calculators/education/test-score-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">test score calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
@@ -150,7 +150,7 @@ export default function GradeCalculatorPage() {
             An engineering freshman enrolls in a 4-credit Calculus I course with the following syllabus weighting: Homework (20%), Weekly Quizzes (15%), Midterm 1 (15%), Midterm 2 (20%), and Comprehensive Final Exam (30%). Entering the final week, the student holds the following averages: Homework 94.0%, Quizzes 82.0%, Midterm 1 78.0%, and Midterm 2 88.0%.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            First, calculate cumulative points earned across the 70% completed coursework: <Formula>{"(94.0 \times 0.20) + (82.0 \times 0.15) + (78.0 \times 0.15) + (88.0 \times 0.20) = 18.8 + 12.3 + 11.7 + 17.6 = 60.40 \text{ course points}"}</Formula>. The student&apos;s interim standing across completed work is <Formula>{"60.40 / 0.70 = 86.29\%"}</Formula> (a solid B+). To achieve an overall course grade of A- (90.0%), the required final exam score is <Formula>{"(90.0 - 60.40) / 0.30 = 29.60 / 0.30 = 98.67\%"}</Formula>. To preserve a grade of B (83.0%), the required score is <Formula>{"(83.0 - 60.40) / 0.30 = 22.60 / 0.30 = 75.33\%"}</Formula>. Students can budget daily preparation hours to reach these targets using our <Link href="/calculators/education/study-hours-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">study hours calculator</Link>.
+            First, calculate cumulative points earned across the 70% completed coursework: <Formula>{"(94.0 \\times 0.20) + (82.0 \\times 0.15) + (78.0 \\times 0.15) + (88.0 \\times 0.20) = 18.8 + 12.3 + 11.7 + 17.6 = 60.40 \\text{ course points}"}</Formula>. The student&apos;s interim standing across completed work is <Formula>{"60.40 / 0.70 = 86.29\\%"}</Formula> (a solid B+). To achieve an overall course grade of A- (90.0%), the required final exam score is <Formula>{"(90.0 - 60.40) / 0.30 = 29.60 / 0.30 = 98.67\\%"}</Formula>. To preserve a grade of B (83.0%), the required score is <Formula>{"(83.0 - 60.40) / 0.30 = 22.60 / 0.30 = 75.33\\%"}</Formula>. Students can budget daily preparation hours to reach these targets using our <Link href="/calculators/education/study-hours-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">study hours calculator</Link>.
           </p>
 
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">
@@ -160,14 +160,14 @@ export default function GradeCalculatorPage() {
             A pre-medical student completes an Organic Chemistry Laboratory section structured with: Pre-Lab Quizzes (15%), Laboratory Notebooks & Reports (35%), Unknown Identification Project (20%), and Final Practical Exam (30%). The student secures 96.0% on quizzes, 91.0% on lab notebooks, and 85.0% on the unknown project.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            The secured course points total <Formula>{"(96.0 \times 0.15) + (91.0 \times 0.35) + (85.0 \times 0.20) = 14.40 + 31.85 + 17.00 = 63.25 \text{ points}"}</Formula> out of 70 available points, representing a pre-final average of <Formula>{"63.25 / 0.70 = 90.36\%"}</Formula>. The student aims for an A grade (93.0%). The required final practical score is <Formula>{"(93.0 - 63.25) / 0.30 = 29.75 / 0.30 = 99.17\%"}</Formula>. This high threshold underscores the necessity of continuous cumulative performance tracking to protect Dean&apos;s List eligibility in our <Link href="/calculators/education/cgpa-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">CGPA calculator</Link>.
+            The secured course points total <Formula>{"(96.0 \\times 0.15) + (91.0 \\times 0.35) + (85.0 \\times 0.20) = 14.40 + 31.85 + 17.00 = 63.25 \\text{ points}"}</Formula> out of 70 available points, representing a pre-final average of <Formula>{"63.25 / 0.70 = 90.36\\%"}</Formula>. The student aims for an A grade (93.0%). The required final practical score is <Formula>{"(93.0 - 63.25) / 0.30 = 29.75 / 0.30 = 99.17\\%"}</Formula>. This high threshold underscores the necessity of continuous cumulative performance tracking to protect Dean&apos;s List eligibility in our <Link href="/calculators/education/cgpa-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">CGPA calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
             Grading Curves, Normal Distributions & Standard Deviation Scoring
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            In competitive university environments, raw weighted percentages are frequently adjusted via statistical grading curves. When instructors curve an exam, they rarely apply flat point additions. Instead, departments employ Gaussian distribution models, setting the cohort median score equal to a standard B or B- benchmark (typically 80% to 82%), with letter grade cutoffs established at fixed standard deviation (<Formula>{"\sigma"}</Formula>) intervals. A student scoring one standard deviation above the class mean receives an A, while scoring one standard deviation below yields a C.
+            In competitive university environments, raw weighted percentages are frequently adjusted via statistical grading curves. When instructors curve an exam, they rarely apply flat point additions. Instead, departments employ Gaussian distribution models, setting the cohort median score equal to a standard B or B- benchmark (typically 80% to 82%), with letter grade cutoffs established at fixed standard deviation (<Formula>{"\\sigma"}</Formula>) intervals. A student scoring one standard deviation above the class mean receives an A, while scoring one standard deviation below yields a C.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Understanding standard deviation scaling is critical because individual score competitiveness depends on cohort dispersion rather than raw point totals. These cohort dynamics directly dictate class standings modeled in our <Link href="/calculators/education/class-rank-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">class rank calculator</Link> and influence scholarship retention criteria modeled in our <Link href="/calculators/education/scholarship-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">scholarship calculator</Link>.

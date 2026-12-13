@@ -1,7 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import type { Calculator, Category, CategoryId } from "@/lib/calculators";
+import { useMemo, useState } from "react";
+import {
+  buildUniqueCalculators,
+  filterDirectoryCalculators,
+  formatShowingCount,
+  type Category,
+  type CategoryId,
+} from "@/lib/calculators";
 
 interface CalculatorsExplorerProps {
   categories: Category[];
@@ -11,20 +17,8 @@ interface CalculatorsExplorerProps {
 
 type FilterId = CategoryId | "all";
 
-const SEARCH_DEBOUNCE_MS = 250;
 /** On phones only the first few cards show until "Show all" is pressed (CSS hides .is-extra). */
 const MOBILE_PREVIEW_COUNT = 8;
-
-function useDebouncedValue<T>(value: T, delayMs: number): T {
-  const [debounced, setDebounced] = useState(value);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setDebounced(value), delayMs);
-    return () => clearTimeout(timer);
-  }, [value, delayMs]);
-
-  return debounced;
-}
 
 export default function CalculatorsExplorer({
   categories,
@@ -35,33 +29,32 @@ export default function CalculatorsExplorer({
   const [searchInput, setSearchInput] = useState("");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [expandedFor, setExpandedFor] = useState<string | null>(null);
-  const debouncedSearch = useDebouncedValue(searchInput, SEARCH_DEBOUNCE_MS);
 
-  const allCalculators = useMemo(
-    () => categories.flatMap((category) => category.calculators),
-    [categories]
-  );
+  const uniqueCalculators = useMemo(() => buildUniqueCalculators(categories), [categories]);
 
   const categoryLabelById = useMemo(
     () => new Map(categories.map((category) => [category.id, category.label])),
     [categories]
   );
 
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<CategoryId, number>();
+    for (const calc of uniqueCalculators) {
+      for (const cid of calc.categories) {
+        counts.set(cid, (counts.get(cid) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, [uniqueCalculators]);
+
   const activeCategory = activeFilter === "all" ? null : categories.find((c) => c.id === activeFilter) ?? null;
 
-  const query = debouncedSearch.trim().toLowerCase();
+  const query = searchInput.trim().toLowerCase();
 
-  const visibleCalculators = useMemo(() => {
-    const byCategory: Calculator[] =
-      activeFilter === "all" ? allCalculators : allCalculators.filter((calc) => calc.category === activeFilter);
-
-    if (!query) return byCategory;
-
-    return byCategory.filter((calc) => {
-      const label = categoryLabelById.get(calc.category) ?? "";
-      return calc.name.toLowerCase().includes(query) || label.toLowerCase().includes(query);
-    });
-  }, [allCalculators, activeFilter, query, categoryLabelById]);
+  const visibleCalculators = useMemo(
+    () => filterDirectoryCalculators(uniqueCalculators, categories, activeFilter, query),
+    [uniqueCalculators, categories, activeFilter, query]
+  );
 
   const listKey = `${activeFilter}|${query}`;
   const expanded = expandedFor === listKey || query !== "" || activeFilter !== "all";
@@ -102,7 +95,7 @@ export default function CalculatorsExplorer({
             type="search"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Search 341+ calculators…"
+            placeholder={`Search ${uniqueCalculators.length} calculators…`}
             aria-label="Search calculators by name or category"
           />
           {searchInput && (
@@ -194,7 +187,7 @@ export default function CalculatorsExplorer({
                     <span>🗂️</span>
                     <span>All Categories</span>
                   </span>
-                  <span className="calc-cat-item-count">{allCalculators.length}</span>
+                  <span className="calc-cat-item-count">{uniqueCalculators.length}</span>
                 </button>
               </li>
             )}
@@ -213,7 +206,7 @@ export default function CalculatorsExplorer({
                     <span>{category.emoji}</span>
                     <span>{category.label}</span>
                   </span>
-                  <span className="calc-cat-item-count">{category.calculators.length}</span>
+                  <span className="calc-cat-item-count">{categoryCounts.get(category.id) ?? 0}</span>
                 </button>
               </li>
             ))}
@@ -224,31 +217,36 @@ export default function CalculatorsExplorer({
       <div className="calc-main">
         <div className="calc-main-header">
           <h2>{headingText}</h2>
-          <span className="calc-result-count">
-            Showing {visibleCalculators.length} of {allCalculators.length} calculators
+          <span className="calc-result-count" aria-live="polite">
+            {formatShowingCount(visibleCalculators.length, uniqueCalculators.length)}
           </span>
         </div>
 
         {visibleCalculators.length > 0 ? (
           <>
           <div className="calc-results-grid">
-            {visibleCalculators.map((calc, i) => (
-              <a
-                key={calc.href}
-                href={calc.href}
-                className={`health-calc-card${!expanded && i >= MOBILE_PREVIEW_COUNT ? " is-extra" : ""}`}
-              >
-                <div className="health-calc-card-icon">{calc.icon}</div>
-                <div>
-                  <div className="health-calc-card-name">{calc.name}</div>
-                  <div className="health-calc-card-cat">{categoryLabelById.get(calc.category)}</div>
-                </div>
-              </a>
-            ))}
+            {visibleCalculators.map((calc, i) => {
+              const displayCatId = activeFilter !== "all" ? activeFilter : calc.category;
+              return (
+                <a
+                  key={calc.href}
+                  href={calc.href}
+                  className={`health-calc-card${!expanded && i >= MOBILE_PREVIEW_COUNT ? " is-extra" : ""}`}
+                >
+                  <div className="health-calc-card-icon">{calc.icon}</div>
+                  <div>
+                    <div className="health-calc-card-name">{calc.name}</div>
+                    <div className="health-calc-card-cat">{categoryLabelById.get(displayCatId)}</div>
+                  </div>
+                </a>
+              );
+            })}
           </div>
           {hiddenOnMobile > 0 && (
             <button type="button" className="calc-show-all" onClick={() => setExpandedFor(listKey)}>
-              Show all {visibleCalculators.length} calculators
+              {visibleCalculators.length === 1
+                ? "Show 1 calculator"
+                : `Show all ${visibleCalculators.length} calculators`}
             </button>
           )}
           </>

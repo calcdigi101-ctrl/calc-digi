@@ -99,14 +99,14 @@ export default function DateToDayCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In 1882, German mathematician Christian Zeller published his eponymous congruence algorithm to calculate the day of the week for any Gregorian calendar date. In Zeller&apos;s formulation, January and February are treated as months 13 and 14 of the preceding year (so January 2026 is evaluated as month 13 of 2025). This shift ensures that the intercalary leap day of February 29 falls at the very end of the computational year:
           </p>
-          <Formula>{"h = \left( q + \left\lfloor \frac{13(m + 1)}{5} \right\rfloor + K + \left\lfloor \frac{K}{4} \right\rfloor + \left\lfloor \frac{J}{4} \right\rfloor - 2J \right) \pmod{7}"}</Formula>
+          <Formula>{"h = \\left( q + \\left\\lfloor \\frac{13(m + 1)}{5} \\right\\rfloor + K + \\left\\lfloor \\frac{K}{4} \\right\\rfloor + \\left\\lfloor \\frac{J}{4} \\right\\rfloor - 2J \\right) \\pmod{7}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Where q is the day of the month (1 to 31), m is the shifted month (March = 3, April = 4, ..., December = 12, January = 13, February = 14), K is the year of the century (Y mod 100), and J is the zero-based century (floor(Y / 100)).
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The resulting integer h maps directly to the day of the week: 0 = Saturday, 1 = Sunday, 2 = Monday, 3 = Tuesday, 4 = Wednesday, 5 = Thursday, and 6 = Friday. Note that in computer implementations, modulo operations with negative operands require adding 7 x J to ensure strictly non-negative residues:
           </p>
-          <Formula>{"h = \left( q + \left\lfloor \frac{13(m + 1)}{5} \right\rfloor + K + \left\lfloor \frac{K}{4} \right\rfloor + \left\lfloor \frac{J}{4} \right\rfloor + 5J \right) \pmod{7}"}</Formula>
+          <Formula>{"h = \\left( q + \\left\\lfloor \\frac{13(m + 1)}{5} \\right\\rfloor + K + \\left\\lfloor \\frac{K}{4} \\right\\rfloor + \\left\\lfloor \\frac{J}{4} \\right\\rfloor + 5J \\right) \\pmod{7}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             This elegant arithmetic relation enables instantaneous date-to-day conversion across all contemporary computer operating systems and digital watches. For tracking business shifts on specific weekdays, explore our <Link href="/calculators/datetime/workdays-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">workdays calculator</Link> and calculate milestone countdowns in our <Link href="/calculators/datetime/days-until-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">days until calculator</Link>.
           </p>

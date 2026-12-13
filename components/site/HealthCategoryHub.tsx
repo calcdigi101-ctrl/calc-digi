@@ -430,7 +430,7 @@ export function HealthCategoryHub() {
                 Clinical Specifications
               </h2>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60 whitespace-nowrap">
-                35 Tools
+                34 Tools
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
@@ -455,10 +455,10 @@ export function HealthCategoryHub() {
           <div>
             <div className="flex items-center gap-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                Master Clinical Specifications Comparison Table (All 35 Tools)
+                Master Clinical Specifications Comparison Table (All 34 Tools)
               </h2>
               <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
-                35 Tools
+                34 Tools
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">

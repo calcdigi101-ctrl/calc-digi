@@ -114,19 +114,19 @@ export default function CookingTimeCalculatorPage() {
           </p>
 
           <Formula>
-            {"q = -k \nabla T = -k \left(\frac{\partial T}{\partial x}\right)"}
+            {"q = -k \\nabla T = -k \\left(\\frac{\\partial T}{\\partial x}\\right)"}
           </Formula>
 
           <Formula>
-            {"\text{Estimated Roasting Time (min)} = \left(\text{Weight (lbs)} \times \text{Rate}_{\text{min/lb}} \times F_{\text{bone}} + \text{Buffer}_{\text{min}}\right) \times \left(\frac{350}{T_{\text{oven}}}\\right)^{0.85}"}
+            {"\\text{Estimated Roasting Time (min)} = \\left(\\text{Weight (lbs)} \\times \\text{Rate}_{\\text{min/lb}} \\times F_{\\text{bone}} + \\text{Buffer}_{\\text{min}}\\right) \\times \\left(\\frac{350}{T_{\\text{oven}}}\\right)^{0.85}"}
           </Formula>
 
           <Formula>
-            {"T_{\text{pull}} = T_{\text{safe target}} - \Delta T_{\text{carryover}}"}
+            {"T_{\\text{pull}} = T_{\\text{safe target}} - \\Delta T_{\\text{carryover}}"}
           </Formula>
 
           <Formula>
-            {"\Delta T_{\text{carryover}} \approx \alpha \times (T_{\text{surface}} - T_{\text{core}}) \times \left(\frac{\text{Mass}}{\text{Surface Area}}\right)"}
+            {"\\Delta T_{\\text{carryover}} \\approx \\alpha \\times (T_{\\text{surface}} - T_{\\text{core}}) \\times \\left(\\frac{\\text{Mass}}{\\text{Surface Area}}\\right)"}
           </Formula>
 
           <h2>Comprehensive USDA Core Temperature & Roasting Benchmark Matrix</h2>
@@ -171,13 +171,13 @@ export default function CookingTimeCalculatorPage() {
             <li>
               <strong>Active Roasting Calculation:</strong> At a standard rate of 14 minutes per pound plus a 15-minute thermal buffer:
               <Formula>
-                {"\text{Active Time} = 14\,\text{lbs} \times 14\,\text{min/lb} + 15\,\text{min} = 196 + 15 = 211\,\text{minutes} = 3\,\text{hours } 31\,\text{minutes}"}
+                {"\\text{Active Time} = 14\\,\\text{lbs} \\times 14\\,\\text{min/lb} + 15\\,\\text{min} = 196 + 15 = 211\\,\\text{minutes} = 3\\,\\text{hours } 31\\,\\text{minutes}"}
               </Formula>
             </li>
             <li>
               <strong>Oven Temperature Adjustment:</strong> The baseline standard assumes 350°F; roasting at 325°F applies a thermal adjustment factor:
               <Formula>
-                {"\text{Adjustment} = \left(\frac{350}{325}\right)^{0.85} = (1.0769)^{0.85} = 1.065"}
+                {"\\text{Adjustment} = \\left(\\frac{350}{325}\\right)^{0.85} = (1.0769)^{0.85} = 1.065"}
               </Formula>
               Adjusted roasting duration = 211 min * 1.065 = 225 minutes (3 hours 45 minutes).
             </li>

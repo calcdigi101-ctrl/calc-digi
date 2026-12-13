@@ -55,7 +55,7 @@ export default function PeriodPage() {
       intro="Forecast your upcoming menstrual periods, bleeding duration, and premenstrual (PMS) windows with clinical precision based on the International Federation of Gynecology and Obstetrics (FIGO) standards."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="\text{Next Period Date} = \text{LMP} + \text{Cycle Length (days)} \quad (\text{Normal: } 24 \le \text{Cycle} \le 38)"
+      mathExpression="\\text{Next Period Date} = \\text{LMP} + \\text{Cycle Length (days)} \\quad (\\text{Normal: } 24 \\le \\text{Cycle} \\le 38)"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

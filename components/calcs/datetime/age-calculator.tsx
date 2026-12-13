@@ -3,23 +3,30 @@
 import React from "react";
 import { CalcEngine } from "@/components/flagship/engine/CalcEngine";
 import type { CalcConfig } from "@/components/flagship/engine/types";
+import { validateDateOnOrBefore } from "@/lib/validation";
 
 export const ageCalculatorConfig: CalcConfig = {
   id: "age-calculator",
   title: "Exact Chronological Age Calculator",
   fields: [
     { kind: "date", key: "birthDate", label: "Date of Birth", default: "1995-06-15" },
-    { kind: "date", key: "asOfDate", label: "Age As Of Date", default: "2026-10-26" },
+    { kind: "date", key: "asOfDate", label: "Age As Of Date", default: "today" },
   ],
   presets: [
-    { label: "Millennial Milestone (Born 1995)", values: { birthDate: "1995-06-15", asOfDate: "2026-10-26" } },
-    { label: "Generation Z Adult (Born 2002)", values: { birthDate: "2002-09-20", asOfDate: "2026-10-26" } },
-    { label: "Generation Alpha Youth (Born 2015)", values: { birthDate: "2015-03-10", asOfDate: "2026-10-26" } },
-    { label: "Baby Boomer Golden Milestone (Born 1955)", values: { birthDate: "1955-11-04", asOfDate: "2026-10-26" } },
+    { label: "Millennial Milestone (Born 1995)", values: { birthDate: "1995-06-15" } },
+    { label: "Generation Z Adult (Born 2002)", values: { birthDate: "2002-09-20" } },
+    { label: "Generation Alpha Youth (Born 2015)", values: { birthDate: "2015-03-10" } },
+    { label: "Baby Boomer Golden Milestone (Born 1955)", values: { birthDate: "1955-11-04" } },
   ],
+  validate: (vals) => {
+    const err = validateDateOnOrBefore(String(vals.birthDate || ""), String(vals.asOfDate || ""));
+    return err ? { birthDate: err } : undefined;
+  },
   compute: (vals) => {
     const bStr = String(vals.birthDate || "1995-06-15");
-    const aStr = String(vals.asOfDate || "2026-10-26");
+    const aStr = String(vals.asOfDate || "");
+    const err = validateDateOnOrBefore(bStr, aStr);
+    if (err) return { error: err };
     const bDate = new Date(bStr + "T00:00:00Z");
     const aDate = new Date(aStr + "T00:00:00Z");
 

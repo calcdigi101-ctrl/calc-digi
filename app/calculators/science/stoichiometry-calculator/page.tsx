@@ -100,31 +100,31 @@ export default function StoichiometryCalculatorPage() {
             Stoichiometry derives from Lavoisier &apos;s law of conservation of mass and Proust &apos;s law of definite proportions. For a generalized chemical transformation:
           </p>
           <Formula>
-            {"a \cdot \text{A} + b \cdot \text{B} \longrightarrow c \cdot \text{C} + d \cdot \text{D}"}
+            {"a \\cdot \\text{A} + b \\cdot \\text{B} \\longrightarrow c \\cdot \\text{C} + d \\cdot \\text{D}"}
           </Formula>
           <p>
             The stoichiometric mole ratio between any two substances is governed by their stoichiometric coefficients:
           </p>
           <Formula>
-            {"\frac{n_{\text{A}}}{a} = \frac{n_{\text{B}}}{b} = \frac{n_{\text{C}}}{c} = \frac{n_{\text{D}}}{d}"}
+            {"\\frac{n_{\\text{A}}}{a} = \\frac{n_{\\text{B}}}{b} = \\frac{n_{\\text{C}}}{c} = \\frac{n_{\\text{D}}}{d}"}
           </Formula>
           <p>
             To identify the limiting reactant from initial masses (m_A and m_B), calculate the stoichiometric reaction quotients:
           </p>
           <Formula>
-            {"Q_{\text{stoich, A}} = \frac{m_{\text{A}} / MW_{\text{A}}}{a}, \quad Q_{\text{stoich, B}} = \frac{m_{\text{B}} / MW_{\text{B}}}{b}"}
+            {"Q_{\\text{stoich, A}} = \\frac{m_{\\text{A}} / MW_{\\text{A}}}{a}, \\quad Q_{\\text{stoich, B}} = \\frac{m_{\\text{B}} / MW_{\\text{B}}}{b}"}
           </Formula>
           <p>
             The substance with the smaller quotient is the limiting reagent (R_lim). The theoretical product yield of C is then calculated directly from R_lim:
           </p>
           <Formula>
-            {"m_{\text{C, theoretical}} = \left( \frac{n_{\text{lim}}}{a_{\text{lim}}} \right) \cdot c \cdot MW_{\text{C}}"}
+            {"m_{\\text{C, theoretical}} = \\left( \\frac{n_{\\text{lim}}}{a_{\\text{lim}}} \\right) \\cdot c \\cdot MW_{\\text{C}}"}
           </Formula>
           <p>
             The excess reagent consumed during reaction is n_excess,consumed = (n_lim / a_lim) · b, leaving an unreacted mass of:
           </p>
           <Formula>
-            {"m_{\text{excess, remaining}} = \left( n_{\text{excess, initial}} - n_{\text{excess, consumed}} \right) \cdot MW_{\text{excess}}"}
+            {"m_{\\text{excess, remaining}} = \\left( n_{\\text{excess, initial}} - n_{\\text{excess, consumed}} \\right) \\cdot MW_{\\text{excess}}"}
           </Formula>
           <p>
             When liquid solutions are utilized, chemists determine initial moles using the <Link href="/calculators/science/molarity-calculator">solution molarity tool</Link> and calculate gaseous reactant volumes via the <Link href="/calculators/science/ideal-gas-law-calculator">ideal gas law solver</Link>.
@@ -236,7 +236,7 @@ export default function StoichiometryCalculatorPage() {
             In modern chemical process engineering and petrochemical refineries, distributed control systems (DCS) continuously adjust reactant mass flow meters to maintain exact stoichiometric feed ratios. Automated feed control prevents hazardous accumulation of unreacted pyrophoric or toxic reagents in downstream separation units.
           </p>
           <Formula>
-            {"\dot{m}_{\text{B, setpoint}} = \dot{m}_{\text{A, measured}} \cdot \left( \frac{b}{a} \right) \cdot \left( \frac{MW_{\text{B}}}{MW_{\text{A}}} \right) \cdot \left( \frac{1}{\text{Purity}_{\text{B}}} \right)"}
+            {"\\dot{m}_{\\text{B, setpoint}} = \\dot{m}_{\\text{A, measured}} \\cdot \\left( \\frac{b}{a} \\right) \\cdot \\left( \\frac{MW_{\\text{B}}}{MW_{\\text{A}}} \\right) \\cdot \\left( \\frac{1}{\\text{Purity}_{\\text{B}}} \\right)"}
           </Formula>
           <p>
             Coriolis mass flow meters measure instantaneous mass flow rates and fluid densities directly, eliminating temperature-induced volumetric expansion errors. Process engineers integrate continuous stoichiometric flow algorithms with <Link href="/calculators/science/density-calculator">fluid density meters</Link>, model reaction exotherm cooling demands through the <Link href="/calculators/science/specific-heat-calculator">specific heat calorimetry tool</Link>, and monitor effluent pH neutralization via the <Link href="/calculators/science/ph-calculator">pH and chemical equilibrium calculator</Link>.

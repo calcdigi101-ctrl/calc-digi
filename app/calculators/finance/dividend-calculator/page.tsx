@@ -19,7 +19,7 @@ export default function Page() {
       intro="Model passive income growth and compounding returns through Dividend Reinvestment Plans (DRIP). Project share accumulation, organic dividend increases, and yield-on-cost over multi-decade horizons."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="S_{t+1} = S_t + \frac{S_t \times \text{DPS}_t}{P_t}, \quad \text{Yield-on-Cost} = \frac{\text{Current DPS}}{\text{Original Cost Basis}}"
+      mathExpression="S_{t+1} = S_t + \\frac{S_t \\times \\text{DPS}_t}{P_t}, \\quad \\text{Yield-on-Cost} = \\frac{\\text{Current DPS}}{\\text{Original Cost Basis}}"
       article={
         <>
           <h2>Direct Answer: How Dividend Reinvestment Plans (DRIP) Multiply Wealth</h2>
@@ -37,9 +37,9 @@ export default function Page() {
             The mathematical model of quarterly dividend reinvestment incorporates organic share appreciation, dividend per share (DPS) growth rate <em>g</em>, and share accumulation:
           </p>
 
-          <Formula>{"D_t = S_t \times \frac{\text{DPS}_t}{4}"}</Formula>
-          <Formula>{"\Delta S_t = \frac{D_t}{P_t}"}</Formula>
-          <Formula>{"S_{t+1} = S_t + \Delta S_t"}</Formula>
+          <Formula>{"D_t = S_t \\times \\frac{\\text{DPS}_t}{4}"}</Formula>
+          <Formula>{"\\Delta S_t = \\frac{D_t}{P_t}"}</Formula>
+          <Formula>{"S_{t+1} = S_t + \\Delta S_t"}</Formula>
           <p>
             Where:
             <br />• <strong>S_t</strong> = Number of shares owned at quarter <em>t</em>
@@ -51,7 +51,7 @@ export default function Page() {
           <p>
             To evaluate the true yield generated on your original capital investment over time, calculate <strong>Yield-on-Cost (YOC)</strong>:
           </p>
-          <Formula>{"\text{Yield-on-Cost (YOC)} = \frac{\text{Current Annualized Dividend per Share (DPS)}}{\text{Original Average Purchase Cost per Share}} \times 100\%"}</Formula>
+          <Formula>{"\\text{Yield-on-Cost (YOC)} = \\frac{\\text{Current Annualized Dividend per Share (DPS)}}{\\text{Original Average Purchase Cost per Share}} \\times 100\\%"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -59,17 +59,17 @@ export default function Page() {
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
-              <strong>Year 1 Cash Dividend:</strong> The initial 500 shares generate <Formula>{"500 \times \$1.75 = \$875.00"}</Formula> in annual dividend income ($218.75 per quarter).
+              <strong>Year 1 Cash Dividend:</strong> The initial 500 shares generate <Formula>{"500 \\times \\$1.75 = \\$875.00"}</Formula> in annual dividend income ($218.75 per quarter).
             </li>
             <li>
               <strong>Year 1 Reinvestment:</strong> Reinvesting $875 into shares averaging $51.25 buys <strong>17.07 new shares</strong>, increasing share count to <strong>517.07 shares</strong>.
             </li>
             <li>
-              <strong>Year 5 Organic Expansion:</strong> By Year 5, compounding dividend growth raises DPS to <Formula>{"\$1.75 \times (1.06)^5 = \$2.34 / \text{share}"}</Formula>. Share count expands to <strong>575.4 shares</strong>. Annual passive dividend income rises to <Formula>{"575.4 \times \$2.34 = \$1{,}346.44 / \text{year}"}</Formula>.
+              <strong>Year 5 Organic Expansion:</strong> By Year 5, compounding dividend growth raises DPS to <Formula>{"\\$1.75 \\times (1.06)^5 = \\$2.34 / \\text{share}"}</Formula>. Share count expands to <strong>575.4 shares</strong>. Annual passive dividend income rises to <Formula>{"575.4 \\times \\$2.34 = \\$1{,}346.44 / \\text{year}"}</Formula>.
             </li>
             <li>
               <strong>Year 10 Inflection &amp; Yield-on-Cost:</strong> By Year 10, DPS reaches $3.13. Share count reaches <strong>678.2 shares</strong>. Annual dividend income reaches <strong>$2,122.77 / year</strong>. The investor&rsquo;s Yield-on-Cost surges to:
-              <Formula>{"\text{YOC} = \frac{\$3.13 \times (678.2 / 500)}{\$50.00} = \frac{\$4.24}{\$50.00} = 8.48\% \text{ Yield-on-Cost}"}</Formula>
+              <Formula>{"\\text{YOC} = \\frac{\\$3.13 \\times (678.2 / 500)}{\\$50.00} = \\frac{\\$4.24}{\\$50.00} = 8.48\\% \\text{ Yield-on-Cost}"}</Formula>
             </li>
             <li>
               <strong>Year 20 Terminal Wealth:</strong> Over 20 years, total portfolio value expands to <strong>$148,650</strong>, producing <strong>$6,280 in annual passive cash flow</strong> from an initial $25,000 investment.

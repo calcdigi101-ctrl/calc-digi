@@ -19,7 +19,7 @@ export default function Page() {
       intro="Convert hourly wages into equivalent annual, monthly, and bi-weekly salaries. Model regular 40-hour workweeks, overtime time-and-a-half multipliers, unpaid breaks, and statutory holiday allowances."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Annual Salary} = (\text{Wage} \times H_{\text{reg}} \times 52) + (\text{Wage} \times 1.5 \times H_{\text{ot}} \times 52)"
+      mathExpression="\\text{Annual Salary} = (\\text{Wage} \\times H_{\\text{reg}} \\times 52) + (\\text{Wage} \\times 1.5 \\times H_{\\text{ot}} \\times 52)"
       article={
         <>
           <h2>Direct Answer: Converting Hourly Wage to Annual Compensation &amp; Overtime</h2>
@@ -34,10 +34,10 @@ export default function Page() {
 
           <h2>Actuarial Mathematics of Wage Conversion with FLSA Overtime</h2>
           <p>
-            The mathematical formulation to determine total annual gross earnings <Formula>{"S_{\text{annual}}"}</Formula> combining regular base hours and overtime premium hours is:
+            The mathematical formulation to determine total annual gross earnings <Formula>{"S_{\\text{annual}}"}</Formula> combining regular base hours and overtime premium hours is:
           </p>
 
-          <Formula>{"S_{\text{annual}} = (W \times H_{\text{reg}} \times 52) + (W \times 1.5 \times H_{\text{ot}} \times 52) + \text{Annual Bonuses}"}</Formula>
+          <Formula>{"S_{\\text{annual}} = (W \\times H_{\\text{reg}} \\times 52) + (W \\times 1.5 \\times H_{\\text{ot}} \\times 52) + \\text{Annual Bonuses}"}</Formula>
           <p>
             Where:
             <br />• <strong>W</strong> = Contractual regular hourly pay rate ($/hr)
@@ -49,7 +49,7 @@ export default function Page() {
           <p>
             To compute equivalent periodic paychecks:
           </p>
-          <Formula>{"\text{Bi-Weekly Pay} = \frac{S_{\text{annual}}}{26}, \quad \text{Monthly Pay} = \frac{S_{\text{annual}}}{12}"}</Formula>
+          <Formula>{"\\text{Bi-Weekly Pay} = \\frac{S_{\\text{annual}}}{26}, \\quad \\text{Monthly Pay} = \\frac{S_{\\text{annual}}}{12}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -58,25 +58,25 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Compute Annual Regular Base Compensation.</strong>
-              <Formula>{"S_{\text{base}} = \$35.00 \times 40 \text{ hrs/wk} \times 52 \text{ wks} = \$72{,}800.00 \text{ / year}"}</Formula>
+              <Formula>{"S_{\\text{base}} = \\$35.00 \\times 40 \\text{ hrs/wk} \\times 52 \\text{ wks} = \\$72{,}800.00 \\text{ / year}"}</Formula>
             </li>
             <li>
               <strong>Step 2: Determine Overtime Hourly Rate.</strong> Multiply base rate by 1.5:
-              <Formula>{"W_{\text{ot}} = \$35.00 \times 1.5 = \$52.50 \text{ per overtime hour}"}</Formula>
+              <Formula>{"W_{\\text{ot}} = \\$35.00 \\times 1.5 = \\$52.50 \\text{ per overtime hour}"}</Formula>
             </li>
             <li>
               <strong>Step 3: Calculate Annual Overtime Premium Compensation.</strong>
-              <Formula>{"S_{\text{overtime}} = \$52.50 \times 5 \text{ hrs/wk} \times 52 \text{ wks} = \$13{,}650.00 \text{ / year}"}</Formula>
+              <Formula>{"S_{\\text{overtime}} = \\$52.50 \\times 5 \\text{ hrs/wk} \\times 52 \\text{ wks} = \\$13{,}650.00 \\text{ / year}"}</Formula>
             </li>
             <li>
               <strong>Step 4: Sum Components for Total Gross Annual Earnings.</strong>
-              <Formula>{"S_{\text{total}} = \$72{,}800.00 + \$13{,}650.00 = \$86{,}450.00 \text{ / year}"}</Formula>
+              <Formula>{"S_{\\text{total}} = \\$72{,}800.00 + \\$13{,}650.00 = \\$86{,}450.00 \\text{ / year}"}</Formula>
             </li>
             <li>
               <strong>Step 5: Derive Periodic Paycheck Figures.</strong>
-              <br />• <strong>Weekly Pay:</strong> <Formula>{"\$86{,}450 / 52 = \$1{,}662.50 / \text{week}"}</Formula>
-              <br />• <strong>Bi-Weekly Pay (26x):</strong> <Formula>{"\$86{,}450 / 26 = \$3{,}325.00 \text{ every two weeks}"}</Formula>
-              <br />• <strong>Monthly Pay (12x):</strong> <Formula>{"\$86{,}450 / 12 = \$7{,}204.17 / \text{month}"}</Formula>
+              <br />• <strong>Weekly Pay:</strong> <Formula>{"\\$86{,}450 / 52 = \\$1{,}662.50 / \\text{week}"}</Formula>
+              <br />• <strong>Bi-Weekly Pay (26x):</strong> <Formula>{"\\$86{,}450 / 26 = \\$3{,}325.00 \\text{ every two weeks}"}</Formula>
+              <br />• <strong>Monthly Pay (12x):</strong> <Formula>{"\\$86{,}450 / 12 = \\$7{,}204.17 / \\text{month}"}</Formula>
               Working just 5 overtime hours weekly boosts total earnings by <strong>+$13,650 (+18.75%)</strong> per year.
             </li>
           </ol>
@@ -105,7 +105,7 @@ export default function Page() {
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li><strong>Unpaid Meal Breaks:</strong> An 8.5-hour scheduled workday with a 30-minute unpaid lunch results in 8.0 billable hours per day (40 paid hours per week).</li>
-            <li><strong>Paid Time Off (PTO) Value:</strong> A salaried job offering 3 weeks of paid vacation and 10 paid holidays provides 25 paid non-working days (200 hours). An hourly worker without PTO must subtract 200 hours (<Formula>{"2{,}080 - 200 = 1{,}880 \text{ paid hours}"}</Formula>) to establish equivalent earnings.</li>
+            <li><strong>Paid Time Off (PTO) Value:</strong> A salaried job offering 3 weeks of paid vacation and 10 paid holidays provides 25 paid non-working days (200 hours). An hourly worker without PTO must subtract 200 hours (<Formula>{"2{,}080 - 200 = 1{,}880 \\text{ paid hours}"}</Formula>) to establish equivalent earnings.</li>
           </ul>
 
           <h2>1099 Independent Contractor Hourly Rate vs. W-2 Salary (The 1.35x Rule)</h2>

@@ -99,16 +99,16 @@ export default function UnixTimestampConverterPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Decoding a raw scalar UNIX epoch integer S_epoch into civil calendar coordinates (Year Y, Month M, Day D, Hour H, Minute Min, Second Sec) requires decomposing seconds across sexagesimal and diurnal divisors:
           </p>
-          <Formula>{"\text{Sec} = S_{\text{epoch}} \pmod{60}, \quad \text{Min} = \left\lfloor \frac{S_{\text{epoch}}}{60} \right\rfloor \pmod{60}, \quad H = \left\lfloor \frac{S_{\text{epoch}}}{3600} \right\rfloor \pmod{24}"}</Formula>
+          <Formula>{"\\text{Sec} = S_{\\text{epoch}} \\pmod{60}, \\quad \\text{Min} = \\left\\lfloor \\frac{S_{\\text{epoch}}}{60} \\right\\rfloor \\pmod{60}, \\quad H = \\left\\lfloor \\frac{S_{\\text{epoch}}}{3600} \\right\\rfloor \\pmod{24}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The continuous days elapsed since epoch D_epoch is derived via integer division:
           </p>
-          <Formula>{"D_{\text{epoch}} = \left\lfloor \frac{S_{\text{epoch}}}{86{,}400} \right\rfloor"}</Formula>
+          <Formula>{"D_{\\text{epoch}} = \\left\\lfloor \\frac{S_{\\text{epoch}}}{86{,}400} \\right\\rfloor"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             To map D_epoch directly into Gregorian calendar coordinates without slow iterative looping, operating system kernels apply Peter Baum&apos;s affine astronomical transformation:
           </p>
-          <Formula>{"z = D_{\text{epoch}} + 719468, \quad g = z - \left\lfloor \frac{z}{146097} \right\rfloor + \left\lfloor \frac{z}{36524} \right\rfloor - \left\lfloor \frac{z}{1461} \right\rfloor"}</Formula>
-          <Formula>{"Y = \left\lfloor \frac{g}{365.25} \right\rfloor, \quad \text{DayOfYear} = g - \left\lfloor 365.25 \times Y \right\rfloor"}</Formula>
+          <Formula>{"z = D_{\\text{epoch}} + 719468, \\quad g = z - \\left\\lfloor \\frac{z}{146097} \\right\\rfloor + \\left\\lfloor \\frac{z}{36524} \\right\\rfloor - \\left\\lfloor \\frac{z}{1461} \\right\\rfloor"}</Formula>
+          <Formula>{"Y = \\left\\lfloor \\frac{g}{365.25} \\right\\rfloor, \\quad \\text{DayOfYear} = g - \\left\\lfloor 365.25 \\times Y \\right\\rfloor"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             This closed-form formulation evaluates in constant O(1) time complexity, processing billions of database timestamp queries per second in distributed database engines like PostgreSQL, Cassandra, and MongoDB. To verify mathematical proportions, cross-reference our <Link href="/calculators/math/ratio-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ratio calculator</Link> and calculate milestone countdowns in our <Link href="/calculators/datetime/days-until-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">days until calculator</Link>.
           </p>

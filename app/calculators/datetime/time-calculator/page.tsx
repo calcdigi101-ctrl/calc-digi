@@ -99,15 +99,15 @@ export default function TimeCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Performing arithmetic operations on compound temporal quantities T_1 = (H_1, M_1, S_1) and T_2 = (H_2, M_2, S_2) requires mapping sexagesimal components into a linear scalar base in total seconds S_total:
           </p>
-          <Formula>{"S_{\text{total}} = (H \times 3600) + (M \times 60) + S"}</Formula>
+          <Formula>{"S_{\\text{total}} = (H \\times 3600) + (M \\times 60) + S"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For addition (T_1 + T_2) or subtraction (T_1 − T_2), the net seconds S_net is evaluated algebraically:
           </p>
-          <Formula>{"S_{\text{net}} = S_{\text{total}, 1} \pm S_{\text{total}, 2}"}</Formula>
+          <Formula>{"S_{\\text{net}} = S_{\\text{total}, 1} \\pm S_{\\text{total}, 2}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Decomposing S_net back into normalized sexagesimal hours, minutes, and seconds relies on Euclidean quotient and remainder operations:
           </p>
-          <Formula>{"H_{\text{res}} = \left\lfloor \frac{S_{\text{net}}}{3600} \right\rfloor, \quad M_{\text{res}} = \left\lfloor \frac{S_{\text{net}} \pmod{3600}}{60} \right\rfloor, \quad S_{\text{res}} = S_{\text{net}} \pmod{60}"}</Formula>
+          <Formula>{"H_{\\text{res}} = \\left\\lfloor \\frac{S_{\\text{net}}}{3600} \\right\\rfloor, \\quad M_{\\text{res}} = \\left\\lfloor \\frac{S_{\\text{net}} \\pmod{3600}}{60} \\right\\rfloor, \\quad S_{\\text{res}} = S_{\\text{net}} \\pmod{60}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In commercial accounting, decimal hours H_decimal is derived by dividing total minutes by 60: H_decimal = H_res + (M_res / 60) + (S_res / 3600). To analyze how work hours impact weekly payroll ratios, cross-reference our <Link href="/calculators/math/ratio-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ratio calculator</Link> and calculate overtime wage percentages in our <Link href="/calculators/math/percentage-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage calculator</Link>.
           </p>
@@ -193,7 +193,7 @@ export default function TimeCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Mechanical time calculation achieved scientific rigor in 1656 when Dutch polymath Christiaan Huygens invented the pendulum clock, capitalizing on Galileo Galilei&apos;s discovery of isochronism: a pendulum of fixed length L swings with a period T approximately independent of its amplitude (for small oscillation angles):
           </p>
-          <Formula>{"T = 2\pi \sqrt{\frac{L}{g}}"}</Formula>
+          <Formula>{"T = 2\\pi \\sqrt{\\frac{L}{g}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Huygens&apos; anchor escapement and cycloidal cheek guides reduced daily clock errors from roughly 15 minutes down to less than 10 seconds per day. A century later, English horologist John Harrison perfected the marine chronometer (H4), solving the legendary longitude problem and enabling British maritime dominance through precise celestial timekeeping.
           </p>

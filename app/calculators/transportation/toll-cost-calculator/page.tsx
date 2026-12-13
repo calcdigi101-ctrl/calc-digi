@@ -106,7 +106,7 @@ export default function TollCostCalculatorPage() {
           </p>
 
           <Formula>
-            {"C_{toll\_annual} = N_{trips} \times \left( \sum_{g=1}^{k} B_g \times M_{axle} \times S_{peak} \right) \times (1 - D_{etc}) + F_{admin}"}
+            {"C_{toll\\_annual} = N_{trips} \\times \\left( \\sum_{g=1}^{k} B_g \\times M_{axle} \\times S_{peak} \\right) \\times (1 - D_{etc}) + F_{admin}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -118,7 +118,7 @@ export default function TollCostCalculatorPage() {
           </p>
 
           <Formula>
-            {"\text{Net Benefit} = \left( \Delta t \times V_{time} \right) - \Big( C_{toll} + (\Delta D \times C_{per\_mile}) \Big)"}
+            {"\\text{Net Benefit} = \\left( \\Delta t \\times V_{time} \\right) - \\Big( C_{toll} + (\\Delta D \\times C_{per\\_mile}) \\Big)"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">

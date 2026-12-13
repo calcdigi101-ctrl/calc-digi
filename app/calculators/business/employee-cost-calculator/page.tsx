@@ -97,25 +97,25 @@ export default function EmployeeCostCalculatorPage() {
             In human resource economics and managerial cost accounting, the Labor Burden Rate represents the proportional overhead added to direct compensation. The fully loaded employee cost formulation is:
           </p>
           <Formula>
-            {"\text{Fully Loaded Cost} = S_{\text{base}} + T_{\text{statutory}} + B_{\text{elective}} + O_{\text{workstation}}"}
+            {"\\text{Fully Loaded Cost} = S_{\\text{base}} + T_{\\text{statutory}} + B_{\\text{elective}} + O_{\\text{workstation}}"}
           </Formula>
           <p>
             Where statutory taxes (T_statutory) represent legally mandated employer contributions:
           </p>
           <Formula>
-            {"T_{\text{statutory}} = (S_{\text{base}} \times 6.2\%_{\text{SS}}) + (S_{\text{base}} \times 1.45\%_{\text{Med}}) + \text{FUTA} + \text{SUTA} + \text{Workers' Comp}"}
+            {"T_{\\text{statutory}} = (S_{\\text{base}} \\times 6.2\\%_{\\text{SS}}) + (S_{\\text{base}} \\times 1.45\\%_{\\text{Med}}) + \\text{FUTA} + \\text{SUTA} + \\text{Workers' Comp}"}
           </Formula>
           <p>
             Elective benefits (B_elective) encompass employer-sponsored healthcare premiums, dental, life insurance, and corporate 401(k) or pension matching:
           </p>
           <Formula>
-            {"B_{\text{elective}} = \text{Health Insurance Premium} + (S_{\text{base}} \times \%_{\text{401(k) Match}})"}
+            {"B_{\\text{elective}} = \\text{Health Insurance Premium} + (S_{\\text{base}} \\times \\%_{\\text{401(k) Match}})"}
           </Formula>
           <p>
             The Burden Multiplier (BM) and True Loaded Hourly Rate (R_loaded) across productive working hours (H_productive) are:
           </p>
           <Formula>
-            {"\text{BM} = \frac{\text{Fully Loaded Cost}}{S_{\text{base}}}, \quad R_{\text{loaded}} = \frac{\text{Fully Loaded Cost}}{H_{\text{productive}}}"}
+            {"\\text{BM} = \\frac{\\text{Fully Loaded Cost}}{S_{\\text{base}}}, \\quad R_{\\text{loaded}} = \\frac{\\text{Fully Loaded Cost}}{H_{\\text{productive}}}"}
           </Formula>
           <p>
             Finance executives incorporate labor multipliers into the <Link href="/calculators/business/burn-rate-calculator">startup burn rate calculator</Link>, track manufacturing labor allocations via the <Link href="/calculators/business/cogs-calculator">COGS calculator</Link>, and evaluate departmental hiring capacity using the <Link href="/calculators/business/break-even-calculator">break-even point calculator</Link>.
@@ -217,7 +217,7 @@ export default function EmployeeCostCalculatorPage() {
             Sophisticated financial analysts evaluate corporate labor investments through Revenue Per Employee (RPE) and Human Capital Return on Investment (HCROI):
           </p>
           <Formula>
-            {"\text{HCROI} = \frac{\text{Gross Revenue} - (\text{Operating Expenses} - \text{Total Labor Cost})}{\text{Total Fully Loaded Labor Cost}}"}
+            {"\\text{HCROI} = \\frac{\\text{Gross Revenue} - (\\text{Operating Expenses} - \\text{Total Labor Cost})}{\\text{Total Fully Loaded Labor Cost}}"}
           </Formula>
           <p>
             An HCROI exceeding 1.80 indicates that each dollar invested in fully loaded employee compensation generates $1.80 in net operating wealth. Executives track workforce productivity alongside <Link href="/calculators/business/profit-margin-calculator">profit margin solvers</Link>, model commercial debt leverage using the <Link href="/calculators/business/business-loan-calculator">business loan calculator</Link>, and plan startup equity incentives with the <Link href="/calculators/business/startup-valuation-calculator">startup valuation calculator</Link>.

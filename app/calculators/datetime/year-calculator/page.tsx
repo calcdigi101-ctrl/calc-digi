@@ -99,15 +99,15 @@ export default function YearCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Given a starting Gregorian year Y_start and an ending Gregorian year Y_end (where Y_end &gt; Y_start), the gross number of calendar years Delta Y is computed simply as:
           </p>
-          <Formula>{"\Delta Y = Y_{\text{end}} - Y_{\text{start}}"}</Formula>
+          <Formula>{"\\Delta Y = Y_{\\text{end}} - Y_{\\text{start}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The total number of intervening intercalary leap years N_leap across the interval [Y_start, Y_end) is evaluated using floor arithmetic:
           </p>
-          <Formula>{"N_{\text{leap}} = \sum_{y = Y_{\text{start}}}^{Y_{\text{end}} - 1} \mathbb{I}\left( (y \pmod 4 = 0 \land y \pmod{100} \neq 0) \lor y \pmod{400} = 0 \right)"}</Formula>
+          <Formula>{"N_{\\text{leap}} = \\sum_{y = Y_{\\text{start}}}^{Y_{\\text{end}} - 1} \\mathbb{I}\\left( (y \\pmod 4 = 0 \\land y \\pmod{100} \\neq 0) \\lor y \\pmod{400} = 0 \\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The number of common 365-day years N_common is N_common = Delta Y − N_leap. The cumulative astronomical duration in calendar days D_total and solar hours H_total is:
           </p>
-          <Formula>{"D_{\text{total}} = (N_{\text{common}} \times 365) + (N_{\text{leap}} \times 366), \quad H_{\text{total}} = D_{\text{total}} \times 24"}</Formula>
+          <Formula>{"D_{\\text{total}} = (N_{\\text{common}} \\times 365) + (N_{\\text{leap}} \\times 366), \\quad H_{\\text{total}} = D_{\\text{total}} \\times 24"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In financial mathematics, these multi-decade day counts drive long-term compound interest formulations and actuarial pension solvency projections; cross-reference compound investment growth in our <Link href="/calculators/finance/compound-interest-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">compound interest calculator</Link> and calculate milestone countdowns in our <Link href="/calculators/datetime/days-until-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">days until calculator</Link>.
           </p>

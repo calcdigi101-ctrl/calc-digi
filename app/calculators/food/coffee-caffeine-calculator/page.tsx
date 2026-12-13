@@ -111,19 +111,19 @@ export default function CoffeeCaffeineCalculatorPage() {
           </p>
 
           <Formula>
-            {"C(t) = C_0 \times e^{-k_e \times t} = C_0 \times \left(\frac{1}{2}\right)^{\frac{t}{t_{1/2}}}"}
+            {"C(t) = C_0 \\times e^{-k_e \\times t} = C_0 \\times \\left(\\frac{1}{2}\\right)^{\\frac{t}{t_{1/2}}}"}
           </Formula>
 
           <Formula>
-            {"k_e = \frac{\ln(2)}{t_{1/2}} = \frac{0.69315}{5.0\,\text{hours}} \approx 0.1386\,\text{hr}^{-1}"}
+            {"k_e = \\frac{\\ln(2)}{t_{1/2}} = \\frac{0.69315}{5.0\\,\\text{hours}} \\approx 0.1386\\,\\text{hr}^{-1}"}
           </Formula>
 
           <Formula>
-            {"\text{FDA Daily Exposure Index (\%)} = \left(\frac{\text{Total Caffeine Ingested (mg)}}{400\,\text{mg}}\right) \times 100"}
+            {"\\text{FDA Daily Exposure Index (\\%)} = \\left(\\frac{\\text{Total Caffeine Ingested (mg)}}{400\\,\\text{mg}}\\right) \\times 100"}
           </Formula>
 
           <Formula>
-            {"\text{Sleep Bedtime Residual Load} = C_0 \times (0.5)^{\frac{\Delta t_{\text{bedtime}}}{5.0}}"}
+            {"\\text{Sleep Bedtime Residual Load} = C_0 \\times (0.5)^{\\frac{\\Delta t_{\\text{bedtime}}}{5.0}}"}
           </Formula>
 
           <h2>Brew Method Extraction Yields & Alkaloid Density Matrix</h2>
@@ -170,19 +170,19 @@ export default function CoffeeCaffeineCalculatorPage() {
             <li>
               <strong>Dose 1 (08:00 AM - 15 hours elapsed):</strong>
               <Formula>
-                {"C_1 = 128 \times (0.5)^{\frac{15}{5.0}} = 128 \times (0.5)^3 = 128 \times 0.125 = 16.0\,\text{mg}"}
+                {"C_1 = 128 \\times (0.5)^{\\frac{15}{5.0}} = 128 \\times (0.5)^3 = 128 \\times 0.125 = 16.0\\,\\text{mg}"}
               </Formula>
             </li>
             <li>
               <strong>Dose 2 (11:30 AM - 11.5 hours elapsed):</strong>
               <Formula>
-                {"C_2 = 260 \times (0.5)^{\frac{11.5}{5.0}} = 260 \times (0.5)^{2.3} = 260 \times 0.203 = 52.8\,\text{mg}"}
+                {"C_2 = 260 \\times (0.5)^{\\frac{11.5}{5.0}} = 260 \\times (0.5)^{2.3} = 260 \\times 0.203 = 52.8\\,\\text{mg}"}
               </Formula>
             </li>
             <li>
               <strong>Dose 3 (03:00 PM - 8.0 hours elapsed):</strong>
               <Formula>
-                {"C_3 = 200 \times (0.5)^{\frac{8.0}{5.0}} = 200 \times (0.5)^{1.6} = 200 \times 0.3299 = 66.0\,\text{mg}"}
+                {"C_3 = 200 \\times (0.5)^{\\frac{8.0}{5.0}} = 200 \\times (0.5)^{1.6} = 200 \\times 0.3299 = 66.0\\,\\text{mg}"}
               </Formula>
             </li>
             <li>

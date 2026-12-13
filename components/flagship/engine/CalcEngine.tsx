@@ -18,6 +18,7 @@ import { CalculationInvoice } from "./CalculationInvoice";
 import { PALETTE, type CalcConfig, type Chart, type Field, type Output, type Tone, type Values } from "./types";
 import { formatBy } from "./format";
 import { cn } from "@/lib/cn";
+import { hasUnsafeNumericOutput, validateFieldBySpec } from "@/lib/validation";
 
 const DonutChart = dynamic(() => import("./Charts").then((m) => m.DonutChart), {
   ssr: false,
@@ -118,27 +119,10 @@ export function CalcEngine({ config }: { config: CalcConfig }) {
             typed[f.key] = coerce(f, v[f.key], todayStr) ?? (coerce(f, defaultOf(f, todayStr), todayStr) as number | string);
             continue;
           }
-          const raw = (v[f.key] ?? "").trim();
-          if (f.kind === "number") {
-            if (raw === "" && !f.optional) {
-              ctx.addIssue({ code: "custom", path: [f.key], message: `${f.label} is required` });
-              continue;
-            }
-            if (raw === "") continue;
-            const n = Number(raw);
-            if (!Number.isFinite(n)) ctx.addIssue({ code: "custom", path: [f.key], message: "Enter a valid number" });
-            else if (f.integer && !Number.isInteger(n)) ctx.addIssue({ code: "custom", path: [f.key], message: "Enter a whole number" });
-            else if ((f.min !== undefined && n < f.min) || (f.max !== undefined && n > f.max)) {
-              const range =
-                f.min !== undefined && f.max !== undefined
-                  ? `between ${f.min.toLocaleString()} and ${f.max.toLocaleString()}`
-                  : f.min !== undefined
-                    ? `at least ${f.min.toLocaleString()}`
-                    : `at most ${f.max!.toLocaleString()}`;
-              ctx.addIssue({ code: "custom", path: [f.key], message: `${f.label} must be ${range}` });
-            }
-          } else if (f.kind === "date" && !DATE_RE.test(raw)) {
-            ctx.addIssue({ code: "custom", path: [f.key], message: "Enter a valid date" });
+          const raw = v[f.key] ?? "";
+          const fieldErr = validateFieldBySpec(f, raw);
+          if (fieldErr) {
+            ctx.addIssue({ code: "custom", path: [f.key], message: fieldErr });
           }
           const c = coerce(f, raw, todayStr);
           if (c !== undefined) typed[f.key] = c;
@@ -151,45 +135,60 @@ export function CalcEngine({ config }: { config: CalcConfig }) {
   );
 
   const toForm = (vals: Values) => Object.fromEntries(fields.map((f) => [f.key, String(vals[f.key])]));
-  const { register, handleSubmit, formState, watch, setValue, reset } = useForm<Record<string, string>>({
+  const { register, handleSubmit, formState, watch, setValue, setFocus, reset } = useForm<Record<string, string>>({
     resolver: zodResolver(schema),
     mode: "onChange",
+    shouldFocusError: true,
     defaultValues: toForm(committed),
   });
   const errors = formState.errors;
   const live = watch();
 
-  const activeValues: Values = useMemo(() => {
+  const liveTyped = Object.fromEntries(fields.map((f) => [f.key, coerce(f, live?.[f.key], todayStr) ?? ""])) as Values;
+
+  const { activeValues, liveInvalidError } = useMemo(() => {
     const vals: Values = {};
+    let firstErr: string | undefined;
+
     for (const f of fields) {
       const raw = live?.[f.key];
-      const coerced = raw !== undefined && raw !== "" ? coerce(f, raw, todayStr) : undefined;
+      const isVisible = !f.showIf || f.showIf(liveTyped);
+      const coerced = raw !== undefined ? coerce(f, raw, todayStr) : undefined;
+
+      if (isVisible) {
+        const specErr = raw !== undefined ? validateFieldBySpec(f, raw) : undefined;
+        if (!firstErr && specErr) firstErr = specErr;
+        if (!firstErr && errors[f.key]?.message) firstErr = String(errors[f.key]?.message);
+      }
+
       vals[f.key] = coerced !== undefined ? coerced : committed[f.key];
     }
-    return vals;
-  }, [live, fields, committed, todayStr]);
+
+    if (!firstErr && config.validate) {
+      const crossErrors = config.validate(vals);
+      if (crossErrors) {
+        const msg = Object.values(crossErrors).find((m): m is string => Boolean(m));
+        if (msg) firstErr = msg;
+      }
+    }
+
+    return { activeValues: vals, liveInvalidError: firstErr };
+  }, [live, liveTyped, fields, committed, todayStr, errors, config]);
 
   const output: Output | { error: string } = useMemo(() => {
-    const crossErrors = config.validate?.(activeValues);
-    if (crossErrors && Object.values(crossErrors).some(Boolean)) {
-      try {
-        return config.compute(committed);
-      } catch {
-        return { error: "These inputs can't be calculated. Please check the values." };
-      }
+    if (liveInvalidError) {
+      return { error: liveInvalidError };
     }
     try {
-      return config.compute(activeValues);
-    } catch {
-      try {
-        return config.compute(committed);
-      } catch {
-        return { error: "These inputs can't be calculated. Please check the values." };
+      const computed = config.compute(activeValues);
+      if (!("error" in computed) && hasUnsafeNumericOutput(computed)) {
+        return { error: "These inputs produce an undefined numeric result. Please check your values." };
       }
+      return computed;
+    } catch {
+      return { error: "These inputs can't be calculated. Please check the values." };
     }
-  }, [config, activeValues, committed]);
-
-  const liveTyped = Object.fromEntries(fields.map((f) => [f.key, coerce(f, live[f.key], todayStr) ?? ""])) as Values;
+  }, [config, activeValues, liveInvalidError]);
 
   function commit(v: Record<string, string>) {
     const next: Record<string, number | string | null> = {};
@@ -342,6 +341,8 @@ export function CalcEngine({ config }: { config: CalcConfig }) {
       f.kind === "choice" ? (
         <select
           id={fid}
+          aria-invalid={err ? true : undefined}
+          aria-describedby={err ? `${fid}-error` : undefined}
           {...register(f.key)}
           style={{ WebkitAppearance: "none", MozAppearance: "none", appearance: "none" }}
           className="w-full min-w-0 appearance-none [-webkit-appearance:none] [-moz-appearance:none] [&::-ms-expand]:hidden border-0 bg-transparent pl-3 pr-9 text-base text-slate-900 outline-none dark:text-slate-100 dark:bg-slate-950 cursor-pointer"
@@ -358,6 +359,7 @@ export function CalcEngine({ config }: { config: CalcConfig }) {
           type={f.kind === "date" ? "date" : "text"}
           placeholder={f.kind === "text" ? f.placeholder : undefined}
           aria-invalid={err ? true : undefined}
+          aria-describedby={err ? `${fid}-error` : undefined}
           {...register(f.key)}
           className="w-full min-w-0 border-0 bg-transparent px-3 text-base text-slate-900 outline-none dark:text-slate-100 dark:[color-scheme:dark]"
         />
@@ -393,7 +395,17 @@ export function CalcEngine({ config }: { config: CalcConfig }) {
   const groups = [...new Set(fields.filter((f) => f.group).map((f) => f.group!))];
 
   const formPanel = (
-    <form onSubmit={handleSubmit((v) => (commit(v), revealResult(`${id}-result`)))} noValidate className={cn(card, "grid gap-4 sm:gap-5 p-3.5 sm:p-6 w-full max-w-full overflow-hidden")}>
+    <form
+      onSubmit={handleSubmit(
+        (v) => (commit(v), revealResult(`${id}-result`)),
+        (fieldErrors) => {
+          const firstKey = Object.keys(fieldErrors)[0];
+          if (firstKey) setFocus(firstKey);
+        }
+      )}
+      noValidate
+      className={cn(card, "grid gap-4 sm:gap-5 p-3.5 sm:p-6 w-full max-w-full overflow-hidden")}
+    >
       <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 w-full min-w-0">{ungrouped.map(renderField)}</div>
       {config.afterInputs ? (
         <div className="-mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -460,7 +472,7 @@ export function CalcEngine({ config }: { config: CalcConfig }) {
       </div>
       <div aria-live="polite" aria-atomic="true">
         {"error" in output ? (
-          <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800 dark:bg-red-950/40 dark:text-red-200">{output.error}</p>
+          <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm font-medium text-red-800 dark:bg-red-950/40 dark:text-red-200">{output.error}</p>
         ) : (
           <>
             <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-2">

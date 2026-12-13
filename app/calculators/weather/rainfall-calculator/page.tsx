@@ -102,15 +102,15 @@ export default function RainfallCalculatorPage() {
           </p>
 
           <Formula>
-            {"V_{gross} = P_{in} \times A_{sqft} \times 0.6233 \quad (\text{gallons})"}
+            {"V_{gross} = P_{in} \\times A_{sqft} \\times 0.6233 \\quad (\\text{gallons})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Where <Formula>{"P_{in}"}</Formula> is precipitation depth in inches, <Formula>{"A_{sqft}"}</Formula> is the horizontal roof footprint (excluding slope pitch multipliers), and <Formula>{"0.6233"}</Formula> is the geometric conversion factor (<Formula>{"144\text{ in}^2 / 231\text{ in}^3\text{ per gallon}"}</Formula>). In metric dimensions, the gross calculation simplifies directly:
+            Where <Formula>{"P_{in}"}</Formula> is precipitation depth in inches, <Formula>{"A_{sqft}"}</Formula> is the horizontal roof footprint (excluding slope pitch multipliers), and <Formula>{"0.6233"}</Formula> is the geometric conversion factor (<Formula>{"144\\text{ in}^2 / 231\\text{ in}^3\\text{ per gallon}"}</Formula>). In metric dimensions, the gross calculation simplifies directly:
           </p>
 
           <Formula>
-            {"V_{gross\_metric} = P_{mm} \times A_{m^2} \times 1.0 \quad (\text{liters})"}
+            {"V_{gross\\_metric} = P_{mm} \\times A_{m^2} \\times 1.0 \\quad (\\text{liters})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -118,11 +118,11 @@ export default function RainfallCalculatorPage() {
           </p>
 
           <Formula>
-            {"V_{net} = \Big( V_{gross} \times C_r \Big) - V_{flush}"}
+            {"V_{net} = \\Big( V_{gross} \\times C_r \\Big) - V_{flush}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Where first-flush diversion standard engineering practice recommends diverting 10 to 20 gallons per 1,000 square feet of roof area (<Formula>{"0.01\text{ to }0.02\text{ inches}"}</Formula> of initial precipitation) to wash away airborne dust, bird droppings, and tree pollen before water enters the storage tank. Property owners planning sustainable homesteads can cross-reference water footprint reductions with our <Link href="/calculators/environment/carbon-footprint-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">carbon footprint calculator</Link> and monitor atmospheric saturation with our <Link href="/calculators/weather/dew-point-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">dew point calculator</Link>.
+            Where first-flush diversion standard engineering practice recommends diverting 10 to 20 gallons per 1,000 square feet of roof area (<Formula>{"0.01\\text{ to }0.02\\text{ inches}"}</Formula> of initial precipitation) to wash away airborne dust, bird droppings, and tree pollen before water enters the storage tank. Property owners planning sustainable homesteads can cross-reference water footprint reductions with our <Link href="/calculators/environment/carbon-footprint-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">carbon footprint calculator</Link> and monitor atmospheric saturation with our <Link href="/calculators/weather/dew-point-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">dew point calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
@@ -160,7 +160,7 @@ export default function RainfallCalculatorPage() {
               <strong>First-Flush Diverter Mechanics:</strong> The initial 1 to 2 millimeters of rainfall washes airborne particulate matter, heavy metals, and animal fecal coliform off the roof. A vertical pipe diverter with an internal floating ball valve intercepts this contaminated volume, sealing the inlet once filled and routing subsequent clean water directly into the main storage tank.
             </li>
             <li>
-              <strong>Cistern Capacity Sizing (Dry-Spell Buffering):</strong> Storage capacity must bridge the average dry interval between rain events: <Formula>{"\text{Tank Size (Gal)} = \text{Daily Demand (Gal)} \times \text{Max Dry Days} \times 1.25"}</Formula>. For a household consuming 100 gallons per day for landscape and sanitation facing a 30-day summer drought, a 3,750-gallon cistern represents the minimum safe capacity.
+              <strong>Cistern Capacity Sizing (Dry-Spell Buffering):</strong> Storage capacity must bridge the average dry interval between rain events: <Formula>{"\\text{Tank Size (Gal)} = \\text{Daily Demand (Gal)} \\times \\text{Max Dry Days} \\times 1.25"}</Formula>. For a household consuming 100 gallons per day for landscape and sanitation facing a 30-day summer drought, a 3,750-gallon cistern represents the minimum safe capacity.
             </li>
             <li>
               <strong>Hydraulic Gutter & Downspout Sizing:</strong> Standard 5-inch K-style gutters handle up to 5,500 square feet of roof catchment under a 3-inch-per-hour storm intensity. Downspouts must provide at least 1.0 square inch of cross-sectional area per 100 square feet of roof to prevent gutter overflow during extreme convective downpours analyzed in our <Link href="/calculators/weather/severe-weather-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">severe weather calculator</Link>.
@@ -189,7 +189,7 @@ export default function RainfallCalculatorPage() {
             Hydraulic Gutter Capacity, Downspout Flow Dynamics & Retention Infiltration
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-6">
-            Preventing structural foundation damage during intense precipitation requires properly engineering roof drainage conveyance. Standard residential gutters must be pitched at a minimum slope of 0.5 inches per 10 feet of horizontal run toward downspouts to maintain self-cleansing hydraulic velocities. Hydraulic flow rate through a downspout is governed by the orifice equation: <Formula>{'Q = C_d A \sqrt{2 g H}'}</Formula>, where <Formula>{'C_d'}</Formula> is the discharge coefficient, <Formula>{'A'}</Formula> is cross-sectional downspout area, and <Formula>{'H'}</Formula> is hydraulic head pressure. A single 3-inch by 4-inch rectangular downspout safely drains up to 1,200 square feet of roof under a peak storm intensity of 4 inches per hour. When downspouts discharge into municipal storm sewers, urban runoff accelerates river flooding; routing roof water into residential rain gardens or permeable gravel trenches recharges groundwater tables while filtering suspended solids and heavy metals. Furthermore, commercial civil engineering standards mandate that overflow outlets on rainwater collection cisterns be equal in diameter to the inlet piping and directed away from building footings toward positive-draining swales to prevent structural foundation subsidence during record cloudburst events. Routine seasonal inspection of leaf screens, gutter drop outlets, and tank calming inlets ensures hydraulic flow capacity is maintained throughout high-volume autumn precipitation cycles. Installing secondary overflow weirs and automated tank level sensors provides real-time alerts before heavy seasonal atmospheric river events.
+            Preventing structural foundation damage during intense precipitation requires properly engineering roof drainage conveyance. Standard residential gutters must be pitched at a minimum slope of 0.5 inches per 10 feet of horizontal run toward downspouts to maintain self-cleansing hydraulic velocities. Hydraulic flow rate through a downspout is governed by the orifice equation: <Formula>{'Q = C_d A \\sqrt{2 g H}'}</Formula>, where <Formula>{'C_d'}</Formula> is the discharge coefficient, <Formula>{'A'}</Formula> is cross-sectional downspout area, and <Formula>{'H'}</Formula> is hydraulic head pressure. A single 3-inch by 4-inch rectangular downspout safely drains up to 1,200 square feet of roof under a peak storm intensity of 4 inches per hour. When downspouts discharge into municipal storm sewers, urban runoff accelerates river flooding; routing roof water into residential rain gardens or permeable gravel trenches recharges groundwater tables while filtering suspended solids and heavy metals. Furthermore, commercial civil engineering standards mandate that overflow outlets on rainwater collection cisterns be equal in diameter to the inlet piping and directed away from building footings toward positive-draining swales to prevent structural foundation subsidence during record cloudburst events. Routine seasonal inspection of leaf screens, gutter drop outlets, and tank calming inlets ensures hydraulic flow capacity is maintained throughout high-volume autumn precipitation cycles. Installing secondary overflow weirs and automated tank level sensors provides real-time alerts before heavy seasonal atmospheric river events.
           </p>
         
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

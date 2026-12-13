@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { CATEGORIES, ALL_CALCULATORS, categoryPath } from "@/lib/calculators";
+import { CATEGORIES, ALL_CALCULATORS, TOTAL_CALCULATOR_COUNT, categoryPath } from "@/lib/calculators";
 import { CATEGORY_CONTENT } from "@/lib/categoryData";
 import { getCompleteCalculatorFaqs } from "@/lib/calcFaqs";
 import { getArticles, getArticleBySlug } from "@/lib/articles";
@@ -48,10 +48,10 @@ export async function GET(req: NextRequest) {
   if (rawPath === "/") {
     markdown = `# CalcDigi – High-Precision Digital Calculation Engine
 
-> Free online calculation platform featuring 330+ verified tools for finance, health, math, science, and everyday precision. Fast, 100% ad-free, private, and no signup required.
+> Free online calculation platform featuring ${TOTAL_CALCULATOR_COUNT} verified tools for finance, health, math, science, and everyday precision. Fast, 100% ad-free, private, and no signup required.
 
 - **Website:** https://www.calcdigi.com/
-- **Total Tools:** 330+ Calculators across 20 Categories
+- **Total Tools:** ${TOTAL_CALCULATOR_COUNT} Calculators across ${CATEGORIES.length} Categories
 - **Publisher:** CalcDigi (https://www.calcdigi.com/)
 - **Author:** CalcDigi Editorial Team (https://www.calcdigi.com/pages/about)
 - **Date Modified:** 2026-11-03
@@ -69,7 +69,7 @@ ${CATEGORIES.map(
 ## Frequently Asked Questions
 
 ### Is CalcDigi completely free to use?
-Yes, 100% of the 330+ calculators on CalcDigi are completely free to use with no account registration, no subscriptions, and no paywalls.
+Yes, 100% of the ${TOTAL_CALCULATOR_COUNT} calculators on CalcDigi are completely free to use with no account registration, no subscriptions, and no paywalls.
 
 ### How accurate are CalcDigi calculations?
 All calculators are engineered and peer-reviewed against official standards, including IRS tax codes, WHO and CDC clinical benchmarks, standard actuarial formulas, and NIST mathematical specifications.
@@ -93,7 +93,7 @@ Yes, CalcDigi supports clean, responsive iframe embedding with dedicated embed p
   if (rawPath === "/calculators") {
     markdown = `# All Calculators Directory – CalcDigi
 
-Browse all 330+ verified free calculators available on CalcDigi across 20 categories.
+Browse all ${TOTAL_CALCULATOR_COUNT} verified free calculators available on CalcDigi across ${CATEGORIES.length} categories.
 
 ${CATEGORIES.map(
   (cat) => `## ${cat.label} (${cat.calculators.length} Tools)

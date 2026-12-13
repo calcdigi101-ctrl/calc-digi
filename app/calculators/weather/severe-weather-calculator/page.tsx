@@ -102,23 +102,23 @@ export default function SevereWeatherCalculatorPage() {
           </p>
 
           <Formula>
-            {"\text{CAPE} = \int_{z_{\text{LFC}}}^{z_{\text{EL}}} g \left( \frac{T_{v,\text{parcel}} - T_{v,\text{env}}}{T_{v,\text{env}}} \right) dz \quad (\text{J/kg})"}
+            {"\\text{CAPE} = \\int_{z_{\\text{LFC}}}^{z_{\\text{EL}}} g \\left( \\frac{T_{v,\\text{parcel}} - T_{v,\\text{env}}}{T_{v,\\text{env}}} \\right) dz \\quad (\\text{J/kg})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Where <Formula>{"g = 9.80665\text{ m/s}^2"}</Formula> is gravitational acceleration, and <Formula>{"T_v"}</Formula> is the virtual temperature accounting for water vapor buoyancy. The theoretical maximum vertical updraft velocity <Formula>{"W_{\max}"}</Formula> inside the core of the thunderstorm is derived directly from conservation of energy:
+            Where <Formula>{"g = 9.80665\\text{ m/s}^2"}</Formula> is gravitational acceleration, and <Formula>{"T_v"}</Formula> is the virtual temperature accounting for water vapor buoyancy. The theoretical maximum vertical updraft velocity <Formula>{"W_{\\max}"}</Formula> inside the core of the thunderstorm is derived directly from conservation of energy:
           </p>
 
           <Formula>
-            {"W_{\max} = \sqrt{2 \cdot \text{CAPE}} \quad (\text{m/s})"}
+            {"W_{\\max} = \\sqrt{2 \\cdot \\text{CAPE}} \\quad (\\text{m/s})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            In tornadic environments, Storm-Relative Helicity (<Formula>{"\text{SRH}"}</Formula>, in <Formula>{"\text{m}^2/\text{s}^2"}</Formula>) measures the potential for cyclonic updraft rotation in the lowest 1 or 3 kilometers. Combining CAPE and 0-1 km SRH yields the dimensionless Energy Helicity Index (<Formula>{"\text{EHI}"}</Formula>):
+            In tornadic environments, Storm-Relative Helicity (<Formula>{"\\text{SRH}"}</Formula>, in <Formula>{"\\text{m}^2/\\text{s}^2"}</Formula>) measures the potential for cyclonic updraft rotation in the lowest 1 or 3 kilometers. Combining CAPE and 0-1 km SRH yields the dimensionless Energy Helicity Index (<Formula>{"\\text{EHI}"}</Formula>):
           </p>
 
           <Formula>
-            {"\text{EHI} = \frac{\text{CAPE} \times \text{SRH}_{0-1\text{km}}}{160{,}000}"}
+            {"\\text{EHI} = \\frac{\\text{CAPE} \\times \\text{SRH}_{0-1\\text{km}}}{160{,}000}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -176,7 +176,7 @@ export default function SevereWeatherCalculatorPage() {
             Modern operational storm forecasting relies heavily on the Significant Tornado Parameter (STP), an empirical composite index designed by Thompson et al. to discriminate between significant tornadic supercells (EF2+) and non-tornadic supercells. The fixed-layer STP integrates surface-based CAPE, effective storm-relative helicity (SRH), effective bulk wind difference (EBWD), and the lifting condensation level (LCL) height:
           </p>
           <Formula>
-            {"\text{STP} = \left( \frac{\text{SBCAPE}}{1500} \right) \times \left( \frac{2000 - \text{SBLCL}}{1000} \right) \times \left( \frac{\text{SRH}_{0-1\text{km}}}{150} \right) \times \left( \frac{\text{BWD}_{0-6\text{km}}}{20} \right)"}
+            {"\\text{STP} = \\left( \\frac{\\text{SBCAPE}}{1500} \\right) \\times \\left( \\frac{2000 - \\text{SBLCL}}{1000} \\right) \\times \\left( \\frac{\\text{SRH}_{0-1\\text{km}}}{150} \\right) \\times \\left( \\frac{\\text{BWD}_{0-6\\text{km}}}{20} \\right)"}
           </Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             An STP value greater than 1.0 indicates a favorable thermodynamic and kinematic environment for significant tornadoes; values exceeding 4.0 to 8.0 are observed during historic violent tornado outbreaks.

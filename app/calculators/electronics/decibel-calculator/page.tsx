@@ -99,15 +99,15 @@ export default function DecibelCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             When comparing two electrical power quantities (P_1 and P_2), the decibel gain or loss (G_dB) is defined by the 10-log relationship:
           </p>
-          <Formula>{"G_{dB} (Power) = 10 \log_{10}\left(\frac{P_2}{P_1}\right)"}</Formula>
+          <Formula>{"G_{dB} (Power) = 10 \\log_{10}\\left(\\frac{P_2}{P_1}\\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             When comparing voltage (V_1, V_2) or current (I_1, I_2) amplitudes across identical circuit impedances (R_1 = R_2), the relationship becomes the 20-log formulation:
           </p>
-          <Formula>{"G_{dB} (Voltage) = 20 \log_{10}\left(\frac{V_2}{V_1}\right)"}</Formula>
+          <Formula>{"G_{dB} (Voltage) = 20 \\log_{10}\\left(\\frac{V_2}{V_1}\\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The inverse equations convert decibels back to linear multiplying ratios:
           </p>
-          <Formula>{"\frac{P_2}{P_1} = 10^{\frac{G_{dB}}{10}}, \quad \frac{V_2}{V_1} = 10^{\frac{G_{dB}}{20}}"}</Formula>
+          <Formula>{"\\frac{P_2}{P_1} = 10^{\\frac{G_{dB}}{10}}, \\quad \\frac{V_2}{V_1} = 10^{\\frac{G_{dB}}{20}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             To model low-pass passive filter attenuation curves, calculate RC network cutoffs in our <Link href="/calculators/electronics/rc-time-constant-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">rc time constant calculator</Link> and calculate sensor dividers in our <Link href="/calculators/electronics/voltage-divider-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">voltage divider calculator</Link>.
           </p>
@@ -211,13 +211,13 @@ export default function DecibelCalculatorPage() {
             In RF receiver front-end design (such as satellite earth stations, radar receivers, and cellular base stations), sensitivity is governed by the Noise Figure (NF, measured in decibels), which quantifies the degradation in Signal-to-Noise Ratio (SNR) caused by thermal noise generated within active components:
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            <Formula>{"NF (dB) = 10 \log_{10}\left( \frac{SNR_{in}}{SNR_{out}} \right)"}</Formula>
+            <Formula>{"NF (dB) = 10 \\log_{10}\\left( \\frac{SNR_{in}}{SNR_{out}} \\right)"}</Formula>
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             When multiple active and passive stages (filters, attenuators, low-noise preamplifiers, mixers) are connected in series, the total cascaded noise factor (F_total) is governed by Harald Friis&apos;s cascaded noise formula:
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            <Formula>{"F_{total} = F_1 + \frac{F_2 - 1}{G_1} + \frac{F_3 - 1}{G_1 G_2} + \dots"}</Formula>
+            <Formula>{"F_{total} = F_1 + \\frac{F_2 - 1}{G_1} + \\frac{F_3 - 1}{G_1 G_2} + \\dots"}</Formula>
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             This formula reveals why the very first Low-Noise Amplifier (LNA) placed directly at the antenna feedhorn dominates overall receiver performance. The high linear gain (G_1) of the first stage divides and suppresses the noise contributions of all subsequent amplifier and mixer stages.

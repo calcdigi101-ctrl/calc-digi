@@ -122,15 +122,15 @@ export default function PowerCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In AC single-phase analysis, the relationship between Apparent Power (S), Real Active Power (P), and Reactive Power (Q) is defined by the complex power vector S = P + jQ:
           </p>
-          <Formula>{"S (VA) = V_{rms} \times I_{rms}"}</Formula>
+          <Formula>{"S (VA) = V_{rms} \\times I_{rms}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Active Real Power (P, in Watts) represents productive work and is governed by the power factor cosine term:
           </p>
-          <Formula>{"P (W) = S \times \cos(\theta) = V_{rms} \times I_{rms} \times PF"}</Formula>
+          <Formula>{"P (W) = S \\times \\cos(\\theta) = V_{rms} \\times I_{rms} \\times PF"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Reactive Power (Q, in VAR) satisfies the right-triangle relationship:
           </p>
-          <Formula>{"Q (VAR) = \sqrt{S^2 - P^2} = V_{rms} \times I_{rms} \times \sin(\theta)"}</Formula>
+          <Formula>{"Q (VAR) = \\sqrt{S^2 - P^2} = V_{rms} \\times I_{rms} \\times \\sin(\\theta)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For DC circuits and pure resistive heating loads, compute parameters in our <Link href="/calculators/electronics/ohms-law-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ohms law calculator</Link> and calculate transformer winding transfer in our <Link href="/calculators/electronics/transformer-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">transformer calculator</Link>.
           </p>

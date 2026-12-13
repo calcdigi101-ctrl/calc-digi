@@ -99,15 +99,15 @@ export default function RcTimeConstantCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The fundamental time constant (τ, in seconds) is defined as the product of resistance (R, in Ohms) and capacitance (C, in Farads):
           </p>
-          <Formula>{"τ = R \times C"}</Formula>
+          <Formula>{"τ = R \\times C"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             When excited by a step DC input voltage (V_s), the instantaneous capacitor charging voltage (v_c(t)) and discharging voltage from initial potential (V_0) are governed by first-order differential solutions:
           </p>
-          <Formula>{"v_c(t) [Charging] = V_s \left(1 - e^{-\frac{t}{τ}}\right), \quad v_c(t) [Discharging] = V_0 \left(e^{-\frac{t}{τ}}\right)"}</Formula>
+          <Formula>{"v_c(t) [Charging] = V_s \\left(1 - e^{-\\frac{t}{τ}}\\right), \\quad v_c(t) [Discharging] = V_0 \\left(e^{-\\frac{t}{τ}}\\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             When utilized as a passive analog low-pass filter, the -3 dB cutoff frequency (f_c, in Hertz) where output power drops by 50% is:
           </p>
-          <Formula>{"f_c = \frac{1}{2 \pi \times R \times C} = \frac{1}{2 \pi τ}"}</Formula>
+          <Formula>{"f_c = \\frac{1}{2 \\pi \\times R \\times C} = \\frac{1}{2 \\pi τ}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For decibel roll-off analysis and Bode plot modeling, calculate frequency attenuation in our <Link href="/calculators/electronics/decibel-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">decibel calculator</Link> and calculate RF resonance via our <Link href="/calculators/electronics/frequency-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">frequency calculator</Link>.
           </p>
@@ -215,7 +215,7 @@ export default function RcTimeConstantCalculatorPage() {
             The resulting discrete first-order Infinite Impulse Response (IIR) digital low-pass filter simplifies to a single-line recurrence relationship executing in fixed-point microcontroller arithmetic:
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            <Formula>{"y[n] = α \, x[n] + (1 - α) \, y[n-1]"}</Formula>
+            <Formula>{"y[n] = α \\, x[n] + (1 - α) \\, y[n-1]"}</Formula>
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             where the smoothing factor α = Δ t / (τ + Δ t) is computed directly from sample time (Δ t) and analog time constant (τ). This digital RC filter implementation eliminates hardware component cost, avoids capacitor tolerance drift, and smooths analog sensor readings with exceptional computational efficiency.
@@ -227,7 +227,7 @@ export default function RcTimeConstantCalculatorPage() {
             In high-speed operational amplifier and transistor voltage amplification stages, feedback capacitance connected between input and output pins experiences a dramatic phenomenon known as the <strong>Miller Effect</strong>. Discovered by John Milton Miller in 1920, the effective input capacitance is magnified by the amplifier&apos;s inverting voltage gain (A_v):
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            <Formula>{"C_{in,Miller} = C_{feedback} \times (1 + |A_v|)"}</Formula>
+            <Formula>{"C_{in,Miller} = C_{feedback} \\times (1 + |A_v|)"}</Formula>
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             A tiny 5 picofarad parasitic capacitance inside an inverting op-amp stage with a gain of 100 transforms into an effective 505 picofarad input capacitance. This magnified capacitance interacts with upstream circuit resistance (R_source), introducing an unexpected low-frequency RC cutoff pole that severely throttles amplifier bandwidth. Circuit designers implement cascode transistor topologies to bypass Miller capacitance and preserve wideband frequency response.

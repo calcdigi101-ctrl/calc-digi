@@ -98,31 +98,31 @@ export default function UvIndexCalculatorPage() {
             Mathematical Equations of Erythemal Dose & Phototype Burn Times
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            The standardized UV Index (<Formula>{"\text{UVI}"}</Formula>) is calculated by integrating ground spectral irradiance <Formula>{"E(\lambda)"}</Formula> weighted by the McKinley-Diffey CIE erythema action spectrum <Formula>{"s_{er}(\lambda)"}</Formula> across the 290 nm to 400 nm waveband:
+            The standardized UV Index (<Formula>{"\\text{UVI}"}</Formula>) is calculated by integrating ground spectral irradiance <Formula>{"E(\\lambda)"}</Formula> weighted by the McKinley-Diffey CIE erythema action spectrum <Formula>{"s_{er}(\\lambda)"}</Formula> across the 290 nm to 400 nm waveband:
           </p>
 
           <Formula>
-            {"\text{UVI} = 40 \times \int_{290\text{ nm}}^{400\text{ nm}} E(\lambda) \cdot s_{er}(\lambda) \, d\lambda"}
+            {"\\text{UVI} = 40 \\times \\int_{290\\text{ nm}}^{400\\text{ nm}} E(\\lambda) \\cdot s_{er}(\\lambda) \\, d\\lambda"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Where the multiplication factor of 40 scales the biologically effective irradiance (in <Formula>{"\text{W/m}^2"}</Formula>) to a convenient dimensionless index where 1 UVI unit equals <Formula>{"25\text{ mW/m}^2"}</Formula>.
+            Where the multiplication factor of 40 scales the biologically effective irradiance (in <Formula>{"\\text{W/m}^2"}</Formula>) to a convenient dimensionless index where 1 UVI unit equals <Formula>{"25\\text{ mW/m}^2"}</Formula>.
           </p>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Local ground-level Effective UV Index (<Formula>{"\text{UVI}_{eff}"}</Formula>) adjusts baseline atmospheric UV for elevation above sea level (<Formula>{"H_{alt}"}</Formula> in thousands of feet) and surface albedo reflection (<Formula>{"A_{surf}"}</Formula>):
+            Local ground-level Effective UV Index (<Formula>{"\\text{UVI}_{eff}"}</Formula>) adjusts baseline atmospheric UV for elevation above sea level (<Formula>{"H_{alt}"}</Formula> in thousands of feet) and surface albedo reflection (<Formula>{"A_{surf}"}</Formula>):
           </p>
 
           <Formula>
-            {"\text{UVI}_{eff} = \text{UVI}_{base} \times \left( 1 + 0.04 \cdot \frac{H_{alt}}{1000} \right) \times \left( 1 + A_{surf} \right)"}
+            {"\\text{UVI}_{eff} = \\text{UVI}_{base} \\times \\left( 1 + 0.04 \\cdot \\frac{H_{alt}}{1000} \\right) \\times \\left( 1 + A_{surf} \\right)"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            The Safe Exposure Time to Sunburn (<Formula>{"T_{burn}"}</Formula> in minutes) without topical sunscreen is derived from the Minimal Erythemal Dose (<Formula>{"\text{MED}"}</Formula>) corresponding to the individual's genetic Fitzpatrick skin phototype:
+            The Safe Exposure Time to Sunburn (<Formula>{"T_{burn}"}</Formula> in minutes) without topical sunscreen is derived from the Minimal Erythemal Dose (<Formula>{"\\text{MED}"}</Formula>) corresponding to the individual's genetic Fitzpatrick skin phototype:
           </p>
 
           <Formula>
-            {"T_{burn} = \frac{\text{Base Minutes at UVI 10} \times 10}{\text{UVI}_{eff}}"}
+            {"T_{burn} = \\frac{\\text{Base Minutes at UVI 10} \\times 10}{\\text{UVI}_{eff}}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -193,7 +193,7 @@ export default function UvIndexCalculatorPage() {
             CIE Erythema Action Spectrum Weighting & Solar Zenith Trigonometry
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-6">
-            The International Commission on Illumination (CIE) standardized erythema action spectrum quantifies how individual wavelengths of solar light trigger epidermal inflammation. Between 298 nm and 328 nm, biological erythemal effectiveness plummets by more than three orders of magnitude (1,000-fold reduction). Consequently, solar UV Index is exceptionally sensitive to solar zenith angle (<Formula>{'\theta_z'}</Formula>), which is determined by latitude, calendar day of the year, and local solar hour angle: <Formula>{'\cos(\theta_z) = \sin(\phi) \sin(\delta) + \cos(\phi) \cos(\delta) \cos(\omega)'}</Formula>. When the sun drops below 45 degrees elevation from the horizon, the extended optical atmospheric air mass absorbs virtually all UVB radiation, reducing the UV Index below 3.0 and eliminating sunburn hazards for most skin types.
+            The International Commission on Illumination (CIE) standardized erythema action spectrum quantifies how individual wavelengths of solar light trigger epidermal inflammation. Between 298 nm and 328 nm, biological erythemal effectiveness plummets by more than three orders of magnitude (1,000-fold reduction). Consequently, solar UV Index is exceptionally sensitive to solar zenith angle (<Formula>{'\\theta_z'}</Formula>), which is determined by latitude, calendar day of the year, and local solar hour angle: <Formula>{'\\cos(\\theta_z) = \\sin(\\phi) \\sin(\\delta) + \\cos(\\phi) \\cos(\\delta) \\cos(\\omega)'}</Formula>. When the sun drops below 45 degrees elevation from the horizon, the extended optical atmospheric air mass absorbs virtually all UVB radiation, reducing the UV Index below 3.0 and eliminating sunburn hazards for most skin types.
           </p>
         
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

@@ -1,6 +1,9 @@
 User-Agent: *
 Allow: /
 
+# AI Content Usage & Search Signals
+Content-Signal: ai-train=no, search=yes, ai-input=yes
+
 # Dedicated AI Answer Engines & LLM Crawlers
 User-agent: GPTBot
 Allow: /

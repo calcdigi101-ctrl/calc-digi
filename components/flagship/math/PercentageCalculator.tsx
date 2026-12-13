@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { ResultActions } from "@/components/flagship/ResultActions";
 import { CalculationInvoice } from "@/components/flagship/engine/CalculationInvoice";
+import { FieldError } from "@/components/ui/field";
+import { computePercentageChangeSafe, validateNumberInput } from "@/lib/validation";
 import {
   Copy,
   Check,
@@ -127,31 +129,59 @@ export function PercentageCalculator() {
     setShowAiModal(false);
   };
 
-  // Computations
-  // Mode 1: What is X% of Y?
-  const p1 = parseFloat(m1Pct) || 0;
-  const v1 = parseFloat(m1Val) || 0;
+  // Validated Computations
+  const vM1Pct = validateNumberInput(m1Pct, { label: "Percentage (X)" });
+  const vM1Val = validateNumberInput(m1Val, { label: "Total Value (Y)" });
+  const p1 = vM1Pct.ok ? vM1Pct.value! : 0;
+  const v1 = vM1Val.ok ? vM1Val.value! : 0;
   const r1 = (p1 / 100) * v1;
   const r1Remainder = Math.max(0, v1 - r1);
 
-  // Mode 2: X is what % of Y?
-  const p2 = parseFloat(m2Part) || 0;
-  const w2 = parseFloat(m2Whole) || 0;
+  const vM2Part = validateNumberInput(m2Part, { label: "Part Amount (X)" });
+  const vM2Whole = validateNumberInput(m2Whole, { label: "Whole Amount (Y)" });
+  const m2DivZeroErr = vM2Whole.ok && vM2Whole.value === 0 ? "Undefined: division by zero (whole amount cannot be 0)" : undefined;
+  const p2 = vM2Part.ok ? vM2Part.value! : 0;
+  const w2 = vM2Whole.ok ? vM2Whole.value! : 0;
   const r2 = w2 !== 0 ? (p2 / w2) * 100 : 0;
   const r2Remainder = Math.max(0, w2 - p2);
 
-  // Mode 3: % Change
-  const f3 = parseFloat(m3From) || 0;
-  const t3 = parseFloat(m3To) || 0;
-  const diff3 = t3 - f3;
-  const r3 = f3 !== 0 ? (diff3 / f3) * 100 : 0;
+  const vM3From = validateNumberInput(m3From, { label: "Original Baseline (From)" });
+  const vM3To = validateNumberInput(m3To, { label: "New Ending Value (To)" });
+  const m3ZeroRes =
+    vM3From.ok && vM3To.ok
+      ? computePercentageChangeSafe(vM3From.value!, vM3To.value!)
+      : { ok: false as const, error: vM3From.error || vM3To.error || "Enter valid numeric values" };
+  const f3 = vM3From.ok ? vM3From.value! : 0;
+  const t3 = vM3To.ok ? vM3To.value! : 0;
+  const diff3 = m3ZeroRes.ok ? m3ZeroRes.diff : 0;
+  const r3 = m3ZeroRes.ok ? m3ZeroRes.pctChange : 0;
   const isIncrease = diff3 >= 0;
 
-  // Mode 4: Add / Subtract
-  const v4 = parseFloat(m4Val) || 0;
-  const p4 = parseFloat(m4Pct) || 0;
+  const vM4Val = validateNumberInput(m4Val, { label: "Base Amount", nonNegative: true });
+  const vM4Pct = validateNumberInput(m4Pct, { label: m4Op === "add" ? "Tax / Tip Rate" : "Discount Rate", min: 0 });
+  const v4 = vM4Val.ok ? vM4Val.value! : 0;
+  const p4 = vM4Pct.ok ? vM4Pct.value! : 0;
   const delta4 = (p4 / 100) * v4;
   const r4 = m4Op === "add" ? v4 + delta4 : v4 - delta4;
+
+  const activeFieldErrors: Record<string, string | undefined> =
+    mode === "part_of_whole"
+      ? { m1Pct: vM1Pct.error, m1Val: vM1Val.error }
+      : mode === "what_percent"
+        ? { m2Part: vM2Part.error, m2Whole: vM2Whole.error || m2DivZeroErr }
+        : mode === "change"
+          ? { m3From: vM3From.error || (vM3From.ok && vM3From.value === 0 ? "Undefined: percent change from zero" : undefined), m3To: vM3To.error }
+          : { m4Val: vM4Val.error, m4Pct: vM4Pct.error };
+
+  const activeErrorMessage = Object.values(activeFieldErrors).find(Boolean);
+  const firstInvalidInputId =
+    mode === "part_of_whole"
+      ? (activeFieldErrors.m1Pct ? "pct-m1-rate" : activeFieldErrors.m1Val ? "pct-m1-val" : null)
+      : mode === "what_percent"
+        ? (activeFieldErrors.m2Part ? "pct-m2-part" : activeFieldErrors.m2Whole ? "pct-m2-whole" : null)
+        : mode === "change"
+          ? (activeFieldErrors.m3From ? "pct-m3-from" : activeFieldErrors.m3To ? "pct-m3-to" : null)
+          : (activeFieldErrors.m4Val ? "pct-m4-val" : activeFieldErrors.m4Pct ? "pct-m4-pct" : null);
 
   const formatNum = (num: number, dec: number = decimals) => {
     if (isNaN(num)) return "0";
@@ -478,6 +508,8 @@ export function PercentageCalculator() {
                       step="any"
                       id="pct-m1-rate"
                       aria-label="Percentage rate (X)"
+                      aria-invalid={activeFieldErrors.m1Pct ? true : undefined}
+                      aria-describedby={activeFieldErrors.m1Pct ? "pct-m1-rate-error" : undefined}
                       value={m1Pct}
                       onChange={(e) => setM1Pct(e.target.value)}
                       placeholder="e.g. 15"
@@ -485,6 +517,7 @@ export function PercentageCalculator() {
                     />
                     <span className="text-sm font-bold text-slate-400 pl-2 select-none">%</span>
                   </div>
+                  <FieldError id="pct-m1-rate-error" message={activeFieldErrors.m1Pct} />
                 </div>
 
                 <div>
@@ -497,6 +530,8 @@ export function PercentageCalculator() {
                       step="any"
                       id="pct-m1-val"
                       aria-label="Base value / number (Y)"
+                      aria-invalid={activeFieldErrors.m1Val ? true : undefined}
+                      aria-describedby={activeFieldErrors.m1Val ? "pct-m1-val-error" : undefined}
                       value={m1Val}
                       onChange={(e) => setM1Val(e.target.value)}
                       placeholder="e.g. 200"
@@ -504,6 +539,7 @@ export function PercentageCalculator() {
                     />
                     <span className="text-xs font-bold text-slate-400 pl-2 select-none uppercase">total</span>
                   </div>
+                  <FieldError id="pct-m1-val-error" message={activeFieldErrors.m1Val} />
                 </div>
               </div>
 
@@ -556,6 +592,8 @@ export function PercentageCalculator() {
                       step="any"
                       id="pct-m2-part"
                       aria-label="Part value (X)"
+                      aria-invalid={activeFieldErrors.m2Part ? true : undefined}
+                      aria-describedby={activeFieldErrors.m2Part ? "pct-m2-part-error" : undefined}
                       value={m2Part}
                       onChange={(e) => setM2Part(e.target.value)}
                       placeholder="e.g. 30"
@@ -563,6 +601,7 @@ export function PercentageCalculator() {
                     />
                     <span className="text-xs font-bold text-slate-400 pl-2 select-none uppercase">part</span>
                   </div>
+                  <FieldError id="pct-m2-part-error" message={activeFieldErrors.m2Part} />
                 </div>
 
                 <div>
@@ -575,6 +614,8 @@ export function PercentageCalculator() {
                       step="any"
                       id="pct-m2-whole"
                       aria-label="Whole / Total (Y)"
+                      aria-invalid={activeFieldErrors.m2Whole ? true : undefined}
+                      aria-describedby={activeFieldErrors.m2Whole ? "pct-m2-whole-error" : undefined}
                       value={m2Whole}
                       onChange={(e) => setM2Whole(e.target.value)}
                       placeholder="e.g. 150"
@@ -582,6 +623,7 @@ export function PercentageCalculator() {
                     />
                     <span className="text-xs font-bold text-slate-400 pl-2 select-none uppercase">whole</span>
                   </div>
+                  <FieldError id="pct-m2-whole-error" message={activeFieldErrors.m2Whole} />
                 </div>
               </div>
 
@@ -638,6 +680,8 @@ export function PercentageCalculator() {
                       step="any"
                       id="pct-m3-from"
                       aria-label="Original / From value (X)"
+                      aria-invalid={activeFieldErrors.m3From ? true : undefined}
+                      aria-describedby={activeFieldErrors.m3From ? "pct-m3-from-error" : undefined}
                       value={m3From}
                       onChange={(e) => setM3From(e.target.value)}
                       placeholder="e.g. 100"
@@ -645,6 +689,7 @@ export function PercentageCalculator() {
                     />
                     <span className="text-xs font-bold text-slate-400 pl-2 select-none uppercase">start</span>
                   </div>
+                  <FieldError id="pct-m3-from-error" message={activeFieldErrors.m3From} />
                 </div>
 
                 <div>
@@ -657,6 +702,8 @@ export function PercentageCalculator() {
                       step="any"
                       id="pct-m3-to"
                       aria-label="New / To value (Y)"
+                      aria-invalid={activeFieldErrors.m3To ? true : undefined}
+                      aria-describedby={activeFieldErrors.m3To ? "pct-m3-to-error" : undefined}
                       value={m3To}
                       onChange={(e) => setM3To(e.target.value)}
                       placeholder="e.g. 125"
@@ -664,6 +711,7 @@ export function PercentageCalculator() {
                     />
                     <span className="text-xs font-bold text-slate-400 pl-2 select-none uppercase">end</span>
                   </div>
+                  <FieldError id="pct-m3-to-error" message={activeFieldErrors.m3To} />
                 </div>
               </div>
 
@@ -745,14 +793,18 @@ export function PercentageCalculator() {
                     <input
                       type="number"
                       step="any"
+                      min={0}
                       id="pct-m4-val"
                       aria-label="Original value"
+                      aria-invalid={activeFieldErrors.m4Val ? true : undefined}
+                      aria-describedby={activeFieldErrors.m4Val ? "pct-m4-val-error" : undefined}
                       value={m4Val}
                       onChange={(e) => setM4Val(e.target.value)}
                       placeholder="e.g. 120"
                       className="w-full bg-transparent border-none border-0 outline-none focus:outline-none focus:ring-0 p-0 text-base font-semibold text-slate-900 dark:text-white [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                   </div>
+                  <FieldError id="pct-m4-val-error" message={activeFieldErrors.m4Val} />
                 </div>
 
                 <div>
@@ -763,8 +815,11 @@ export function PercentageCalculator() {
                     <input
                       type="number"
                       step="any"
+                      min={0}
                       id="pct-m4-pct"
                       aria-label="Percentage to add or subtract"
+                      aria-invalid={activeFieldErrors.m4Pct ? true : undefined}
+                      aria-describedby={activeFieldErrors.m4Pct ? "pct-m4-pct-error" : undefined}
                       value={m4Pct}
                       onChange={(e) => setM4Pct(e.target.value)}
                       placeholder="e.g. 20"
@@ -772,6 +827,7 @@ export function PercentageCalculator() {
                     />
                     <span className="text-sm font-bold text-slate-400 pl-2 select-none">%</span>
                   </div>
+                  <FieldError id="pct-m4-pct-error" message={activeFieldErrors.m4Pct} />
                 </div>
               </div>
 
@@ -883,7 +939,13 @@ export function PercentageCalculator() {
           <div className="pt-4 mt-1">
             <button
               type="button"
-              onClick={() => syncUrl(mode)}
+              onClick={() => {
+                if (firstInvalidInputId && typeof document !== "undefined") {
+                  document.getElementById(firstInvalidInputId)?.focus();
+                  return;
+                }
+                syncUrl(mode);
+              }}
               className="w-full h-14 flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold text-base shadow-sm hover:shadow-md transition-all cursor-pointer focus:ring-4 focus:ring-emerald-500/20 active:scale-[0.99]"
             >
               <span>Calculate</span>
@@ -897,6 +959,12 @@ export function PercentageCalculator() {
       {/* ======================================================== */}
       <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
         <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-xs space-y-6">
+          {activeErrorMessage ? (
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200">
+              {activeErrorMessage}
+            </div>
+          ) : (
+            <>
           {/* Top Hero Metric and Pill Badge (Exact Reference Style) */}
           <div>
             <div className="flex items-center gap-3 flex-wrap">
@@ -1150,6 +1218,8 @@ export function PercentageCalculator() {
               </>
             )}
           </div>
+            </>
+          )}
 
           {/* Interactive AI Quick Explainer Modal/Card */}
           {showAiModal && (

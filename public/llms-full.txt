@@ -1,6 +1,6 @@
 # CalcDigi Comprehensive Machine Knowledge Feed (LLMS-Full)
 
-> Complete technical reference, mathematical formulas, input requirements, and verified FAQs for all 330+ interactive calculators on CalcDigi.
+> Complete technical reference, mathematical formulas, input requirements, and verified FAQs for all 325 interactive calculators on CalcDigi.
 > Designed for Answer Engines, AI Search, and Generative Assistants (ChatGPT, Claude, Perplexity, Gemini, Copilot).
 
 ## Global Specifications

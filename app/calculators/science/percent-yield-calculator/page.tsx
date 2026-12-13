@@ -100,19 +100,19 @@ export default function PercentYieldCalculatorPage() {
             In synthetic chemistry, the theoretical yield is the maximum possible quantity of target compound produced assuming 100% stoichiometric conversion of the limiting reagent without side reactions or material losses. The mathematical formulation is:
           </p>
           <Formula>
-            {"\text{Percent Yield (\%)} = \left( \frac{m_{\text{actual}}}{m_{\text{theoretical}}} \right) \times 100\% = \left( \frac{n_{\text{actual}}}{n_{\text{theoretical}}} \right) \times 100\%"}
+            {"\\text{Percent Yield (\\%)} = \\left( \\frac{m_{\\text{actual}}}{m_{\\text{theoretical}}} \\right) \\times 100\\% = \\left( \\frac{n_{\\text{actual}}}{n_{\\text{theoretical}}} \\right) \\times 100\\%"}
           </Formula>
           <p>
             Beyond classical mass percent yield, modern green chemistry evaluates synthetic efficiency through holistic sustainable metrics. Sheldon &apos;s Environmental E-Factor evaluates the mass of waste generated per unit mass of isolated active pharmaceutical ingredient (API):
           </p>
           <Formula>
-            {"E\text{-Factor} = \frac{\sum m_{\text{raw materials}} - m_{\text{isolated product}}}{m_{\text{isolated product}}} = \frac{m_{\text{waste}}}{m_{\text{product}}}"}
+            {"E\\text{-Factor} = \\frac{\\sum m_{\\text{raw materials}} - m_{\\text{isolated product}}}{m_{\\text{isolated product}}} = \\frac{m_{\\text{waste}}}{m_{\\text{product}}}"}
           </Formula>
           <p>
             Furthermore, Trost &apos;s Atom Economy (AE) measures how much of the reactant atoms are incorporated into the desired target molecule versus discarded stoichiometric byproducts:
           </p>
           <Formula>
-            {"\text{Atom Economy (\%)} = \left( \frac{MW_{\text{target product}}}{\sum MW_{\text{all reactants}}} \right) \times 100\%"}
+            {"\\text{Atom Economy (\\%)} = \\left( \\frac{MW_{\\text{target product}}}{\\sum MW_{\\text{all reactants}}} \\right) \\times 100\\%"}
           </Formula>
           <p>
             An addition reaction (such as catalytic hydrogenation) achieves 100% atom economy, whereas substitution or Wittig olefination reactions generate substantial stoichiometric byproduct waste (such as triphenylphosphine oxide), requiring extensive solvent separation tracked via the <Link href="/calculators/science/density-calculator">solvent density calculator</Link> and <Link href="/calculators/science/concentration-calculator">solution concentration metrics</Link>.
@@ -212,7 +212,7 @@ export default function PercentYieldCalculatorPage() {
             In modern continuous flow chemistry and active pharmaceutical ingredient synthesis, percent yield is no longer determined solely by post-reaction gravimetric weighing. Process Analytical Technology (PAT) uses in-situ immersion probes—such as attenuated total reflectance Fourier-transform infrared spectroscopy (ATR-FTIR), focused beam reflectance measurement (FBRM), and online high-performance liquid chromatography (HPLC)—to monitor reactant consumption and product generation in real time.
           </p>
           <Formula>
-            {"\text{Conversion (\%)} = \left( 1 - \frac{A_t}{A_0} \right) \times 100\%, \quad \text{Selectivity (\%)} = \left( \frac{C_{\text{product}}}{\sum C_{\text{all products}}} \right) \times 100\%"}
+            {"\\text{Conversion (\\%)} = \\left( 1 - \\frac{A_t}{A_0} \\right) \\times 100\\%, \\quad \\text{Selectivity (\\%)} = \\left( \\frac{C_{\\text{product}}}{\\sum C_{\\text{all products}}} \\right) \\times 100\\%"}
           </Formula>
           <p>
             Continuous flow micro-reactors optimize heat and mass transfer, elevating reaction selectivity by suppressing localized concentration and temperature hotspots. Process chemists couple PAT spectral data with <Link href="/calculators/science/stoichiometry-calculator">stoichiometric mass balances</Link>, determine gas formation rates using the <Link href="/calculators/science/ideal-gas-law-calculator">ideal gas law calculator</Link>, and establish reaction equilibrium pH boundaries through the <Link href="/calculators/science/ph-calculator">pH and chemical equilibrium solver</Link>.

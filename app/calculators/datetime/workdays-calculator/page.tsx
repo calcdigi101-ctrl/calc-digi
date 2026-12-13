@@ -99,15 +99,15 @@ export default function WorkdaysCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             To compute net business working days between a start date D_start and an end date D_end, the algorithm evaluates each continuous solar day using indicator functions filtering out non-business coordinates:
           </p>
-          <Formula>{"D_{\text{gross}} = \text{JDN}(D_{\text{end}}) - \text{JDN}(D_{\text{start}}) + 1"}</Formula>
+          <Formula>{"D_{\\text{gross}} = \\text{JDN}(D_{\\text{end}}) - \\text{JDN}(D_{\\text{start}}) + 1"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The full calendar weeks W and residual days R are derived via integer division: W = floor(D_gross / 7) and R = D_gross mod 7. The total number of weekend days N_weekend is computed as:
           </p>
-          <Formula>{"N_{\text{weekend}} = 2W + \sum_{k=0}^{R-1} \mathbb{I}\left( (\text{DayOfWeek}(D_{\text{start}}) + k) \pmod 7 \in \{0, 6\} \right)"}</Formula>
+          <Formula>{"N_{\\text{weekend}} = 2W + \\sum_{k=0}^{R-1} \\mathbb{I}\\left( (\\text{DayOfWeek}(D_{\\text{start}}) + k) \\pmod 7 \\in \\{0, 6\\} \\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Deducting statutory public holidays H_public that fall strictly on Monday through Friday yields the net business working days:
           </p>
-          <Formula>{"D_{\text{business}} = D_{\text{gross}} - N_{\text{weekend}} - H_{\text{public}}"}</Formula>
+          <Formula>{"D_{\\text{business}} = D_{\\text{gross}} - N_{\\text{weekend}} - H_{\\text{public}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Multiplying net business days by the standard contractual workday duration (typically 8.0 hours) calculates total productive labor hours: H_labor = D_business x 8.0 hours. In project management, this metric governs Critical Path Method (CPM) resource leveling; cross-reference project completion percentages in our <Link href="/calculators/math/percentage-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage calculator</Link> and calculate financial billing ratios in our <Link href="/calculators/math/ratio-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ratio calculator</Link>.
           </p>

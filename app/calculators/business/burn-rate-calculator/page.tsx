@@ -97,22 +97,22 @@ export default function BurnRateCalculatorPage() {
             Venture capital financial planning distinguishes between total disbursements and net operating capital depletion. The mathematical formulations governing startup cash kinetics are:
           </p>
           <Formula>
-            {"\text{Gross Burn Rate} = \sum \text{Cash Operating Outflows (Payroll, Cloud, Lease, Ads)}"}
+            {"\\text{Gross Burn Rate} = \\sum \\text{Cash Operating Outflows (Payroll, Cloud, Lease, Ads)}"}
           </Formula>
           <Formula>
-            {"\text{Net Burn Rate} = \text{Gross Burn Rate} - \text{Cash Collections from Revenue}"}
+            {"\\text{Net Burn Rate} = \\text{Gross Burn Rate} - \\text{Cash Collections from Revenue}"}
           </Formula>
           <p>
             Assuming a static net monthly burn (B_net), the remaining cash runway in months (R) from current liquid treasury reserves (C) is:
           </p>
           <Formula>
-            {"R = \frac{C}{B_{\text{net}}} = \frac{C}{\text{Gross Burn} - \text{Monthly Receipts}}"}
+            {"R = \\frac{C}{B_{\\text{net}}} = \\frac{C}{\\text{Gross Burn} - \\text{Monthly Receipts}}"}
           </Formula>
           <p>
             In dynamic growth environments where operating expenses expand by a monthly compounding growth rate (g), the zero-cash date (T) is derived by solving the geometric series:
           </p>
           <Formula>
-            {"C_t = C_0 - \sum_{k=1}^{t} B_0 \cdot (1 + g)^{k-1} \implies T = \frac{\ln\left( 1 + \frac{C_0 \cdot g}{B_0} \right)}{\ln(1 + g)}"}
+            {"C_t = C_0 - \\sum_{k=1}^{t} B_0 \\cdot (1 + g)^{k-1} \\implies T = \\frac{\\ln\\left( 1 + \\frac{C_0 \\cdot g}{B_0} \\right)}{\\ln(1 + g)}"}
           </Formula>
           <p>
             Founders evaluate hiring headcount costs using the <Link href="/calculators/business/employee-cost-calculator">employee cost calculator</Link> and calibrate funding rounds through the <Link href="/calculators/business/startup-valuation-calculator">startup valuation calculator</Link> to preserve equity ownership while securing adequate runway.
@@ -194,7 +194,7 @@ export default function BurnRateCalculatorPage() {
             In high-interest-rate macroeconomic environments, institutional CFOs actively manage idle treasury reserves to offset operating burn. Cash balances are allocated across automated short-duration Treasury bill (T-bill) sweeps and sweep network deposit accounts providing FDIC insurance coverage across tens of millions of dollars.
           </p>
           <Formula>
-            {"\text{Effective Net Burn} = \text{Gross Burn} - \text{Operating Revenue} - \left( C_0 \cdot \frac{\text{Yield}_{\text{treasury}}}{12} \right)"}
+            {"\\text{Effective Net Burn} = \\text{Gross Burn} - \\text{Operating Revenue} - \\left( C_0 \\cdot \\frac{\\text{Yield}_{\\text{treasury}}}{12} \\right)"}
           </Formula>
           <p>
             A startup holding $5,000,000 in cash earning 5.0% annualized risk-free yield generates $20,833 per month in passive treasury income, directly reducing net burn by $250,000 annually. Controllers integrate treasury modeling with <Link href="/calculators/business/business-loan-calculator">commercial loan calculations</Link>, track long-term customer profitability via the <Link href="/calculators/business/ltv-calculator">LTV calculator</Link>, and verify gross margins with the <Link href="/calculators/business/profit-margin-calculator">profit margin calculator</Link>.
@@ -209,7 +209,7 @@ export default function BurnRateCalculatorPage() {
             In venture-backed technology startups, financial projections frequently underestimate the dynamic acceleration of burn rates caused by headcount expansion lag. Hiring technical personnel introduces recruitment agency commissions (commonly 20% to 25% of first-year base salary), modern workstation equipment, software seat provisioning, and multi-month onboarding ramp times where new hires consume operating capital before generating incremental output.
           </p>
           <Formula>
-            {"\text{Forward Net Burn}_{t} = \text{Base Burn}_0 + \sum (\Delta \text{Headcount}_i \times \text{Loaded Cost}_i) - \text{Contracted ARR Inflows}_t"}
+            {"\\text{Forward Net Burn}_{t} = \\text{Base Burn}_0 + \\sum (\\Delta \\text{Headcount}_i \\times \\text{Loaded Cost}_i) - \\text{Contracted ARR Inflows}_t"}
           </Formula>
           <p>
             Prudent venture CFOs build dynamic three-tier financial models comprising Conservative (zero new revenue growth), Moderate (current sales trajectory), and Aggressive scenarios. By stress-testing cash reserves against extended macroeconomic downturns, corporate leadership can establish defensive severance buffers, calculate exact payroll tax withholdings through the <Link href="/calculators/business/payroll-calculator">payroll calculator</Link>, and evaluate contractor cost differentials using the <Link href="/calculators/business/freelance-rate-calculator">freelance hourly rate calculator</Link> to prevent sudden emergency liquidation events.

@@ -19,7 +19,7 @@ export default function Page() {
       intro="Model accelerated debt elimination across multiple balances, loans, and credit cards. Compare the mathematical interest savings of the Debt Avalanche against the behavioral momentum of the Debt Snowball."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="C_{\text{target}} = m_{\text{target}} + \sum m_{\text{cleared}} + E_{\text{extra}}"
+      mathExpression="C_{\\text{target}} = m_{\\text{target}} + \\sum m_{\\text{cleared}} + E_{\\text{extra}}"
       article={
         <>
           <h2>Direct Answer: Debt Avalanche vs. Debt Snowball Methodologies</h2>

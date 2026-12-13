@@ -98,19 +98,19 @@ export default function SnowfallCalculatorPage() {
             Mathematical Formulation: Snow Depth, Pack Density & Structural Roof Loads
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Total accumulated fresh snow depth <Formula>{"S_{depth}"}</Formula> in inches is the product of liquid water equivalent precipitation <Formula>{"P_{liq}"}</Formula> and the Snow-to-Liquid Ratio (<Formula>{"\text{SLR}"}</Formula>):
+            Total accumulated fresh snow depth <Formula>{"S_{depth}"}</Formula> in inches is the product of liquid water equivalent precipitation <Formula>{"P_{liq}"}</Formula> and the Snow-to-Liquid Ratio (<Formula>{"\\text{SLR}"}</Formula>):
           </p>
 
           <Formula>
-            {"S_{depth} = P_{liq} \times \text{SLR} \quad (\text{inches})"}
+            {"S_{depth} = P_{liq} \\times \\text{SLR} \\quad (\\text{inches})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            The physical density of fresh snow <Formula>{"\rho_{snow}"}</Formula> in kilograms per cubic meter is inversely proportional to the SLR:
+            The physical density of fresh snow <Formula>{"\\rho_{snow}"}</Formula> in kilograms per cubic meter is inversely proportional to the SLR:
           </p>
 
           <Formula>
-            {"\rho_{snow} = \frac{\rho_{water}}{\text{SLR}} = \frac{1000\text{ kg/m}^3}{\text{SLR}}"}
+            {"\\rho_{snow} = \\frac{\\rho_{water}}{\\text{SLR}} = \\frac{1000\\text{ kg/m}^3}{\\text{SLR}}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -118,11 +118,11 @@ export default function SnowfallCalculatorPage() {
           </p>
 
           <Formula>
-            {"L_{snow} = P_{liq} \times 5.20 \quad (\text{lbs/sq ft})"}
+            {"L_{snow} = P_{liq} \\times 5.20 \\quad (\\text{lbs/sq ft})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Notice that the structural weight on a roof depends solely on the liquid water mass, not on how fluffy the snow appears. A 20-inch blizzard of 20:1 champagne powder (<Formula>{"P_{liq} = 1.0\text{ inch}"}</Formula>) places exactly the same 5.20 psf dead load on rafters as a 5-inch storm of dense 5:1 slush. However, if winter warm spells followed by rain saturate an existing snowpack, property owners should cross-reference moisture condensation in our <Link href="/calculators/weather/dew-point-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">dew point calculator</Link> and atmospheric vapor density in our <Link href="/calculators/weather/humidity-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">humidity calculator</Link> to predict deadly rain-on-snow structural roof collapses.
+            Notice that the structural weight on a roof depends solely on the liquid water mass, not on how fluffy the snow appears. A 20-inch blizzard of 20:1 champagne powder (<Formula>{"P_{liq} = 1.0\\text{ inch}"}</Formula>) places exactly the same 5.20 psf dead load on rafters as a 5-inch storm of dense 5:1 slush. However, if winter warm spells followed by rain saturate an existing snowpack, property owners should cross-reference moisture condensation in our <Link href="/calculators/weather/dew-point-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">dew point calculator</Link> and atmospheric vapor density in our <Link href="/calculators/weather/humidity-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">humidity calculator</Link> to predict deadly rain-on-snow structural roof collapses.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
@@ -163,7 +163,7 @@ export default function SnowfallCalculatorPage() {
               <strong>Ice Dam Formation Dynamics:</strong> In uninsulated building attics, escaping interior heat warms the roof deck above 32°F, melting bottom snowpack layers. Meltwater runs down the slope until hitting cold exterior unheated eaves (overhangs), where it refreezes into an ice ridge that backs water up under shingles, causing interior ceiling leaks.
             </li>
             <li>
-              <strong>Spring Snowmelt Runoff & Hydrological Flooding:</strong> When spring warmth and high dew points melt snowpack rapidly, 10 inches of dense settled snow (<Formula>{"P_{liq} \approx 2.5\text{ inches}"}</Formula>) releases thousands of gallons of water into municipal stormwater systems, which civil engineers model using equations in our <Link href="/calculators/weather/rainfall-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">rainfall calculator</Link>.
+              <strong>Spring Snowmelt Runoff & Hydrological Flooding:</strong> When spring warmth and high dew points melt snowpack rapidly, 10 inches of dense settled snow (<Formula>{"P_{liq} \\approx 2.5\\text{ inches}"}</Formula>) releases thousands of gallons of water into municipal stormwater systems, which civil engineers model using equations in our <Link href="/calculators/weather/rainfall-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">rainfall calculator</Link>.
             </li>
             <li>
               <strong>High Albedo Solar Reflection:</strong> Fresh snow possesses a high solar albedo of 80% to 90%, reflecting ultraviolet radiation back upward into eyes and faces. This intense ground reflection nearly doubles sunburn risk, requiring winter sunglasses and high-SPF sunblock calibrated via our <Link href="/calculators/weather/uv-index-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">UV index calculator</Link>.

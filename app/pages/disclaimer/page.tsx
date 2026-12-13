@@ -6,9 +6,12 @@ export const metadata: Metadata = {
   "title": "Disclaimer",
   "description": "CalcDigi Disclaimer — important information about the accuracy and limitations of our online calculators.",
   "openGraph": {
-    "title": "Disclaimer | CalcDigi",
+    "title": "Disclaimer",
     "description": "CalcDigi Disclaimer — important information about the accuracy and limitations of our online calculators.",
-    "type": "website"
+    "type": "website",
+    "url": `${SITE_URL}/pages/disclaimer`,
+    "siteName": "CalcDigi",
+    "images": [{ "url": `${SITE_URL}/og-image.png`, "width": 1200, "height": 630, "alt": "CalcDigi Disclaimer" }]
   },
   "alternates": {
     "canonical": "/pages/disclaimer"

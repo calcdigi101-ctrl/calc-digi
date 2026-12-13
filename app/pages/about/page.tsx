@@ -16,17 +16,17 @@ import {
 } from "lucide-react";
 import { JsonLd } from "@/components/flagship/shell";
 import { SITE_URL } from "@/lib/site";
-import { CATEGORIES } from "@/lib/calculators";
+import { CATEGORIES, TOTAL_CALCULATOR_COUNT } from "@/lib/calculators";
 import { TAX_YEAR } from "@/lib/tax";
 
 export const metadata: Metadata = {
   title: "About CalcDigi: Methodology & Editorial Standards",
   description:
-    "About CalcDigi: 341+ verified calculators. Review our peer-reviewed calculation methodology, IRS/WHO compliance, and editorial standards.",
+    `About CalcDigi: ${TOTAL_CALCULATOR_COUNT} verified calculators. Review our calculation methodology, IRS/WHO compliance, and editorial standards.`,
   openGraph: {
     title: "About CalcDigi: Methodology & Editorial Standards",
     description:
-      "About CalcDigi: 341+ verified calculators. Review our peer-reviewed calculation methodology, IRS/WHO compliance, and editorial standards.",
+      `About CalcDigi: ${TOTAL_CALCULATOR_COUNT} verified calculators. Review our calculation methodology, IRS/WHO compliance, and editorial standards.`,
     type: "website",
     url: `${SITE_URL}/pages/about`,
     siteName: "CalcDigi",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About CalcDigi: Methodology & Editorial Standards",
     description:
-      "About CalcDigi: 341+ verified calculators. Review our peer-reviewed calculation methodology, IRS/WHO compliance, and editorial standards.",
+      `About CalcDigi: ${TOTAL_CALCULATOR_COUNT} verified calculators. Review our calculation methodology, IRS/WHO compliance, and editorial standards.`,
     images: [`${SITE_URL}/og-image.png`],
     creator: "@CalcDigi",
     site: "@CalcDigi",
@@ -192,10 +192,10 @@ export default function Page() {
             <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
               <div className="rounded-2xl border border-slate-200/90 bg-white/90 backdrop-blur-xs p-5 sm:p-6 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900/90 transition-all hover:border-emerald-500/40 hover:shadow-sm">
                 <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-600 dark:text-emerald-400">
-                  341+
+                  {TOTAL_CALCULATOR_COUNT}
                 </div>
                 <div className="mt-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Verified Tools
+                  Unique Tools
                 </div>
               </div>
               <div className="rounded-2xl border border-slate-200/90 bg-white/90 backdrop-blur-xs p-5 sm:p-6 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900/90 transition-all hover:border-emerald-500/40 hover:shadow-sm">
@@ -327,8 +327,8 @@ export default function Page() {
                 Calculation Methodology &amp; Mathematical Standards
               </h2>
               <p className="text-base text-slate-600 dark:text-slate-300 max-w-4xl">
-                To guarantee uncompromising precision across all 341+ digital tools, CalcDigi enforces
-                strict algorithmic verification protocols based on statutory codes and authoritative
+                Across all {TOTAL_CALCULATOR_COUNT} unique tools (plus 15 cross-listed category views), CalcDigi applies
+                documented formulas based on statutory codes and authoritative
                 scientific standards:
               </p>
             </div>

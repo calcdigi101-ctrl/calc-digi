@@ -111,19 +111,19 @@ export default function CookingConversionCalculatorPage() {
           </p>
 
           <Formula>
-            {"\text{Mass (grams)} = \text{Volume (ml)} \times \rho\,(\text{Bulk Density in g/ml})"}
+            {"\\text{Mass (grams)} = \\text{Volume (ml)} \\times \\rho\\,(\\text{Bulk Density in g/ml})"}
           </Formula>
 
           <Formula>
-            {"\text{US Cups to Grams} = \text{Cups} \times 236.588\,\text{ml/cup} \times \rho\,(\text{g/ml})"}
+            {"\\text{US Cups to Grams} = \\text{Cups} \\times 236.588\\,\\text{ml/cup} \\times \\rho\\,(\\text{g/ml})"}
           </Formula>
 
           <Formula>
-            {"1\,\text{US Fluid Ounce (fl oz)} = 29.5735\,\text{ml} \approx 2\,\text{Tablespoons}"}
+            {"1\\,\\text{US Fluid Ounce (fl oz)} = 29.5735\\,\\text{ml} \\approx 2\\,\\text{Tablespoons}"}
           </Formula>
 
           <Formula>
-            {"1\,\text{Imperial Cup} = 284.13\,\text{ml}, \quad 1\,\text{Metric Cup} = 250.0\,\text{ml}, \quad 1\,\text{US Legal Cup} = 240.0\,\text{ml}"}
+            {"1\\,\\text{Imperial Cup} = 284.13\\,\\text{ml}, \\quad 1\\,\\text{Metric Cup} = 250.0\\,\\text{ml}, \\quad 1\\,\\text{US Legal Cup} = 240.0\\,\\text{ml}"}
           </Formula>
 
           <h2>Comprehensive Culinary Density & Volumetric Conversion Table</h2>
@@ -169,20 +169,20 @@ export default function CookingConversionCalculatorPage() {
             <li>
               <strong>Flour Formulation:</strong> 500 grams French T45 flour (bulk density 0.507 g/ml).
               <Formula>
-                {"\text{Volume (ml)} = \frac{500\,\text{g}}{0.507\,\text{g/ml}} = 986.2\,\text{ml} \div 236.59\,\text{ml/cup} = 4.17\,\text{US Cups}"}
+                {"\\text{Volume (ml)} = \\frac{500\\,\\text{g}}{0.507\\,\\text{g/ml}} = 986.2\\,\\text{ml} \\div 236.59\\,\\text{ml/cup} = 4.17\\,\\text{US Cups}"}
               </Formula>
               Target volume: 4 cups plus 2.7 tablespoons of sifted flour.
             </li>
             <li>
               <strong>Butter Component:</strong> 250 grams European unsalted butter (82% butterfat).
               <Formula>
-                {"\text{US Butter Sticks} = \frac{250\,\text{g}}{113.4\,\text{g/stick}} = 2.20\,\text{sticks} \approx 1.10\,\text{US Cups}"}
+                {"\\text{US Butter Sticks} = \\frac{250\\,\\text{g}}{113.4\\,\\text{g/stick}} = 2.20\\,\\text{sticks} \\approx 1.10\\,\\text{US Cups}"}
               </Formula>
             </li>
             <li>
               <strong>Liquid Hydration (Whole Milk):</strong> 125 ml milk at density 1.032 g/ml.
               <Formula>
-                {"\text{Mass} = 125\,\text{ml} \times 1.032\,\text{g/ml} = 129.0\,\text{g} = 0.528\,\text{US Cups}"}
+                {"\\text{Mass} = 125\\,\\text{ml} \\times 1.032\\,\\text{g/ml} = 129.0\\,\\text{g} = 0.528\\,\\text{US Cups}"}
               </Formula>
             </li>
             <li>

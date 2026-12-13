@@ -242,7 +242,7 @@ export default function Page() {
             dissolved in volumetric glassware calibrated at 20 °C to standardize secondary titrants:
           </p>
           <Formula>
-            {"M_{titrant} = (m_{primary\,standard} * 1000) / (MW_{standard} * V_{equivalence\,(mL)})"}
+            {"M_{titrant} = (m_{primary\\,standard} * 1000) / (MW_{standard} * V_{equivalence\\,(mL)})"}
           </Formula>
           <p>
             Because volumetric solution volume expands thermally with ambient temperature changes, high-precision laboratories

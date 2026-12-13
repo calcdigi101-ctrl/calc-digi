@@ -102,15 +102,15 @@ export default function DewPointCalculatorPage() {
           </p>
 
           <Formula>
-            {"\alpha(T, RH) = \ln\left(\frac{RH}{100}\right) + \frac{a \cdot T}{b + T}"}
+            {"\\alpha(T, RH) = \\ln\\left(\\frac{RH}{100}\\right) + \\frac{a \\cdot T}{b + T}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Where empirical constants adopted by the World Meteorological Organization (WMO) for liquid water saturation over the temperature range of -40°C to +50°C are <Formula>{"a = 17.625"}</Formula> and <Formula>{"b = 243.04^\circ\text{C}"}</Formula>. The resulting dew point temperature <Formula>{"T_d"}</Formula> in degrees Celsius is inverted via:
+            Where empirical constants adopted by the World Meteorological Organization (WMO) for liquid water saturation over the temperature range of -40°C to +50°C are <Formula>{"a = 17.625"}</Formula> and <Formula>{"b = 243.04^\\circ\\text{C}"}</Formula>. The resulting dew point temperature <Formula>{"T_d"}</Formula> in degrees Celsius is inverted via:
           </p>
 
           <Formula>
-            {"T_d = \frac{b \cdot \alpha(T, RH)}{a - \alpha(T, RH)}"}
+            {"T_d = \\frac{b \\cdot \\alpha(T, RH)}{a - \\alpha(T, RH)}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -118,15 +118,15 @@ export default function DewPointCalculatorPage() {
           </p>
 
           <Formula>
-            {"e_s(T) = 6.112 \cdot \exp\left(\frac{17.67 \cdot T}{T + 243.5}\right), \qquad e = e_s(T) \cdot \left(\frac{RH}{100}\right)"}
+            {"e_s(T) = 6.112 \\cdot \\exp\\left(\\frac{17.67 \\cdot T}{T + 243.5}\\right), \\qquad e = e_s(T) \\cdot \\left(\\frac{RH}{100}\\right)"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Absolute humidity (vapor density <Formula>{"\rho_v"}</Formula> in grams of water per cubic meter of air) is subsequently determined by applying the ideal gas law to water vapor:
+            Absolute humidity (vapor density <Formula>{"\\rho_v"}</Formula> in grams of water per cubic meter of air) is subsequently determined by applying the ideal gas law to water vapor:
           </p>
 
           <Formula>
-            {"\rho_v = \frac{216.7 \cdot e}{T + 273.15} \quad (\text{g/m}^3)"}
+            {"\\rho_v = \\frac{216.7 \\cdot e}{T + 273.15} \\quad (\\text{g/m}^3)"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -165,7 +165,7 @@ export default function DewPointCalculatorPage() {
 
           <ul className="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-6">
             <li>
-              <strong>Aviation Cumulus Cloud Base Estimation:</strong> In convective atmospheric boundary layers, pilots compute the height of the Lifting Condensation Level (LCL)—where convective cumulus cloud bases form—using the dry adiabatic lapse rate formula: <Formula>{"\text{Cloud Base (feet AGL)} = \frac{T(^\circ\text{F}) - T_d(^\circ\text{F})}{4.4} \times 1000"}</Formula>. For example, an 80°F temperature and 58°F dew point yields a cloud base at exactly 5,000 feet above ground level, which pilots factor into flight planning modeled in our <Link href="/calculators/transportation/flight-time-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">flight time calculator</Link>.
+              <strong>Aviation Cumulus Cloud Base Estimation:</strong> In convective atmospheric boundary layers, pilots compute the height of the Lifting Condensation Level (LCL)—where convective cumulus cloud bases form—using the dry adiabatic lapse rate formula: <Formula>{"\\text{Cloud Base (feet AGL)} = \\frac{T(^\\circ\\text{F}) - T_d(^\\circ\\text{F})}{4.4} \\times 1000"}</Formula>. For example, an 80°F temperature and 58°F dew point yields a cloud base at exactly 5,000 feet above ground level, which pilots factor into flight planning modeled in our <Link href="/calculators/transportation/flight-time-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">flight time calculator</Link>.
             </li>
             <li>
               <strong>Crop Frost Protection Dynamics:</strong> Commercial orchard growers monitor evening dew points before radiative freezing events. If the dew point is below 28°F, the atmosphere cools rapidly without latent heat buffering, producing deadly 'black frost'. Conversely, if the dew point is 32°F, condensing moisture releases latent heat of condensation (2,500 J/g), slowing nocturnal temperature drops and providing precious hours to deploy orchard heaters.

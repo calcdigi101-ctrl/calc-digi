@@ -97,19 +97,19 @@ export default function BusinessRevenueCalculatorPage() {
             In modern commercial accounting and financial planning, total revenue represents the aggregate economic consideration received or receivable from delivering goods and services. The core mathematical formulation is:
           </p>
           <Formula>
-            {"\text{Total Revenue} = \sum_{i=1}^{n} (P_i \cdot Q_i) = \text{Recurring Revenue} + \text{Transactional Revenue}"}
+            {"\\text{Total Revenue} = \\sum_{i=1}^{n} (P_i \\cdot Q_i) = \\text{Recurring Revenue} + \\text{Transactional Revenue}"}
           </Formula>
           <p>
             For subscription and SaaS business models, Monthly Recurring Revenue (MRR) reflects contracted normalized revenue:
           </p>
           <Formula>
-            {"\text{MRR} = \sum (\text{Active Subscription Seats} \times \text{Monthly ARPU}), \quad \text{ARR} = \text{MRR} \times 12"}
+            {"\\text{MRR} = \\sum (\\text{Active Subscription Seats} \\times \\text{Monthly ARPU}), \\quad \\text{ARR} = \\text{MRR} \\times 12"}
           </Formula>
           <p>
             Net New MRR generated each billing period incorporates four distinct components:
           </p>
           <Formula>
-            {"\Delta \text{MRR} = \text{New MRR} + \text{Expansion MRR} - \text{Contraction MRR} - \text{Churned MRR}"}
+            {"\\Delta \\text{MRR} = \\text{New MRR} + \\text{Expansion MRR} - \\text{Contraction MRR} - \\text{Churned MRR}"}
           </Formula>
           <p>
             When financial analysts forecast enterprise cash inflows, they cross-reference unit economics with the <Link href="/calculators/business/cac-calculator">customer acquisition cost tool</Link>, evaluate customer lifetime value using the <Link href="/calculators/business/ltv-calculator">LTV calculator</Link>, and model inventory manufacturing outflows through the <Link href="/calculators/business/cogs-calculator">Cost of Goods Sold calculator</Link>.
@@ -204,7 +204,7 @@ export default function BusinessRevenueCalculatorPage() {
             High-performance commercial enterprises continuously optimize Average Order Value (AOV) and customer expansion vectors. The mathematical relationship governing top-line growth acceleration is:
           </p>
           <Formula>
-            {"\text{Revenue Growth Rate} = (\text{Customer Acquisition Velocity} \times \text{Initial AOV}) + (\text{Cohort Expansion} \times \text{Base})"}
+            {"\\text{Revenue Growth Rate} = (\\text{Customer Acquisition Velocity} \\times \\text{Initial AOV}) + (\\text{Cohort Expansion} \\times \\text{Base})"}
           </Formula>
           <p>
             Dynamic pricing engines deploy machine learning algorithms to adjust prices based on supply elasticity and inventory turnover. Corporate controllers integrate live revenue dashboards with <Link href="/calculators/business/break-even-calculator">break-even models</Link>, project corporate tax obligations via the sales tax calculator, and plan inventory purchasing through the <Link href="/calculators/business/wholesale-price-calculator">wholesale price calculator</Link>.
@@ -219,7 +219,7 @@ export default function BusinessRevenueCalculatorPage() {
             In institutional venture capital and private equity valuation, software and subscription businesses are evaluated against the Rule of 40—a capital efficiency benchmark stating that a software company &apos;s annualized revenue growth rate plus its free cash flow profit margin should equal or exceed 40%:
           </p>
           <Formula>
-            {"\text{Rule of 40 Score} = \text{Year-over-Year Revenue Growth (\%)} + \text{Free Cash Flow Margin (\%)} \ge 40\%"}
+            {"\\text{Rule of 40 Score} = \\text{Year-over-Year Revenue Growth (\\%)} + \\text{Free Cash Flow Margin (\\%)} \\ge 40\\%"}
           </Formula>
           <p>
             A high-growth startup expanding top-line revenue at 60% annually can sustain a -20% cash burn margin while remaining attractive to growth equity investors. Conversely, a mature company growing at 10% must generate a 30% free cash flow margin to satisfy the threshold. Companies balance these operational parameters by calculating contractor billing margins through the <Link href="/calculators/business/freelance-rate-calculator">freelance rate calculator</Link> and calibrating gross markup spreads with the <Link href="/calculators/business/markup-calculator">markup calculator</Link>.

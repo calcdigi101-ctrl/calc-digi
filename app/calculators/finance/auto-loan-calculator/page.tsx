@@ -45,7 +45,7 @@ export default function Page() {
       intro={DESCRIPTION}
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="PMT = P \times \frac{r(1 + r)^n}{(1 + r)^n - 1}"
+      mathExpression="PMT = P \\times \\frac{r(1 + r)^n}{(1 + r)^n - 1}"
             article={
         <>
           <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20 text-sm leading-relaxed mb-6">

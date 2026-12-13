@@ -70,8 +70,8 @@ const NAMING_DATA: NamingEra[] = [
   },
   {
     era: 'Modern Eclectic & Nature',
-    shortLabel: '2020–2026',
-    timeSpan: '2020 – 2026',
+    shortLabel: '2020–2023',
+    timeSpan: '2020 - 2023',
     topBoy: 'Liam / Noah',
     topGirl: 'Olivia / Amelia',
     top10SharePct: 6.8,

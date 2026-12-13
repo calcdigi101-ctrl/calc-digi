@@ -97,19 +97,19 @@ export default function CacCalculatorPage() {
             In managerial accounting and venture unit economics, Customer Acquisition Cost measures the full marginal capital outlay required to convert an uncommitted prospect into a paying customer. The mathematical formulation is:
           </p>
           <Formula>
-            {"\text{Fully Loaded CAC} = \frac{\sum (\text{Paid Ads} + \text{Sales Payroll} + \text{Commissions} + \text{Tech Stack})}{\text{Total New Customers Acquired}}"}
+            {"\\text{Fully Loaded CAC} = \\frac{\\sum (\\text{Paid Ads} + \\text{Sales Payroll} + \\text{Commissions} + \\text{Tech Stack})}{\\text{Total New Customers Acquired}}"}
           </Formula>
           <p>
             Paid-Only CAC isolates media buying efficiency from corporate headcount:
           </p>
           <Formula>
-            {"\text{Paid CAC} = \frac{\text{Direct Ad Spend}}{\text{Paid Channel Customers Acquired}}"}
+            {"\\text{Paid CAC} = \\frac{\\text{Direct Ad Spend}}{\\text{Paid Channel Customers Acquired}}"}
           </Formula>
           <p>
             The CAC Payback Period (in months) measures the time required for a customer to generate sufficient cumulative gross profit to repay their initial acquisition cost:
           </p>
           <Formula>
-            {"\text{CAC Payback Period (Months)} = \frac{\text{Fully Loaded CAC}}{\text{Monthly ARPU} \times \text{Gross Margin (\%)}}"}
+            {"\\text{CAC Payback Period (Months)} = \\frac{\\text{Fully Loaded CAC}}{\\text{Monthly ARPU} \\times \\text{Gross Margin (\\%)}}"}
           </Formula>
           <p>
             Financial officers integrate CAC payback timelines with operating profitability using the <Link href="/calculators/business/profit-margin-calculator">profit margin solver</Link>, model sales compensation packages with the <Link href="/calculators/business/employee-cost-calculator">employee cost calculator</Link>, and calibrate digital marketing discounts through the discount calculator.
@@ -202,7 +202,7 @@ export default function CacCalculatorPage() {
             Venture capital growth equity investors benchmark sales productivity using the SaaS Magic Number, measuring how effectively go-to-market expenditures translate into annualized recurring revenue:
           </p>
           <Formula>
-            {"\text{Magic Number} = \frac{(\text{Quarterly Net New ARR}) \times 4}{\text{Previous Quarter Total Sales \& Marketing Expense}}"}
+            {"\\text{Magic Number} = \\frac{(\\text{Quarterly Net New ARR}) \\times 4}{\\text{Previous Quarter Total Sales \\& Marketing Expense}}"}
           </Formula>
           <p>
             A Magic Number above 1.0 indicates high sales efficiency, signaling that the company should accelerate capital investment into marketing channels. Conversely, a score below 0.75 suggests friction in product-market fit or sales execution requiring operational refinement. Executives pair acquisition data with <Link href="/calculators/business/break-even-calculator">break-even models</Link>, calculate financing capacity using the <Link href="/calculators/business/business-loan-calculator">business loan calculator</Link>, and analyze inventory shrinkage through the inventory shrinkage calculator.
@@ -217,7 +217,7 @@ export default function CacCalculatorPage() {
             In mature digital advertising operations, reported ad platform conversions frequently suffer from selection bias: platforms claim credit for users who would have converted organically through direct navigation or word of mouth. Growth marketing teams run randomized incrementality experiments—such as geo-matched market testing or ghost bidding—to measure true conversion lift:
           </p>
           <Formula>
-            {"\text{Incremental CAC (iCAC)} = \frac{\text{Incremental Ad Spend}}{\text{Test Group Conversions} - \text{Control Group Conversions}}"}
+            {"\\text{Incremental CAC (iCAC)} = \\frac{\\text{Incremental Ad Spend}}{\\text{Test Group Conversions} - \\text{Control Group Conversions}}"}
           </Formula>
           <p>
             Isolating incremental conversions prevents marketing leaders from burning capital on branded search keywords that capture existing demand rather than generating net-new customer acquisition. E-commerce teams cross-reference incremental customer acquisition costs with the <Link href="/calculators/business/ecommerce-profit-calculator">e-commerce profit calculator</Link> and optimize seasonal sales discount promotions using the discount calculator.

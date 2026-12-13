@@ -99,15 +99,15 @@ export default function FrequencyCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In free space vacuum, electromagnetic propagation velocity equals the fundamental constant c_0 = 299,792,458 m/s. The wave relationship connecting velocity (v), frequency (f), and wavelength (λ) is:
           </p>
-          <Formula>{"\lambda = \frac{v}{f} = \frac{c_0 \times VF}{f}"}</Formula>
+          <Formula>{"\\lambda = \\frac{v}{f} = \\frac{c_0 \\times VF}{f}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Wave Period (T, in seconds) and Angular Frequency (ω, in radians per second) are derived directly from cyclic frequency (f, in Hertz):
           </p>
-          <Formula>{"T = \frac{1}{f}, \quad \omega = 2 \pi f"}</Formula>
+          <Formula>{"T = \\frac{1}{f}, \\quad \\omega = 2 \\pi f"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The physical length of a resonant quarter-wave monopole antenna element (L_λ/4) incorporates the conductor velocity factor:
           </p>
-          <Formula>{"L_{\lambda/4} (meters) = \frac{\lambda}{4} = \frac{c_0 \times VF}{4 \times f}"}</Formula>
+          <Formula>{"L_{\\lambda/4} (meters) = \\frac{\\lambda}{4} = \\frac{c_0 \\times VF}{4 \\times f}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For decibel power ratios and signal attenuation modeling, analyze gains in our <Link href="/calculators/electronics/decibel-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">decibel calculator</Link> and calculate low-pass filtering in our <Link href="/calculators/electronics/rc-time-constant-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">rc time constant calculator</Link>.
           </p>
@@ -175,7 +175,7 @@ export default function FrequencyCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The electrical skin depth (δ) defines the depth below the conductor surface where current density drops to 1/e (approximately 37%) of its surface value:
           </p>
-          <Formula>{"δ = \sqrt{\frac{\rho}{\pi \times f \times \mu_0 \times \mu_r}}"}</Formula>
+          <Formula>{"δ = \\sqrt{\\frac{\\rho}{\\pi \\times f \\times \\mu_0 \\times \\mu_r}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             At 1 GHz in copper, the skin depth is only 2.09 µm. Consequently, high-frequency PCB traces and RF coaxial cables experience significantly increased AC resistance. Gold or silver plating on the outer perimeter minimizes signal loss along transmission lines.
           </p>

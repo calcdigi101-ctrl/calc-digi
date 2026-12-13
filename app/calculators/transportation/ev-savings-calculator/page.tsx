@@ -114,19 +114,19 @@ export default function EvSavingsCalculatorPage() {
           </p>
 
           <Formula>
-            {"C_{\text{EV, energy}} = \frac{\text{Annual Miles}}{\eta_{\text{EV}}\,(\text{mi/kWh})} \times \left[w_{\text{home}} P_{\text{home}} + (1 - w_{\text{home}}) P_{\text{fast}}\right]"}
+            {"C_{\\text{EV, energy}} = \\frac{\\text{Annual Miles}}{\\eta_{\\text{EV}}\\,(\\text{mi/kWh})} \\times \\left[w_{\\text{home}} P_{\\text{home}} + (1 - w_{\\text{home}}) P_{\\text{fast}}\\right]"}
           </Formula>
 
           <Formula>
-            {"C_{\text{Gas, energy}} = \frac{\text{Annual Miles}}{\text{MPG}_{\text{ICE}}} \times P_{\text{gas}}"}
+            {"C_{\\text{Gas, energy}} = \\frac{\\text{Annual Miles}}{\\text{MPG}_{\\text{ICE}}} \\times P_{\\text{gas}}"}
           </Formula>
 
           <Formula>
-            {"\Delta C_{\text{annual net}} = (C_{\text{Gas}} - C_{\text{EV}}) + (\text{Annual Miles} \times \Delta M_{\text{avoided maint}})"}
+            {"\\Delta C_{\\text{annual net}} = (C_{\\text{Gas}} - C_{\\text{EV}}) + (\\text{Annual Miles} \\times \\Delta M_{\\text{avoided maint}})"}
           </Formula>
 
           <Formula>
-            {"\text{Payback Period (Years)} = \frac{\text{EV Acquisition Upfront Price Premium}}{\Delta C_{\text{annual net}}}"}
+            {"\\text{Payback Period (Years)} = \\frac{\\text{EV Acquisition Upfront Price Premium}}{\\Delta C_{\\text{annual net}}}"}
           </Formula>
 
           <h2>Vehicle Powertrain Operational Energy Cost Matrix: 15,000 Miles/Year</h2>
@@ -169,16 +169,16 @@ export default function EvSavingsCalculatorPage() {
             <li>
               <strong>Gasoline Vehicle Operating Cost (24 MPG):</strong>
               <Formula>
-                {"\text{Annual Gallons} = \frac{14{,}000\,\text{miles}}{24.0\,\text{MPG}} = 583.33\,\text{gallons} \times \$3.75 = \$2{,}187.50/\text{year}"}
+                {"\\text{Annual Gallons} = \\frac{14{,}000\\,\\text{miles}}{24.0\\,\\text{MPG}} = 583.33\\,\\text{gallons} \\times \\$3.75 = \\$2{,}187.50/\\text{year}"}
               </Formula>
             </li>
             <li>
               <strong>Electric Vehicle Operating Cost (3.4 mi/kWh):</strong> Assuming 85% home charging ($0.15/kWh) and 15% public fast charging ($0.40/kWh):
               <Formula>
-                {"P_{\text{effective}} = (0.85 \times \$0.15) + (0.15 \times \$0.40) = \$0.1275 + \$0.060 = \$0.1875/\text{kWh}"}
+                {"P_{\\text{effective}} = (0.85 \\times \\$0.15) + (0.15 \\times \\$0.40) = \\$0.1275 + \\$0.060 = \\$0.1875/\\text{kWh}"}
               </Formula>
               <Formula>
-                {"\text{Annual kWh} = \frac{14{,}000}{3.4} = 4{,}117.65\,\text{kWh} \times \$0.1875 = \$772.06/\text{year}"}
+                {"\\text{Annual kWh} = \\frac{14{,}000}{3.4} = 4{,}117.65\\,\\text{kWh} \\times \\$0.1875 = \\$772.06/\\text{year}"}
               </Formula>
             </li>
             <li>

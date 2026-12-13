@@ -99,15 +99,15 @@ export default function DaysUntilCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             A countdown between the current continuous timestamp t_now and a target future event horizon t_target is computed in Coordinated Universal Time (UTC) to eliminate Daylight Saving Time (DST) transition artifacts:
           </p>
-          <Formula>{"\Delta t = t_{\text{target}} - t_{\text{now}} = (T_{\text{target}} - T_{\text{now}}) \times 1000 \text{ ms}"}</Formula>
+          <Formula>{"\\Delta t = t_{\\text{target}} - t_{\\text{now}} = (T_{\\text{target}} - T_{\\text{now}}) \\times 1000 \\text{ ms}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The integer calendar days D remaining is obtained via Euclidean integer division:
           </p>
-          <Formula>{"D = \left\lceil \frac{\Delta t}{86{,}400{,}000 \text{ ms}} \right\rceil, \quad W = \left\lfloor \frac{D}{7} \right\rfloor, \quad R = D \pmod{7}"}</Formula>
+          <Formula>{"D = \\left\\lceil \\frac{\\Delta t}{86{,}400{,}000 \\text{ ms}} \\right\\rceil, \\quad W = \\left\\lfloor \\frac{D}{7} \\right\\rfloor, \\quad R = D \\pmod{7}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Where W represents full elapsed weeks and R represents residual days. In project scheduling and critical path management (CPM), the effective working business days D_business is derived by filtering out weekend coordinates:
           </p>
-          <Formula>{"D_{\text{business}} = \sum_{k=0}^{D-1} \mathbb{I}\left( \text{DayOfWeek}(t_{\text{now}} + k \cdot 86400) \notin \{0, 6\} \right) - H_{\text{public}}"}</Formula>
+          <Formula>{"D_{\\text{business}} = \\sum_{k=0}^{D-1} \\mathbb{I}\\left( \\text{DayOfWeek}(t_{\\text{now}} + k \\cdot 86400) \\notin \\{0, 6\\} \\right) - H_{\\text{public}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Where H_public is the number of statutory public holidays falling within the countdown window. To evaluate project labor float and team sprint capacity, explore our <Link href="/calculators/datetime/workdays-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">workdays calculator</Link> and calculate task completion percentages in our <Link href="/calculators/math/percentage-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage calculator</Link>.
           </p>

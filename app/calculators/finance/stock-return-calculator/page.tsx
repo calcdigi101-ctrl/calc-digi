@@ -24,7 +24,7 @@ export default function Page() {
       intro="Calculate your true total stock market return. Factor in capital appreciation, quarterly dividend reinvestment compounding (DRIP), brokerage trading fees, and statutory capital gains taxes."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Total Return} = \frac{(P_1 - P_0) + D_{\text{reinvest}}}{P_0} \times 100\% \quad \mid \quad \text{CAGR} = \left( \frac{V_{\text{final}}}{V_{\text{initial}}} \right)^{1/n} - 1"
+      mathExpression="\\text{Total Return} = \\frac{(P_1 - P_0) + D_{\\text{reinvest}}}{P_0} \\times 100\\% \\quad \\mid \\quad \\text{CAGR} = \\left( \\frac{V_{\\text{final}}}{V_{\\text{initial}}} \\right)^{1/n} - 1"
       article={
         <>
           <h2>Direct Answer: What Is Total Stock Return &amp; Why Do Dividends Dominate the Long Run?</h2>
@@ -42,11 +42,11 @@ export default function Page() {
             The comprehensive equation for nominal total stock return:
           </p>
 
-          <Formula>{"\text{Total Return Percentage} = \frac{(N_{\text{final}} \times P_{\text{final}}) - (N_{\text{initial}} \times P_{\text{initial}}) - \text{Fees}}{N_{\text{initial}} \times P_{\text{initial}}} \times 100\%"}</Formula>
+          <Formula>{"\\text{Total Return Percentage} = \\frac{(N_{\\text{final}} \\times P_{\\text{final}}) - (N_{\\text{initial}} \\times P_{\\text{initial}}) - \\text{Fees}}{N_{\\text{initial}} \\times P_{\\text{initial}}} \\times 100\\%"}</Formula>
           <p>
             Under automatic DRIP compounding, share count expands dynamically with each dividend payout cycle:
           </p>
-          <Formula>{"N_{t+1} = N_t + \frac{N_t \times D_t \times (1 - t_{\text{div}})}{P_{t, \text{reinvest}}}"}</Formula>
+          <Formula>{"N_{t+1} = N_t + \\frac{N_t \\times D_t \\times (1 - t_{\\text{div}})}{P_{t, \\text{reinvest}}}"}</Formula>
           <p>
             Where:
             <br />&bull; <strong>N_t:</strong> Number of shares owned at dividend disbursement period t
@@ -57,7 +57,7 @@ export default function Page() {
           <p>
             To evaluate wealth creation against the Consumer Price Index, calculate <strong>Real Total CAGR</strong>:
           </p>
-          <Formula>{"\text{Real CAGR} = \frac{1 + \text{Nominal CAGR}}{1 + i_{\text{annual CPI}}} - 1"}</Formula>
+          <Formula>{"\\text{Real CAGR} = \\frac{1 + \\text{Nominal CAGR}}{1 + i_{\\text{annual CPI}}} - 1"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>

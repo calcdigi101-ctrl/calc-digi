@@ -106,7 +106,7 @@ export default function RoadTripCostCalculatorPage() {
           </p>
 
           <Formula>
-            {"C_{total} = \left( \frac{D}{MPG_{adj}} \times P_{fuel} \right) + T_{tolls} + P_{parking} + (N_{nights} \times C_{hotel}) + (N_{days} \times C_{food} \times N_{pass}) + (D \times R_{maint})"}
+            {"C_{total} = \\left( \\frac{D}{MPG_{adj}} \\times P_{fuel} \\right) + T_{tolls} + P_{parking} + (N_{nights} \\times C_{hotel}) + (N_{days} \\times C_{food} \\times N_{pass}) + (D \\times R_{maint})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -118,7 +118,7 @@ export default function RoadTripCostCalculatorPage() {
           </p>
 
           <Formula>
-            {"C_{person} = \frac{C_{shared\_vehicle} + C_{shared\_lodging}}{N_{passengers}} + C_{individual\_per\_diem}"}
+            {"C_{person} = \\frac{C_{shared\\_vehicle} + C_{shared\\_lodging}}{N_{passengers}} + C_{individual\\_per\\_diem}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">

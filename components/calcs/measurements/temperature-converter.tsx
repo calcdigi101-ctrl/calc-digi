@@ -3,12 +3,13 @@
 import React from "react";
 import { CalcEngine } from "@/components/flagship/engine/CalcEngine";
 import type { CalcConfig } from "@/components/flagship/engine/types";
+import { toKelvinChecked } from "@/lib/validation";
 
 export const temperatureConverterConfig: CalcConfig = {
   id: "temperature-converter",
   title: "Temperature Scale Converter",
   fields: [
-    { kind: "number", key: "value", label: "Temperature Value", default: 25, min: -1000, max: 1000000 },
+    { kind: "number", key: "value", label: "Temperature Value", default: 25, min: -459.67, max: 1000000 },
     {
       kind: "choice",
       key: "fromUnit",
@@ -40,17 +41,20 @@ export const temperatureConverterConfig: CalcConfig = {
     { label: "0°C to Kelvin (Freezing Point)", values: { value: 0, fromUnit: "C", toUnit: "K" } },
     { label: "100°C to Fahrenheit (Water Boiling)", values: { value: 100, fromUnit: "C", toUnit: "F" } },
   ],
+  validate: (vals) => {
+    const val = Number(vals.value);
+    const from = (String(vals.fromUnit || "C") as "C" | "F" | "K" | "R");
+    const check = toKelvinChecked(val, from);
+    return check.ok ? undefined : { value: check.error };
+  },
   compute: (vals) => {
-    const val = Number(vals.value) ?? 25;
-    const from = String(vals.fromUnit || "C");
+    const val = Number(vals.value);
+    const from = (String(vals.fromUnit || "C") as "C" | "F" | "K" | "R");
     const to = String(vals.toUnit || "F");
 
-    // Convert any to Celsius
-    let celsius = 0;
-    if (from === "C") celsius = val;
-    else if (from === "F") celsius = (val - 32) * (5 / 9);
-    else if (from === "K") celsius = val - 273.15;
-    else if (from === "R") celsius = (val - 491.67) * (5 / 9);
+    const check = toKelvinChecked(val, from);
+    if (!check.ok) return { error: check.error };
+    const { celsius, kelvin } = check;
 
     // Convert Celsius to Target
     let result = 0;
@@ -58,8 +62,6 @@ export const temperatureConverterConfig: CalcConfig = {
     else if (to === "F") result = (celsius * (9 / 5)) + 32;
     else if (to === "K") result = celsius + 273.15;
     else if (to === "R") result = (celsius + 273.15) * (9 / 5);
-
-    const kelvin = celsius + 273.15;
 
     return {
       hero: {

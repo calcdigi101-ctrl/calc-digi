@@ -114,19 +114,19 @@ export default function FoodCostCalculatorPage() {
           </p>
 
           <Formula>
-            {"\text{Food Cost Per Portion} = \frac{\sum (\text{Ingredient AP Price} \times \text{Quantity Used})}{\text{Total Servings Yielded}}"}
+            {"\\text{Food Cost Per Portion} = \\frac{\\sum (\\text{Ingredient AP Price} \\times \\text{Quantity Used})}{\\text{Total Servings Yielded}}"}
           </Formula>
 
           <Formula>
-            {"\text{Suggested Menu Price} = \frac{\text{Food Cost Per Portion}}{\text{Target Food Cost \% / 100}}"}
+            {"\\text{Suggested Menu Price} = \\frac{\\text{Food Cost Per Portion}}{\\text{Target Food Cost \\% / 100}}"}
           </Formula>
 
           <Formula>
-            {"\text{Gross Contribution Margin} = \text{Menu Price} - \text{Food Cost Per Portion}"}
+            {"\\text{Gross Contribution Margin} = \\text{Menu Price} - \\text{Food Cost Per Portion}"}
           </Formula>
 
           <Formula>
-            {"\text{Prime Cost} = \text{Food Cost} + \text{Direct Labor Cost} \quad (\text{Benchmark: } \le 60\%\text{ of Revenue})"}
+            {"\\text{Prime Cost} = \\text{Food Cost} + \\text{Direct Labor Cost} \\quad (\\text{Benchmark: } \\le 60\\%\\text{ of Revenue})"}
           </Formula>
 
           <h2>Commercial Foodservice Segment Food Cost & Margin Benchmarks</h2>
@@ -178,13 +178,13 @@ export default function FoodCostCalculatorPage() {
             <li>
               <strong>Total Batch Ingredient Cost:</strong> $34.50 + $8.30 + $3.20 = $46.00 total batch cost.
               <Formula>
-                {"\text{Food Cost Per Portion} = \frac{\$46.00}{8} = \$5.75\,\text{per serving}"}
+                {"\\text{Food Cost Per Portion} = \\frac{\\$46.00}{8} = \\$5.75\\,\\text{per serving}"}
               </Formula>
             </li>
             <li>
               <strong>Retail Menu Pricing at 28% Food Cost:</strong>
               <Formula>
-                {"\text{Menu Price} = \frac{\$5.75}{0.28} = \$20.54 \longrightarrow \text{Menu Price Point: } \$21.00"}
+                {"\\text{Menu Price} = \\frac{\\$5.75}{0.28} = \\$20.54 \\longrightarrow \\text{Menu Price Point: } \\$21.00"}
               </Formula>
             </li>
             <li>

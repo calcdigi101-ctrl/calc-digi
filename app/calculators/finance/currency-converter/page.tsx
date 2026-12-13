@@ -26,7 +26,7 @@ export default async function Page() {
       intro="Convert world currencies using real-time mid-market interbank exchange rates. Calculate hidden bank markup spreads, international wire transfer fees, and cross-rate triangulation."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Converted Amount} = \text{Source Amount} \times S_{\text{mid}} \quad \mid \quad \text{Spread Cost} = \text{Amount} \times \left| 1 - \frac{S_{\text{retail}}}{S_{\text{mid}}} \right|"
+      mathExpression="\\text{Converted Amount} = \\text{Source Amount} \\times S_{\\text{mid}} \\quad \\mid \\quad \\text{Spread Cost} = \\text{Amount} \\times \\left| 1 - \\frac{S_{\\text{retail}}}{S_{\\text{mid}}} \\right|"
       article={
         <>
           <h2>Direct Answer: What Is the Mid-Market Rate &amp; Why Do Banks Charge Hidden Markups?</h2>
@@ -44,19 +44,19 @@ export default async function Page() {
             The interbank mid-market rate is derived from live institutional bid (buy) and ask (sell) quotes:
           </p>
 
-          <Formula>{"S_{\text{mid}} = \frac{S_{\text{bid}} + S_{\text{ask}}}{2}"}</Formula>
+          <Formula>{"S_{\\text{mid}} = \\frac{S_{\\text{bid}} + S_{\\text{ask}}}{2}"}</Formula>
           <p>
             The <strong>Hidden Retail Spread Cost</strong> extracted by currency brokers and banks is calculated as:
           </p>
-          <Formula>{"\text{Spread Cost} = \text{Source Amount} \times \left| 1 - \frac{S_{\text{retail}}}{S_{\text{mid}}} \right|"}</Formula>
+          <Formula>{"\\text{Spread Cost} = \\text{Source Amount} \\times \\left| 1 - \\frac{S_{\\text{retail}}}{S_{\\text{mid}}} \\right|"}</Formula>
           <p>
             Total international transfer friction incorporates both fixed wire fees and proportional spread drag:
           </p>
-          <Formula>{"\text{Total Remittance Cost} = \text{Fixed Wire Fee} + \left( \text{Amount} \times \text{Spread \%} \right)"}</Formula>
+          <Formula>{"\\text{Total Remittance Cost} = \\text{Fixed Wire Fee} + \\left( \\text{Amount} \\times \\text{Spread \\%} \\right)"}</Formula>
           <p>
             When trading between two secondary currencies that lack a direct high-volume market pair, currency desks calculate <strong>Cross-Rate Triangulation</strong> using the US Dollar (USD) as an intermediary vehicle currency:
           </p>
-          <Formula>{"S_{\text{Base/Quote}} = S_{\text{Base/USD}} \times S_{\text{USD/Quote}} = \frac{S_{\text{Base/USD}}}{S_{\text{Quote/USD}}}"}</Formula>
+          <Formula>{"S_{\\text{Base/Quote}} = S_{\\text{Base/USD}} \\times S_{\\text{USD/Quote}} = \\frac{S_{\\text{Base/USD}}}{S_{\\text{Quote/USD}}}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -126,7 +126,7 @@ export default async function Page() {
           <p>
             Economists evaluate long-term currency valuation equilibrium using <strong>Purchasing Power Parity (PPP)</strong> theory, which states that exchange rates between currencies should adjust until identical market baskets of goods cost the exact same amount in both nations:
           </p>
-          <Formula>{"S_{\text{PPP}} = \frac{P_{\text{domestic}}}{P_{\text{foreign}}}"}</Formula>
+          <Formula>{"S_{\\text{PPP}} = \\frac{P_{\\text{domestic}}}{P_{\\text{foreign}}}"}</Formula>
           <p>
             Popularized by <em>The Economist</em>, the <strong>Big Mac Index</strong> uses McDonald&rsquo;s Big Mac hamburger as a standardized global consumer basket to measure currency overvaluation or undervaluation. If a burger costs $5.80 in the United States and &yen;580 in Japan while the spot exchange rate is 150 JPY/USD, the implied PPP rate is 100 JPY/USD, indicating that the Japanese Yen is significantly undervalued relative to fair market purchasing parity.
           </p>

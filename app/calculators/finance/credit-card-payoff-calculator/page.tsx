@@ -19,7 +19,7 @@ export default function Page() {
       intro="Determine exactly how many months and interest dollars it will take to pay off credit card balances. Compare paying the lender minimum against aggressive fixed payoff schedules to save thousands."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="N = -\frac{\ln(1 - (B \times r) / P)}{\ln(1 + r)}"
+      mathExpression="N = -\\frac{\\ln(1 - (B \\times r) / P)}{\\ln(1 + r)}"
       article={
         <>
           <h2>Direct Answer: How Credit Card Daily Compound Interest &amp; Payoffs Work</h2>

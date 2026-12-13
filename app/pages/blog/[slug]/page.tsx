@@ -5,6 +5,7 @@ import { Calculator, ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { CalculatorPage, Editorial, JsonLd } from "@/components/flagship/shell";
 import { getArticles, getArticleBySlug } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
+import { TOTAL_CALCULATOR_COUNT } from "@/lib/calculators";
 
 export const revalidate = 60;
 // Allow new articles published in Supabase to be rendered dynamically on first request
@@ -153,7 +154,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               href="/calculators"
               className="text-xs sm:text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
             >
-              Browse 330+ Calculators →
+              Browse {TOTAL_CALCULATOR_COUNT} Calculators →
             </Link>
           </div>
         </div>

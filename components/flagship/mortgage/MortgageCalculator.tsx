@@ -140,7 +140,16 @@ const schema = z
 type FormValues = z.infer<typeof schema>;
 
 const num = (s: string) => (s.trim() === "" ? 0 : Number(s));
-const plain = (n: number, d = 2) => String(Math.round(n * 10 ** d) / 10 ** d);
+const nonNegNum = (s: string): number | null => {
+  const t = s.trim();
+  if (t === "") return null;
+  const n = Number(t);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+};
+const plain = (n: number, d = 2) => {
+  const val = Math.round(n * 10 ** d) / 10 ** d;
+  return Object.is(val, -0) ? "0" : String(val);
+};
 
 function InfoTooltip({ text }: { text: string }) {
   return (
@@ -254,9 +263,10 @@ export function MortgageCalculator() {
 
   const startStr = q.start ?? fallbackStart;
   const xodStr = q.xod ?? startStr;
-  const { register, handleSubmit, formState, watch, setValue, getValues, reset } = useForm<FormValues>({
+  const { register, handleSubmit, formState, watch, setValue, getValues, setFocus, reset } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    mode: "onTouched",
+    mode: "onChange",
+    shouldFocusError: true,
     defaultValues: {
       price: plain(input.price),
       down: plain(input.down),
@@ -291,23 +301,29 @@ export function MortgageCalculator() {
   }, [input, startStr, setValue]);
 
   const errors = formState.errors;
-  const term = watch("term");
-  const taxUnit = watch("taxUnit");
-  const watchedPrice = Number(watch("price")) || 0;
-  const watchedDownPct = Number(watch("downPct")) || 0;
-  const watchedRate = Number(watch("rate")) || 0;
+  const watchedAll = watch();
+  const term = watchedAll.term;
+  const taxUnit = watchedAll.taxUnit;
+  const watchedPrice = Math.max(0, Number(watchedAll.price) || 0);
+  const watchedDownPct = Math.max(0, Number(watchedAll.downPct) || 0);
+  const watchedRate = Math.max(0, Number(watchedAll.rate) || 0);
+  const liveParsed = useMemo(() => schema.safeParse(watchedAll), [watchedAll]);
+  const liveIssues = liveParsed.success ? [] : liveParsed.error.issues;
+  const hasInvalidInputs = Object.keys(errors).length > 0 || liveIssues.length > 0;
+  const firstInvalidMessage =
+    (Object.values(errors)[0]?.message as string | undefined) || liveIssues[0]?.message;
 
   const fmtCurrency = (n: number, d = 0) =>
     currency + n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 
-  // Down payment $ and % stay in sync + auto-adjust PMI
+  // Down payment $ and % stay in sync + auto-adjust PMI (never emit negative formatting artifacts)
   const downField = register("down", {
     onChange: (e) => {
-      const price = num(getValues("price"));
-      if (price > 0) {
-        const val = num(e.target.value);
-        const pct = (val / price) * 100;
-        setValue("downPct", plain(pct, 1));
+      const price = nonNegNum(getValues("price"));
+      const val = nonNegNum(e.target.value);
+      if (price !== null && price > 0 && val !== null) {
+        const pct = Math.max(0, (val / price) * 100);
+        setValue("downPct", plain(pct, 1), { shouldValidate: true });
         if (pct >= 20) {
           setValue("pmi", "0");
         } else {
@@ -319,24 +335,27 @@ export function MortgageCalculator() {
   });
   const downPctField = register("downPct", {
     onChange: (e) => {
-      const price = num(getValues("price"));
-      const pct = num(e.target.value);
-      const val = (price * pct) / 100;
-      setValue("down", plain(val));
-      if (pct >= 20) {
-        setValue("pmi", "0");
-      } else {
-        const loan = Math.max(0, price - val);
-        setValue("pmi", plain(Math.round(loan * 0.0058)));
+      const price = nonNegNum(getValues("price"));
+      const pct = nonNegNum(e.target.value);
+      if (price !== null && pct !== null) {
+        const val = Math.max(0, (price * pct) / 100);
+        setValue("down", plain(val), { shouldValidate: true });
+        if (pct >= 20) {
+          setValue("pmi", "0");
+        } else {
+          const loan = Math.max(0, price - val);
+          setValue("pmi", plain(Math.round(loan * 0.0058)));
+        }
       }
     },
   });
   const priceField = register("price", {
     onChange: (e) => {
-      const p = num(e.target.value);
-      const pct = num(getValues("downPct"));
-      const val = (p * pct) / 100;
-      setValue("down", plain(val));
+      const p = nonNegNum(e.target.value);
+      const pct = nonNegNum(getValues("downPct"));
+      if (p === null || pct === null) return;
+      const val = Math.max(0, (p * pct) / 100);
+      setValue("down", plain(val), { shouldValidate: true });
       if (pct < 20) {
         const loan = Math.max(0, p - val);
         setValue("pmi", plain(Math.round(loan * 0.0058)));
@@ -422,7 +441,17 @@ export function MortgageCalculator() {
   const pmiNeeded = result.ltv > 0.8;
 
   const formPanel = (
-    <form onSubmit={handleSubmit((v) => (commit(v), revealResult("mc-result")))} noValidate className={cn(card, "grid gap-5 p-5 sm:p-6")}>
+    <form
+      onSubmit={handleSubmit(
+        (v) => (commit(v), revealResult("mc-result")),
+        (fieldErrors) => {
+          const firstKey = Object.keys(fieldErrors)[0] as keyof FormValues | undefined;
+          if (firstKey) setFocus(firstKey);
+        }
+      )}
+      noValidate
+      className={cn(card, "grid gap-5 p-5 sm:p-6")}
+    >
       
       {/* Currency Switcher Pill Header */}
       <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
@@ -451,6 +480,7 @@ export function MortgageCalculator() {
       <div>
         <NumberField 
           id="mc-price" 
+          min={0}
           label={
             <span className="flex items-center">
               Home price
@@ -492,8 +522,8 @@ export function MortgageCalculator() {
           <InfoTooltip text="Cash you pay upfront. 20% or more eliminates Private Mortgage Insurance (PMI)." />
         </legend>
         <div className="grid grid-cols-[1fr_8.5rem] gap-3">
-          <NumberField id="mc-down" aria-label="Down payment, amount" prefix={currency} error={errors.down?.message} {...downField} />
-          <NumberField id="mc-down-pct" aria-label="Down payment, percent of price" suffix="%" error={errors.downPct?.message} {...downPctField} />
+          <NumberField id="mc-down" min={0} aria-label="Down payment, amount" prefix={currency} error={errors.down?.message} {...downField} />
+          <NumberField id="mc-down-pct" min={0} aria-label="Down payment, percent of price" suffix="%" error={errors.downPct?.message} {...downPctField} />
         </div>
         <input
           id="mc-down-payment-slider"
@@ -737,7 +767,7 @@ export function MortgageCalculator() {
     <section id="mc-result" aria-labelledby="mc-result-h" className={cn(card, "scroll-mt-20 p-5 sm:p-6")}>
       
       {/* Payment Frequency Switcher: Monthly vs Accelerated Bi-Weekly */}
-      <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
         <h2 id="mc-result-h" className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           {frequency === "monthly" ? "Monthly Payment" : "Bi-Weekly Payment (Accelerated)"}
         </h2>
@@ -749,11 +779,17 @@ export function MortgageCalculator() {
             { value: "monthly", label: "Monthly" },
             { value: "biweekly", label: "Bi-Weekly" },
           ]}
-          className="w-44 [&_button]:min-h-[30px] [&_button]:text-xs [&_button]:py-0"
+          className="w-auto min-w-[12.5rem] shrink-0 [&_button]:min-h-[30px] [&_button]:px-3 [&_button]:text-xs [&_button]:py-0 [&_button]:whitespace-nowrap"
         />
       </div>
 
       <div aria-live="polite" aria-atomic="true">
+        {hasInvalidInputs ? (
+          <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200">
+            {firstInvalidMessage || "Fix highlighted input errors above to calculate your mortgage payment."}
+          </p>
+        ) : (
+          <>
         <p className="mt-3 text-5xl font-extrabold tabular-nums tracking-tight text-slate-900 dark:text-white">
           {fmtCurrency(currentPayment, 2)}
         </p>
@@ -820,6 +856,8 @@ export function MortgageCalculator() {
             early.
           </p>
         ) : null}
+          </>
+        )}
       </div>
       <ResultActions onReset={onReset} title="Mortgage Calculator" />
     </section>
@@ -831,6 +869,7 @@ export function MortgageCalculator() {
         <ToolGrid form={formPanel} result={resultPanel} />
 
       {/* Amortization Schedule with CSV Download Button */}
+      {!hasInvalidInputs && (
       <section aria-labelledby="mc-amort-h" className={cn(card, "mt-8 p-5 sm:p-6")}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -911,8 +950,10 @@ export function MortgageCalculator() {
           </table>
         </div>
       </section>
+      )}
       </div>
 
+      {!hasInvalidInputs && (
       <CalculationInvoice
         title="Mortgage Loan Amortization Statement & Payment Invoice"
         category="Finance & Real Estate / Residential Mortgages"
@@ -961,6 +1002,7 @@ export function MortgageCalculator() {
           },
         }}
       />
+      )}
     </>
   );
 }

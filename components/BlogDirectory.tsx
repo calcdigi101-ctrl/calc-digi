@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { TOTAL_CALCULATOR_COUNT } from "@/lib/calculators";
 import { ArrowRight, BookOpen, Calculator, CheckCircle2, Clock, Search, Sparkles, X } from "lucide-react";
 import type { Article } from "@/lib/articles";
 
@@ -615,7 +616,7 @@ export function BlogDirectory({ articles }: { articles: Article[] }) {
               }}
               className="hover:bg-white/20 transition-all"
             >
-              All 341+ Tools
+              All {TOTAL_CALCULATOR_COUNT} Tools
             </Link>
           </div>
         </div>

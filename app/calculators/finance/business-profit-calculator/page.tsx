@@ -24,7 +24,7 @@ export default function Page() {
       intro="Model the complete corporate financial income statement waterfall. Deconstruct gross revenue into Gross Profit, Operating Income (EBIT), EBITDA, pre-tax earnings, and final net profit."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Net Income} = \text{Revenue} - \text{COGS} - \text{OPEX} - \text{D\&A} - \text{Interest} - \text{Taxes}"
+      mathExpression="\\text{Net Income} = \\text{Revenue} - \\text{COGS} - \\text{OPEX} - \\text{D\\&A} - \\text{Interest} - \\text{Taxes}"
       article={
         <>
           <h2>Direct Answer: How Does the Corporate Income Statement Profit Waterfall Work?</h2>
@@ -42,23 +42,23 @@ export default function Page() {
             The standardized mathematical equations governing GAAP corporate income statements:
           </p>
 
-          <Formula>{"\text{Gross Profit} = \text{Gross Revenue} - \text{Cost of Goods Sold (COGS)}"}</Formula>
-          <Formula>{"\text{Gross Profit Margin \%} = \left( \frac{\text{Gross Profit}}{\text{Gross Revenue}} \right) \times 100\%"}</Formula>
+          <Formula>{"\\text{Gross Profit} = \\text{Gross Revenue} - \\text{Cost of Goods Sold (COGS)}"}</Formula>
+          <Formula>{"\\text{Gross Profit Margin \\%} = \\left( \\frac{\\text{Gross Profit}}{\\text{Gross Revenue}} \\right) \\times 100\\%"}</Formula>
           <p>
             Operating profitability after deducting selling, general, and administrative (SG&amp;A) overhead:
           </p>
-          <Formula>{"\text{Operating Profit (EBIT)} = \text{Gross Profit} - \text{Operating Expenses (OPEX)}"}</Formula>
-          <Formula>{"\text{Operating Margin \%} = \left( \frac{\text{EBIT}}{\text{Gross Revenue}} \right) \times 100\%"}</Formula>
+          <Formula>{"\\text{Operating Profit (EBIT)} = \\text{Gross Profit} - \\text{Operating Expenses (OPEX)}"}</Formula>
+          <Formula>{"\\text{Operating Margin \\%} = \\left( \\frac{\\text{EBIT}}{\\text{Gross Revenue}} \\right) \\times 100\\%"}</Formula>
           <p>
             <strong>EBITDA</strong> normalizes operational cash generation across capital-intensive firms with divergent debt capital structures:
           </p>
-          <Formula>{"\text{EBITDA} = \text{EBIT} + \text{Depreciation} + \text{Amortization}"}</Formula>
+          <Formula>{"\\text{EBITDA} = \\text{EBIT} + \\text{Depreciation} + \\text{Amortization}"}</Formula>
           <p>
             Finally, bottom-line <strong>Net Income</strong> after debt financing service and statutory corporate taxes:
           </p>
-          <Formula>{"\text{Earnings Before Taxes (EBT)} = \text{EBIT} - \text{Interest Expense}"}</Formula>
-          <Formula>{"\text{Net Income} = \text{EBT} - \text{Corporate Income Taxes} = \text{EBT} \times (1 - t_{\text{effective}})"}</Formula>
-          <Formula>{"\text{Net Profit Margin \%} = \left( \frac{\text{Net Income}}{\text{Gross Revenue}} \right) \times 100\%"}</Formula>
+          <Formula>{"\\text{Earnings Before Taxes (EBT)} = \\text{EBIT} - \\text{Interest Expense}"}</Formula>
+          <Formula>{"\\text{Net Income} = \\text{EBT} - \\text{Corporate Income Taxes} = \\text{EBT} \\times (1 - t_{\\text{effective}})"}</Formula>
+          <Formula>{"\\text{Net Profit Margin \\%} = \\left( \\frac{\\text{Net Income}}{\\text{Gross Revenue}} \\right) \\times 100\\%"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -130,7 +130,7 @@ export default function Page() {
           <p>
             To understand how operational profit margins translate into shareholder value creation, corporate finance uses the <strong>DuPont Equation</strong>, decomposing Return on Equity (ROE) into three distinct corporate performance engines:
           </p>
-          <Formula>{"\text{ROE} = \left( \frac{\text{Net Income}}{\text{Sales}} \right) \times \left( \frac{\text{Sales}}{\text{Assets}} \right) \times \left( \frac{\text{Assets}}{\text{Equity}} \right) = \text{Net Margin} \times \text{Asset Turnover} \times \text{Financial Leverage}"}</Formula>
+          <Formula>{"\\text{ROE} = \\left( \\frac{\\text{Net Income}}{\\text{Sales}} \\right) \\times \\left( \\frac{\\text{Sales}}{\\text{Assets}} \\right) \\times \\left( \\frac{\\text{Assets}}{\\text{Equity}} \\right) = \\text{Net Margin} \\times \\text{Asset Turnover} \\times \\text{Financial Leverage}"}</Formula>
           <p>
             This mathematical DuPont decomposition provides executive management with transparent visibility into the exact drivers of enterprise shareholder value and capital efficiency:
             <br />&bull; <strong>Operating Profitability (Net Margin):</strong> How much bottom-line cash the firm keeps from each dollar of revenue.

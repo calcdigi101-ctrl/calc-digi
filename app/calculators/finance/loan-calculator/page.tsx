@@ -50,7 +50,7 @@ export default function Page() {
       description={DESCRIPTION}
       appCategory="FinanceApplication"
       showEmbedBox={true}
-      mathExpression="M = P \times \left[ \frac{r(1 + r)^n}{(1 + r)^n - 1} \right]"
+      mathExpression="M = P \\times \\left[ \\frac{r(1 + r)^n}{(1 + r)^n - 1} \\right]"
             article={
         <>
           {/* SECTION A: Common Loan Amounts & Monthly Payment Matrix */}

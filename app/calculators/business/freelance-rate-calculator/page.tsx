@@ -97,19 +97,19 @@ export default function FreelanceRateCalculatorPage() {
             In independent professional practice and management consulting, pricing is derived from the necessary gross billings required to satisfy three distinct cash requirements: personal net income, statutory tax liabilities, and direct business overhead:
           </p>
           <Formula>
-            {"\text{Gross Billings Required} = \left( \frac{\text{Net Take-Home Target}}{1 - t_{\text{blended}}} \right) + \sum \text{Operating Expenses}"}
+            {"\\text{Gross Billings Required} = \\left( \\frac{\\text{Net Take-Home Target}}{1 - t_{\\text{blended}}} \\right) + \\sum \\text{Operating Expenses}"}
           </Formula>
           <p>
             Where t_blended is the combined marginal tax rate incorporating self-employment tax (15.3% in the US), federal income tax, and state/local taxes. The total annual billable hours (H_billable) are governed by the Billable Utilization Rate (U):
           </p>
           <Formula>
-            {"H_{\text{billable}} = (52 - W_{\text{unpaid time off}}) \times \text{Billable Hours per Week}"}
+            {"H_{\\text{billable}} = (52 - W_{\\text{unpaid time off}}) \\times \\text{Billable Hours per Week}"}
           </Formula>
           <p>
             The required hourly consulting billing rate (R_hourly) and standard day rate (R_day) are:
           </p>
           <Formula>
-            {"R_{\text{hourly}} = \frac{\text{Gross Billings Required}}{H_{\text{billable}}}, \quad R_{\text{day}} = R_{\text{hourly}} \times 8"}
+            {"R_{\\text{hourly}} = \\frac{\\text{Gross Billings Required}}{H_{\\text{billable}}}, \\quad R_{\\text{day}} = R_{\\text{hourly}} \\times 8"}
           </Formula>
           <p>
             Independent consultants pair hourly modeling with <Link href="/calculators/business/break-even-calculator">practice break-even calculations</Link>, estimate net payroll deductions with the <Link href="/calculators/business/payroll-calculator">payroll calculator</Link>, and evaluate service pricing markups through the <Link href="/calculators/business/markup-calculator">markup calculator</Link>.
@@ -199,7 +199,7 @@ export default function FreelanceRateCalculatorPage() {
             To break through the hourly billing plateau, mature independent consultants transition to monthly advisory retainers and productized services. A recurring advisory retainer guarantees a predictable monthly revenue baseline while decoupling income from minute-by-minute time logging:
           </p>
           <Formula>
-            {"\text{Annual Predictable Run-Rate} = \sum (\text{Active Retainer Clients} \times \text{Monthly Retainer Fee} \times 12)"}
+            {"\\text{Annual Predictable Run-Rate} = \\sum (\\text{Active Retainer Clients} \\times \\text{Monthly Retainer Fee} \\times 12)"}
           </Formula>
           <p>
             Retaining four corporate advisory clients at $4,500 per month secures $216,000 in annual recurring gross billings while requiring only 8 to 10 hours per week of strategic review meetings. Consultants monitor cash runway via the <Link href="/calculators/business/burn-rate-calculator">startup burn rate calculator</Link>, evaluate business revenue scalability through the <Link href="/calculators/business/business-revenue-calculator">business revenue calculator</Link>, and model business loans for equipment expansion using the <Link href="/calculators/business/business-loan-calculator">business loan calculator</Link>.

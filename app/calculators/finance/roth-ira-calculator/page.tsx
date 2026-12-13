@@ -19,7 +19,7 @@ export default function Page() {
       intro="Project your tax-free retirement wealth inside a Roth IRA. Compare tax-free Roth distributions against tax-deferred Traditional IRA withdrawals, and calculate Backdoor Roth conversion benefits."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="FV_{\text{Roth}} = \sum_{t=1}^{N} PMT(1 + r)^t \quad \text{(100% Tax-Free Distributions)}"
+      mathExpression="FV_{\\text{Roth}} = \\sum_{t=1}^{N} PMT(1 + r)^t \\quad \\text{(100% Tax-Free Distributions)}"
       article={
         <>
           <h2>Direct Answer: What Is a Roth IRA &amp; How Does Tax-Free Growth Work?</h2>
@@ -34,11 +34,11 @@ export default function Page() {
 
           <h2>Actuarial Mathematics: Roth IRA vs. Traditional IRA Terminal Wealth</h2>
           <p>
-            The mathematical decision between a Roth IRA and a Traditional IRA depends on the spread between your <strong>current marginal tax rate (<Formula>{"T_{\text{current}}"}</Formula>)</strong> and your <strong>expected future tax rate in retirement (<Formula>{"T_{\text{retirement}}"}</Formula>)</strong>:
+            The mathematical decision between a Roth IRA and a Traditional IRA depends on the spread between your <strong>current marginal tax rate (<Formula>{"T_{\\text{current}}"}</Formula>)</strong> and your <strong>expected future tax rate in retirement (<Formula>{"T_{\\text{retirement}}"}</Formula>)</strong>:
           </p>
 
-          <Formula>{"FV_{\text{Roth}} = \left[ C \times (1 - T_{\text{current}}) \right] \times (1 + r)^t"}</Formula>
-          <Formula>{"FV_{\text{Traditional}} = \left[ C \times (1 + r)^t \right] \times (1 - T_{\text{retirement}})"}</Formula>
+          <Formula>{"FV_{\\text{Roth}} = \\left[ C \\times (1 - T_{\\text{current}}) \\right] \\times (1 + r)^t"}</Formula>
+          <Formula>{"FV_{\\text{Traditional}} = \\left[ C \\times (1 + r)^t \\right] \\times (1 - T_{\\text{retirement}})"}</Formula>
           <p>
             Where:
             <br />• <strong>C</strong> = Gross pre-tax income allocated to retirement savings ($)
@@ -48,7 +48,7 @@ export default function Page() {
             <br />• <strong>T_retirement</strong> = Future effective income tax rate at the time of retirement withdrawal
           </p>
           <p>
-            <em>Mathematical Equality Theorem:</em> If <Formula>{"T_{\text{current}} = T_{\text{retirement}}"}</Formula>, both accounts yield mathematically identical net after-tax wealth. However, whenever an investor expects higher tax rates in retirement—or wishes to eliminate future legislative tax risk—the <strong>Roth IRA is mathematically superior</strong>.
+            <em>Mathematical Equality Theorem:</em> If <Formula>{"T_{\\text{current}} = T_{\\text{retirement}}"}</Formula>, both accounts yield mathematically identical net after-tax wealth. However, whenever an investor expects higher tax rates in retirement—or wishes to eliminate future legislative tax risk—the <strong>Roth IRA is mathematically superior</strong>.
           </p>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
@@ -58,18 +58,18 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Compute future value multiplier.</strong> Over 30 years at 8%, the future value annuity factor is:
-              <Formula>{"\text{Annuity Factor} = \frac{(1 + 0.080)^{30} - 1}{0.080} = \frac{10.062657 - 1}{0.080} = 113.2832"}</Formula>
+              <Formula>{"\\text{Annuity Factor} = \\frac{(1 + 0.080)^{30} - 1}{0.080} = \\frac{10.062657 - 1}{0.080} = 113.2832"}</Formula>
             </li>
             <li>
               <strong>Step 2: Solve for terminal Roth IRA accumulated balance.</strong>
-              <Formula>{"FV_{\text{Roth}} = \$7{,}000 \times 113.2832 = \$792{,}982.40"}</Formula>
+              <Formula>{"FV_{\\text{Roth}} = \\$7{,}000 \\times 113.2832 = \\$792{,}982.40"}</Formula>
             </li>
             <li>
-              <strong>Step 3: Isolate principal deposits vs tax-free capital gains.</strong> Total out-of-pocket contributions equal <Formula>{"\$7{,}000 \times 30 = \$210{,}000.00"}</Formula>. Tax-free compound growth equals <Formula>{"\$792{,}982.40 - \$210{,}000.00 = \$582{,}982.40"}</Formula>.
+              <strong>Step 3: Isolate principal deposits vs tax-free capital gains.</strong> Total out-of-pocket contributions equal <Formula>{"\\$7{,}000 \\times 30 = \\$210{,}000.00"}</Formula>. Tax-free compound growth equals <Formula>{"\\$792{,}982.40 - \\$210{,}000.00 = \\$582{,}982.40"}</Formula>.
             </li>
             <li>
               <strong>Step 4: Compare with Traditional IRA taxation.</strong> If that identical $792,982 balance were held in a Traditional pre-tax IRA and withdrawn at a 22% effective retirement tax bracket:
-              <Formula>{"\text{Tax Paid to IRS} = \$792{,}982.40 \times 0.22 = \$174{,}456.13 \quad \rightarrow \text{Net After-Tax Wealth} = \$618{,}526.27"}</Formula>
+              <Formula>{"\\text{Tax Paid to IRS} = \\$792{,}982.40 \\times 0.22 = \\$174{,}456.13 \\quad \\rightarrow \\text{Net After-Tax Wealth} = \\$618{,}526.27"}</Formula>
             </li>
             <li>
               <strong>Step 5: Net Roth Wealth Advantage.</strong> The Roth IRA delivers <strong>$174,456 in tax savings</strong>, leaving the retiree with $792,982 in 100% spendable cash.

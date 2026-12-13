@@ -24,7 +24,7 @@ export default function Page() {
       intro="Calculate exact commercial payment processing fees for PayPal transactions. Compute invoice gross-up pricing to receive your desired net payout, and model international surcharges."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Fee} = (\text{Gross} \times r) + F \quad \mid \quad \text{Invoice Amount} = \frac{\text{Net Desired} + F}{1 - r}"
+      mathExpression="\\text{Fee} = (\\text{Gross} \\times r) + F \\quad \\mid \\quad \\text{Invoice Amount} = \\frac{\\text{Net Desired} + F}{1 - r}"
       article={
         <>
           <h2>Direct Answer: How Are PayPal Commercial Merchant Fees Calculated?</h2>
@@ -42,8 +42,8 @@ export default function Page() {
             The standard forward deduction formula to determine net payout from a known gross transaction amount is:
           </p>
 
-          <Formula>{"\text{Processing Fee} = (\text{Gross Amount} \times r) + F"}</Formula>
-          <Formula>{"\text{Net Payout} = \text{Gross Amount} - \text{Processing Fee} = \text{Gross Amount} \times (1 - r) - F"}</Formula>
+          <Formula>{"\\text{Processing Fee} = (\\text{Gross Amount} \\times r) + F"}</Formula>
+          <Formula>{"\\text{Net Payout} = \\text{Gross Amount} - \\text{Processing Fee} = \\text{Gross Amount} \\times (1 - r) - F"}</Formula>
           <p>
             Where:
             <br />&bull; <strong>Gross Amount:</strong> Total payment sent by the customer or client ($)
@@ -53,7 +53,7 @@ export default function Page() {
           <p>
             When freelancers, contractors, or merchants want to ensure they receive a specific <strong>Target Net Payout</strong> after processing deductions, they must apply the <strong>Reverse Invoice Gross-Up Formula</strong>:
           </p>
-          <Formula>{"\text{Required Invoice (Gross)} = \frac{\text{Target Net Payout} + F}{1 - r}"}</Formula>
+          <Formula>{"\\text{Required Invoice (Gross)} = \\frac{\\text{Target Net Payout} + F}{1 - r}"}</Formula>
           <p>
             <em>Common Pitfall:</em> Simply adding 2.99% + $0.49 to your target invoice will leave you short. If you charge $103.48 on a $100 net target, PayPal applies 2.99% to the total $103.48 ($3.09 + $0.49 = $3.58), leaving you with only $99.90. The algebraic denominator <code>(1 &minus; r)</code> correctly factors in the fee levied on the grossed-up total.
           </p>

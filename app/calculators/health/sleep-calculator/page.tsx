@@ -56,7 +56,7 @@ export default function SleepPage() {
       intro="Optimize your bedtime and wake times using the neurobiology of 90-minute ultradian sleep cycles. Align your alarm with light sleep or REM boundaries to eliminate morning sleep inertia."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="\text{Target Wake Time} = \text{Bedtime} + \text{Latency (15 min)} + N \cdot 90 \text{ min}"
+      mathExpression="\\text{Target Wake Time} = \\text{Bedtime} + \\text{Latency (15 min)} + N \\cdot 90 \\text{ min}"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

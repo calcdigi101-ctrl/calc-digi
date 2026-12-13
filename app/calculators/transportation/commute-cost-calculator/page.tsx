@@ -114,19 +114,19 @@ export default function CommuteCostCalculatorPage() {
           </p>
 
           <Formula>
-            {"C_{\text{daily}} = \left(2 \cdot d_{\text{one-way}} \times \frac{P_{\text{gas}}}{\text{MPG}}\right) + \text{Tolls} + \text{Parking} + \left(2 \cdot d_{\text{one-way}} \times C_{\text{wear}}\right)"}
+            {"C_{\\text{daily}} = \\left(2 \\cdot d_{\\text{one-way}} \\times \\frac{P_{\\text{gas}}}{\\text{MPG}}\\right) + \\text{Tolls} + \\text{Parking} + \\left(2 \\cdot d_{\\text{one-way}} \\times C_{\\text{wear}}\\right)"}
           </Formula>
 
           <Formula>
-            {"C_{\text{annual}} = C_{\text{daily}} \times N_{\text{days/week}} \times 50\,\text{Work Weeks}"}
+            {"C_{\\text{annual}} = C_{\\text{daily}} \\times N_{\\text{days/week}} \\times 50\\,\\text{Work Weeks}"}
           </Formula>
 
           <Formula>
-            {"C_{\text{monthly}} = \frac{C_{\text{annual}}}{12}"}
+            {"C_{\\text{monthly}} = \\frac{C_{\\text{annual}}}{12}"}
           </Formula>
 
           <Formula>
-            {"\text{Effective Cost Per Mile} = \frac{C_{\text{daily}}}{2 \cdot d_{\text{one-way}}}"}
+            {"\\text{Effective Cost Per Mile} = \\frac{C_{\\text{daily}}}{2 \\cdot d_{\\text{one-way}}}"}
           </Formula>
 
           <h2>Commute Distance, Vehicle Segment & Annual Expense Matrix</h2>
@@ -169,7 +169,7 @@ export default function CommuteCostCalculatorPage() {
             <li>
               <strong>Daily Mileage & Fuel Burden:</strong> Round-trip commute = 30 miles * 2 = 60.0 miles per day.
               <Formula>
-                {"\text{Fuel Consumed} = \frac{60.0\,\text{miles}}{25.0\,\text{MPG}} = 2.40\,\text{gallons/day}"}
+                {"\\text{Fuel Consumed} = \\frac{60.0\\,\\text{miles}}{25.0\\,\\text{MPG}} = 2.40\\,\\text{gallons/day}"}
               </Formula>
               Daily fuel expense = 2.40 gallons * $3.75/gal = $9.00 per day.
             </li>
@@ -179,7 +179,7 @@ export default function CommuteCostCalculatorPage() {
             <li>
               <strong>Mechanical Wear & Tire Depreciation:</strong> Applying the IRS baseline vehicle wear-and-tear benchmark factor of $0.15 per mile:
               <Formula>
-                {"\text{Daily Wear Burden} = 60.0\,\text{miles} \times \$0.15/\text{mile} = \$9.00/\text{day}"}
+                {"\\text{Daily Wear Burden} = 60.0\\,\\text{miles} \\times \\$0.15/\\text{mile} = \\$9.00/\\text{day}"}
               </Formula>
             </li>
             <li>
@@ -188,7 +188,7 @@ export default function CommuteCostCalculatorPage() {
             <li>
               <strong>Annualized Working Outlay (250 Days):</strong>
               <Formula>
-                {"C_{\text{annual}} = \$21.50 \times 250\,\text{work days} = \$5{,}375\,\text{per year} \quad (\$447.92/\text{month})"}
+                {"C_{\\text{annual}} = \\$21.50 \\times 250\\,\\text{work days} = \\$5{,}375\\,\\text{per year} \\quad (\\$447.92/\\text{month})"}
               </Formula>
               The employee travels 15,000 miles per year solely in commuting transit.
             </li>

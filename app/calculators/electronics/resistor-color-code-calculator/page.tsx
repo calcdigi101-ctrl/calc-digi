@@ -99,15 +99,15 @@ export default function ResistorColorCodeCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For standard four-band axial resistors, the nominal electrical resistance (R_nom) and tolerance range are computed using the first two significant digits (d_1, d_2) and multiplier index (m):
           </p>
-          <Formula>{"R_{nom} = (d_1 \times 10 + d_2) \times 10^m"}</Formula>
+          <Formula>{"R_{nom} = (d_1 \\times 10 + d_2) \\times 10^m"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For five-band and six-band high-precision resistors, three significant digits (d_1, d_2, d_3) precede the multiplier band:
           </p>
-          <Formula>{"R_{nom} = (d_1 \times 100 + d_2 \times 10 + d_3) \times 10^m \quad \pm Tol\%"}</Formula>
+          <Formula>{"R_{nom} = (d_1 \\times 100 + d_2 \\times 10 + d_3) \\times 10^m \\quad \\pm Tol\\%"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The allowable manufacturing bounds (R_min and R_max) define the guard-band limit:
           </p>
-          <Formula>{"R_{min} = R_{nom} \times \left(1 - \frac{Tol}{100}\right), \quad R_{max} = R_{nom} \times \left(1 + \frac{Tol}{100}\right)"}</Formula>
+          <Formula>{"R_{min} = R_{nom} \\times \\left(1 - \\frac{Tol}{100}\\right), \\quad R_{max} = R_{nom} \\times \\left(1 + \\frac{Tol}{100}\\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For timing pulse generation and filter cutoffs, pair decoded resistance with our <Link href="/calculators/electronics/rc-time-constant-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">rc time constant calculator</Link> and calculate LED dropping resistance using our <Link href="/calculators/electronics/led-resistor-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">led resistor calculator</Link>.
           </p>

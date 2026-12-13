@@ -106,11 +106,11 @@ export default function TireSizeCalculatorPage() {
           </p>
 
           <Formula>
-            {"H_{sidewall} = W \times \left( \frac{AR}{100} \right) \times \frac{1}{25.4} \quad \text{(inches)}"}
+            {"H_{sidewall} = W \\times \\left( \\frac{AR}{100} \\right) \\times \\frac{1}{25.4} \\quad \\text{(inches)}"}
           </Formula>
 
           <Formula>
-            {"D_{tire} = R + \left( 2 \times H_{sidewall} \right) \quad \text{(inches)}"}
+            {"D_{tire} = R + \\left( 2 \\times H_{sidewall} \\right) \\quad \\text{(inches)}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -118,7 +118,7 @@ export default function TireSizeCalculatorPage() {
           </p>
 
           <Formula>
-            {"C_{tire} = \pi \times D_{tire}, \qquad \text{Revolutions Per Mile} = \frac{63,360\text{ inches/mile}}{C_{tire}}"}
+            {"C_{tire} = \\pi \\times D_{tire}, \\qquad \\text{Revolutions Per Mile} = \\frac{63,360\\text{ inches/mile}}{C_{tire}}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -126,7 +126,7 @@ export default function TireSizeCalculatorPage() {
           </p>
 
           <Formula>
-            {"\% \text{ Variance} = \left( \frac{D_{new} - D_{orig}}{D_{orig}} \right) \times 100, \qquad V_{actual} = V_{indicated} \times \left( \frac{D_{new}}{D_{orig}} \right)"}
+            {"\\% \\text{ Variance} = \\left( \\frac{D_{new} - D_{orig}}{D_{orig}} \\right) \\times 100, \\qquad V_{actual} = V_{indicated} \\times \\left( \\frac{D_{new}}{D_{orig}} \\right)"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">

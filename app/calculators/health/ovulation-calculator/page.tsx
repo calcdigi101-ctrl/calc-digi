@@ -50,7 +50,7 @@ export default function OvulationPage() {
       intro="Determine your precise day of ovulation, peak 6-day fertile window, and conception probabilities using evidence-based reproductive endocrinology calibrated to your unique menstrual cycle."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="\text{Ovulation Day} = \text{LMP} + (\text{Cycle Length} - \text{Luteal Phase (14 days)})"
+      mathExpression="\\text{Ovulation Day} = \\text{LMP} + (\\text{Cycle Length} - \\text{Luteal Phase (14 days)})"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

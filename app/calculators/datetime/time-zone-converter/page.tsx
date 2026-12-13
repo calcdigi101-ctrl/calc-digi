@@ -99,15 +99,15 @@ export default function TimeZoneConverterPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Converting a local civil timestamp T_src = (H_src, M_src) in a source timezone with offset O_src to a target timezone with offset O_dst requires converting to Coordinated Universal Time (UTC) as an invariant pivot coordinate:
           </p>
-          <Formula>{"t_{\text{utc}} = \left( (H_{\text{src}} \times 60) + M_{\text{src}} - (O_{\text{src}} \times 60) + 1440 \right) \pmod{1440}"}</Formula>
+          <Formula>{"t_{\\text{utc}} = \\left( (H_{\\text{src}} \\times 60) + M_{\\text{src}} - (O_{\\text{src}} \\times 60) + 1440 \\right) \\pmod{1440}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Once normalized to UTC minutes of the day, the target time in minutes t_dst is computed by applying the target timezone offset O_dst:
           </p>
-          <Formula>{"t_{\text{dst}} = t_{\text{utc}} + (O_{\text{dst}} \times 60) = (H_{\text{src}} \times 60) + M_{\text{src}} + \left( O_{\text{dst}} - O_{\text{src}} \right) \times 60"}</Formula>
+          <Formula>{"t_{\\text{dst}} = t_{\\text{utc}} + (O_{\\text{dst}} \\times 60) = (H_{\\text{src}} \\times 60) + M_{\\text{src}} + \\left( O_{\\text{dst}} - O_{\\text{src}} \\right) \\times 60"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The net day shift Delta Day across midnight or the International Date Line is derived via integer floor division:
           </p>
-          <Formula>{"\Delta \text{Day} = \left\lfloor \frac{(H_{\text{src}} \times 60) + M_{\text{src}} + (O_{\text{dst}} - O_{\text{src}}) \times 60}{1440} \right\rfloor"}</Formula>
+          <Formula>{"\\Delta \\text{Day} = \\left\\lfloor \\frac{(H_{\\text{src}} \\times 60) + M_{\\text{src}} + (O_{\\text{dst}} - O_{\\text{src}}) \\times 60}{1440} \\right\\rfloor"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Where Delta Day = +1 indicates the target time falls on the following calendar day, and Delta Day = −1 indicates the previous calendar day. In software systems, this transformation is managed via the IANA Time Zone Database (tzdb). To examine working schedules across distributed teams, explore our <Link href="/calculators/datetime/workdays-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">workdays calculator</Link> and calculate milestone countdowns in our <Link href="/calculators/datetime/days-until-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">days until calculator</Link>.
           </p>

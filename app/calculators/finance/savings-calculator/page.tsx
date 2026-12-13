@@ -19,7 +19,7 @@ export default function Page() {
       intro="Determine exact timelines and required monthly cash contributions to achieve major financial goals. Project compounding returns across high-yield deposit accounts and automated savings plans."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="PMT = \frac{FV - P(1 + r/n)^{nt}}{\left[ \frac{(1 + r/n)^{nt} - 1}{r/n} \right]}"
+      mathExpression="PMT = \\frac{FV - P(1 + r/n)^{nt}}{\\left[ \\frac{(1 + r/n)^{nt} - 1}{r/n} \\right]}"
       article={
         <>
           <h2>Direct Answer: How to Calculate Required Savings Contributions for Any Financial Goal</h2>
@@ -37,7 +37,7 @@ export default function Page() {
             To compute the exact monthly contribution <em>PMT</em> required to bridge the gap between initial principal <em>P</em> and terminal wealth goal <em>FV</em>:
           </p>
 
-          <Formula>{"PMT = \frac{FV - P \left(1 + \frac{r}{n}\right)^{nt}}{\left[ \frac{\left(1 + \frac{r}{n}\right)^{nt} - 1}{\frac{r}{n}} \right]}"}</Formula>
+          <Formula>{"PMT = \\frac{FV - P \\left(1 + \\frac{r}{n}\\right)^{nt}}{\\left[ \\frac{\\left(1 + \\frac{r}{n}\\right)^{nt} - 1}{\\frac{r}{n}} \\right]}"}</Formula>
           <p>
             Where:
             <br />• <strong>FV</strong> = Future financial savings goal target ($)
@@ -50,7 +50,7 @@ export default function Page() {
           <p>
             If you commit a fixed monthly deposit <em>PMT</em> and wish to solve for the terminal balance <em>FV</em>:
           </p>
-          <Formula>{"FV = P \left(1 + \frac{r}{n}\right)^{nt} + PMT \times \left[ \frac{\left(1 + \frac{r}{n}\right)^{nt} - 1}{\frac{r}{n}} \right]"}</Formula>
+          <Formula>{"FV = P \\left(1 + \\frac{r}{n}\\right)^{nt} + PMT \\times \\left[ \\frac{\\left(1 + \\frac{r}{n}\\right)^{nt} - 1}{\\frac{r}{n}} \\right]"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -59,22 +59,22 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Compute future value of seed principal ($5,000).</strong> At periodic interest <Formula>{"r/n = 0.045 / 12 = 0.00375"}</Formula>:
-              <Formula>{"FV_{\text{seed}} = \$5{,}000 \times (1 + 0.00375)^{60} = \$5{,}000 \times 1.251796 = \$6{,}258.98"}</Formula>
+              <Formula>{"FV_{\\text{seed}} = \\$5{,}000 \\times (1 + 0.00375)^{60} = \\$5{,}000 \\times 1.251796 = \\$6{,}258.98"}</Formula>
             </li>
             <li>
               <strong>Step 2: Determine net remaining savings shortfall.</strong> Subtract seed growth from target:
-              <Formula>{"\text{Target Shortfall} = \$50{,}000 - \$6{,}258.98 = \$43{,}741.02"}</Formula>
+              <Formula>{"\\text{Target Shortfall} = \\$50{,}000 - \\$6{,}258.98 = \\$43{,}741.02"}</Formula>
             </li>
             <li>
               <strong>Step 3: Evaluate ordinary annuity accumulation factor.</strong>
-              <Formula>{"\text{Factor} = \frac{(1 + 0.00375)^{60} - 1}{0.00375} = \frac{0.251796}{0.00375} = 67.1456"}</Formula>
+              <Formula>{"\\text{Factor} = \\frac{(1 + 0.00375)^{60} - 1}{0.00375} = \\frac{0.251796}{0.00375} = 67.1456"}</Formula>
             </li>
             <li>
               <strong>Step 4: Solve for required monthly contribution (PMT).</strong>
-              <Formula>{"PMT = \frac{\$43{,}741.02}{67.1456} = \$651.44 \text{ / month}"}</Formula>
+              <Formula>{"PMT = \\frac{\\$43{,}741.02}{67.1456} = \\$651.44 \\text{ / month}"}</Formula>
             </li>
             <li>
-              <strong>Step 5: Calculate cumulative cash contributions vs interest earned.</strong> Over 60 months, out-of-pocket cash deposits equal <Formula>{"\$5{,}000 + (\$651.44 \times 60) = \$44{,}086.40"}</Formula>. Compound interest earned equals <Formula>{"\$50{,}000.00 - \$44{,}086.40 = \$5{,}913.60"}</Formula>.
+              <strong>Step 5: Calculate cumulative cash contributions vs interest earned.</strong> Over 60 months, out-of-pocket cash deposits equal <Formula>{"\\$5{,}000 + (\\$651.44 \\times 60) = \\$44{,}086.40"}</Formula>. Compound interest earned equals <Formula>{"\\$50{,}000.00 - \\$44{,}086.40 = \\$5{,}913.60"}</Formula>.
             </li>
           </ol>
 

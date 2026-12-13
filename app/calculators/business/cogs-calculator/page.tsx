@@ -97,19 +97,19 @@ export default function CogsCalculatorPage() {
             Under International Accounting Standard 2 (IAS 2) and US GAAP (ASC 330), inventory costs encompass all purchase costs, conversion costs, and other costs incurred in bringing the inventories to their present location and condition. The fundamental periodic inventory formulation is:
           </p>
           <Formula>
-            {"\text{COGS} = \text{Beginning Inventory} + \text{Cost of Goods Manufactured (COGM)} - \text{Ending Inventory}"}
+            {"\\text{COGS} = \\text{Beginning Inventory} + \\text{Cost of Goods Manufactured (COGM)} - \\text{Ending Inventory}"}
           </Formula>
           <p>
             In a manufacturing environment, the Cost of Goods Manufactured represents the sum of Prime Costs (Direct Materials + Direct Labor) and Applied Factory Overhead:
           </p>
           <Formula>
-            {"\text{COGM} = \text{Raw Materials Used} + \text{Direct Labor} + \text{Factory Overhead} + \Delta\text{Work-in-Process (WIP)}"}
+            {"\\text{COGM} = \\text{Raw Materials Used} + \\text{Direct Labor} + \\text{Factory Overhead} + \\Delta\\text{Work-in-Process (WIP)}"}
           </Formula>
           <p>
             Gross profit margin reflects the percentage of revenue remaining after covering all direct manufacturing and merchandise acquisition expenses:
           </p>
           <Formula>
-            {"\text{Gross Profit} = \text{Net Revenue} - \text{COGS}, \quad \text{Gross Margin (\%)} = \left( \frac{\text{Gross Profit}}{\text{Net Revenue}} \right) \times 100\%"}
+            {"\\text{Gross Profit} = \\text{Net Revenue} - \\text{COGS}, \\quad \\text{Gross Margin (\\%)} = \\left( \\frac{\\text{Gross Profit}}{\\text{Net Revenue}} \\right) \\times 100\\%"}
           </Formula>
           <p>
             When financial controllers evaluate production thresholds, they link direct manufacturing outlays to the <Link href="/calculators/business/break-even-calculator">break-even point calculator</Link>, calibrate unit labor expenses with the <Link href="/calculators/business/employee-cost-calculator">employee cost calculator</Link>, and deduct physical stock losses using the <Link href="/calculators/business/shrinkage-calculator">inventory shrinkage calculator</Link>.
@@ -204,7 +204,7 @@ export default function CogsCalculatorPage() {
             Traditional volume-based overhead allocation assigns indirect costs using a single metric (such as direct labor hours or machine run-time). In modern multi-product facilities, this distorts product profitability by over-costing simple high-volume items and under-costing complex low-volume items. Activity-Based Costing (ABC) traces overhead to discrete cost pools:
           </p>
           <Formula>
-            {"\text{Overhead Rate}_j = \frac{\text{Total Cost in Activity Pool}_j}{\text{Total Activity Driver Quantity}_j}"}
+            {"\\text{Overhead Rate}_j = \\frac{\\text{Total Cost in Activity Pool}_j}{\\text{Total Activity Driver Quantity}_j}"}
           </Formula>
           <p>
             By assigning machine setup costs per production batch, engineering change orders per SKU, and quality inspection costs per test cycle, ABC accounting reveals the true landed COGS of individual catalog items. Corporate controllers integrate ABC data with <Link href="/calculators/business/break-even-calculator">break-even models</Link>, project working capital demands via the <Link href="/calculators/business/burn-rate-calculator">startup burn rate calculator</Link>, and model sales discounting strategies through the <Link href="/calculators/business/discount-calculator">commercial discount calculator</Link>.

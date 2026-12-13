@@ -239,7 +239,9 @@ export function CalcPage({
   const siblingCalculators = (() => {
     if (related && related.length >= 3) return related.slice(0, 4);
     const catId = category.href.replace("/pages/", "");
-    const siblings = ALL_CALCULATORS.filter((c) => c.category === catId && c.href !== path);
+    const siblings = ALL_CALCULATORS.filter(
+      (c) => (c.categories ?? [c.category]).includes(catId as typeof c.category) && c.href !== path
+    );
     const fallbackList = siblings.slice(0, 4).map((s) => ({
       href: `https://www.calcdigi.com${s.href}`,
       icon: s.icon,

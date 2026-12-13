@@ -114,19 +114,19 @@ export default function MovingCostCalculatorPage() {
           </p>
 
           <Formula>
-            {"C_{\text{local}} = (\text{Hourly Rate} \times \text{Job Hours}) + \text{Travel Fee} + \text{Materials}"}
+            {"C_{\\text{local}} = (\\text{Hourly Rate} \\times \\text{Job Hours}) + \\text{Travel Fee} + \\text{Materials}"}
           </Formula>
 
           <Formula>
-            {"C_{\text{interstate}} = (\text{Weight in cwt} \times \text{Linehaul Tariff Rate}) + \text{Fuel Surcharge} + \text{Accessorials}"}
+            {"C_{\\text{interstate}} = (\\text{Weight in cwt} \\times \\text{Linehaul Tariff Rate}) + \\text{Fuel Surcharge} + \\text{Accessorials}"}
           </Formula>
 
           <Formula>
-            {"\text{Payload Mass (lbs)} \approx \text{Rooms} \times 1{,}200\,\text{lbs} \approx \text{Cubic Feet} \times 7.0\,\text{lbs/cu ft}"}
+            {"\\text{Payload Mass (lbs)} \\approx \\text{Rooms} \\times 1{,}200\\,\\text{lbs} \\approx \\text{Cubic Feet} \\times 7.0\\,\\text{lbs/cu ft}"}
           </Formula>
 
           <Formula>
-            {"C_{\text{DIY truck}} = \text{Base Rental} + (D \times R_{\text{mileage}}) + \left(\frac{D}{\text{MPG}_{\text{truck}}} \times P_{\text{fuel}}\right) + \text{Insurance}"}
+            {"C_{\\text{DIY truck}} = \\text{Base Rental} + (D \\times R_{\\text{mileage}}) + \\left(\\frac{D}{\\text{MPG}_{\\text{truck}}} \\times P_{\\text{fuel}}\\right) + \\text{Insurance}"}
           </Formula>
 
           <h2>Residential Moving Cost Matrix by Home Size & Distance Tiers</h2>
@@ -174,7 +174,7 @@ export default function MovingCostCalculatorPage() {
               <br />
               Packing Materials: $250.
               <Formula>
-                {"C_{\text{Full-Service}} = \$2{,}976 + \$416.64 + \$1{,}400 + \$250 = \$5{,}042.64"}
+                {"C_{\\text{Full-Service}} = \\$2{,}976 + \\$416.64 + \\$1{,}400 + \\$250 = \\$5{,}042.64"}
               </Formula>
               Crew handles all heavy lifting, disassembly, driving, and unpacking.
             </li>
@@ -185,13 +185,13 @@ export default function MovingCostCalculatorPage() {
               <br />
               Diesel Fuel Expense (26ft truck averages 8.0 MPG):
               <Formula>
-                {"\text{Diesel Fuel} = \frac{600\,\text{miles}}{8.0\,\text{MPG}} = 75.0\,\text{gallons} \times \$4.15/\text{gal} = \$311.25"}
+                {"\\text{Diesel Fuel} = \\frac{600\\,\\text{miles}}{8.0\\,\\text{MPG}} = 75.0\\,\\text{gallons} \\times \\$4.15/\\text{gal} = \\$311.25"}
               </Formula>
               Truck Damage Waiver Insurance: $180. Moving equipment (furniture pads, dollies): $75.
               <br />
               Boxes, Bubble Wrap & Tape: $250.
               <Formula>
-                {"C_{\text{DIY Truck}} = \$1{,}250 + \$311.25 + \$180 + \$75 + \$250 = \$2{,}066.25"}
+                {"C_{\\text{DIY Truck}} = \\$1{,}250 + \\$311.25 + \\$180 + \\$75 + \\$250 = \\$2{,}066.25"}
               </Formula>
             </li>
             <li>

@@ -102,15 +102,15 @@ export default function WindChillCalculatorPage() {
           </p>
 
           <Formula>
-            {"\text{WCI} = 35.74 + 0.6215 \cdot T - 35.75 \cdot (V^{0.16}) + 0.4275 \cdot T \cdot (V^{0.16}) \quad (^\circ\text{F})"}
+            {"\\text{WCI} = 35.74 + 0.6215 \\cdot T - 35.75 \\cdot (V^{0.16}) + 0.4275 \\cdot T \\cdot (V^{0.16}) \\quad (^\\circ\\text{F})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Where <Formula>{"T"}</Formula> is ambient air temperature in degrees Fahrenheit (<Formula>{"T \le 50^\circ\text{F}"}</Formula>) and <Formula>{"V"}</Formula> is wind velocity in miles per hour measured at standard 10-meter (33-foot) anemometer height (<Formula>{"V \ge 3.0\text{ mph}"}</Formula>). In the International System of Units (metric Celsius and km/h), the standardized formula is:
+            Where <Formula>{"T"}</Formula> is ambient air temperature in degrees Fahrenheit (<Formula>{"T \\le 50^\\circ\\text{F}"}</Formula>) and <Formula>{"V"}</Formula> is wind velocity in miles per hour measured at standard 10-meter (33-foot) anemometer height (<Formula>{"V \\ge 3.0\\text{ mph}"}</Formula>). In the International System of Units (metric Celsius and km/h), the standardized formula is:
           </p>
 
           <Formula>
-            {"\text{WCI}_{\text{metric}} = 13.12 + 0.6215 \cdot T_C - 11.37 \cdot (V_{kmh}^{0.16}) + 0.3965 \cdot T_C \cdot (V_{kmh}^{0.16}) \quad (^\circ\text{C})"}
+            {"\\text{WCI}_{\\text{metric}} = 13.12 + 0.6215 \\cdot T_C - 11.37 \\cdot (V_{kmh}^{0.16}) + 0.3965 \\cdot T_C \\cdot (V_{kmh}^{0.16}) \\quad (^\\circ\\text{C})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -118,7 +118,7 @@ export default function WindChillCalculatorPage() {
           </p>
 
           <Formula>
-            {"Q_{conv} = h_c \cdot (T_{skin} - T_{ambient}) = \left( 10.45 + 10\sqrt{V_{m/s}} - V_{m/s} \right) \times (33.0 - T_C) \quad (\text{W/m}^2)"}
+            {"Q_{conv} = h_c \\cdot (T_{skin} - T_{ambient}) = \\left( 10.45 + 10\\sqrt{V_{m/s}} - V_{m/s} \\right) \\times (33.0 - T_C) \\quad (\\text{W/m}^2)"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -188,7 +188,7 @@ export default function WindChillCalculatorPage() {
             Aerodynamic Boundary Layer Stripping & Facial Tissue Heat Dissipation
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-6">
-            At a microscopic fluid dynamics level, heat transfer from human skin into passing air is governed by the Nusselt number (<Formula>{'\text{Nu}'}</Formula>) and Reynolds number (<Formula>{'\text{Re}'}</Formula>) of turbulent boundary layer flow across a cylindrical bluff body. In calm air, stagnant air molecules form a laminar thermal boundary layer approximately 3 to 5 millimeters thick that acts as an invisible insulating jacket. Aerodynamic wind creates turbulent vortices that erode this boundary layer down to less than 0.2 millimeters, increasing the convective heat transfer coefficient (<Formula>{'h_c'}</Formula>) by over 400%. Living dermal cells rapidly lose caloric energy to the passing airstream, causing capillary vasoconstriction, tissue cooling, and ice crystal nucleation inside cellular cytoplasm within minutes. Covering all exposed facial skin with a windproof neoprene or fleece balaclava eliminates direct convective boundary layer stripping, restoring skin safety buffers.
+            At a microscopic fluid dynamics level, heat transfer from human skin into passing air is governed by the Nusselt number (<Formula>{'\\text{Nu}'}</Formula>) and Reynolds number (<Formula>{'\\text{Re}'}</Formula>) of turbulent boundary layer flow across a cylindrical bluff body. In calm air, stagnant air molecules form a laminar thermal boundary layer approximately 3 to 5 millimeters thick that acts as an invisible insulating jacket. Aerodynamic wind creates turbulent vortices that erode this boundary layer down to less than 0.2 millimeters, increasing the convective heat transfer coefficient (<Formula>{'h_c'}</Formula>) by over 400%. Living dermal cells rapidly lose caloric energy to the passing airstream, causing capillary vasoconstriction, tissue cooling, and ice crystal nucleation inside cellular cytoplasm within minutes. Covering all exposed facial skin with a windproof neoprene or fleece balaclava eliminates direct convective boundary layer stripping, restoring skin safety buffers.
           </p>
         
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

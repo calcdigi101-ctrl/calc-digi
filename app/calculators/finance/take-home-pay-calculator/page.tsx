@@ -19,7 +19,7 @@ export default function Page() {
       intro="Determine your actual net take-home paycheck. Model pre-tax health insurance, 401(k) retirement contributions, federal income tax brackets, FICA taxes, and state withholding rates."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Net Pay} = \text{Gross Pay} - \text{Pre-Tax Deductions} - \text{Fed Tax} - \text{FICA} - \text{State Tax}"
+      mathExpression="\\text{Net Pay} = \\text{Gross Pay} - \\text{Pre-Tax Deductions} - \\text{Fed Tax} - \\text{FICA} - \\text{State Tax}"
       article={
         <>
           <h2>Direct Answer: Deconstructing Your Net Take-Home Paycheck</h2>
@@ -37,10 +37,10 @@ export default function Page() {
             The mathematical sequence for computing net periodic take-home pay is defined by:
           </p>
 
-          <Formula>{"\text{Gross Periodic Pay } (G) = \frac{\text{Annual Gross Salary}}{N_{\text{periods}}}"}</Formula>
-          <Formula>{"\text{Adjusted FICA Base} = G - \text{Section 125 Pre-Tax Health/Dental/FSA}"}</Formula>
-          <Formula>{"\text{Adjusted Federal Tax Base} = \text{Adjusted FICA Base} - \text{Pre-Tax 401(k) / Traditional Deferrals}"}</Formula>
-          <Formula>{"\text{Net Take-Home Pay} = G - D_{\text{pre-tax}} - T_{\text{fed}} - T_{\text{fica}} - T_{\text{state}} - D_{\text{post-tax}}"}</Formula>
+          <Formula>{"\\text{Gross Periodic Pay } (G) = \\frac{\\text{Annual Gross Salary}}{N_{\\text{periods}}}"}</Formula>
+          <Formula>{"\\text{Adjusted FICA Base} = G - \\text{Section 125 Pre-Tax Health/Dental/FSA}"}</Formula>
+          <Formula>{"\\text{Adjusted Federal Tax Base} = \\text{Adjusted FICA Base} - \\text{Pre-Tax 401(k) / Traditional Deferrals}"}</Formula>
+          <Formula>{"\\text{Net Take-Home Pay} = G - D_{\\text{pre-tax}} - T_{\\text{fed}} - T_{\\text{fica}} - T_{\\text{state}} - D_{\\text{post-tax}}"}</Formula>
           <p>
             Where:
             <br />• <strong>T_fica</strong> = Mandatory FICA taxes: 6.2% Social Security (capped at $168,600 wage base in 2024) + 1.45% Medicare (uncapped)
@@ -56,23 +56,23 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Compute Gross Bi-Weekly Pay (G).</strong>
-              <Formula>{"G = \frac{\$80{,}000}{26} = \$3{,}076.92 \text{ per bi-weekly paycheck}"}</Formula>
+              <Formula>{"G = \\frac{\\$80{,}000}{26} = \\$3{,}076.92 \\text{ per bi-weekly paycheck}"}</Formula>
             </li>
             <li>
-              <strong>Step 2: Subtract Pre-Tax Deductions.</strong> Pre-tax medical is $100.00. 401(k) at 5% is <Formula>{"\$3{,}076.92 \times 0.05 = \$153.85"}</Formula>. Total pre-tax deductions equal:
-              <Formula>{"D_{\text{pre-tax}} = \$100.00 + \$153.85 = \$253.85"}</Formula>
+              <strong>Step 2: Subtract Pre-Tax Deductions.</strong> Pre-tax medical is $100.00. 401(k) at 5% is <Formula>{"\\$3{,}076.92 \\times 0.05 = \\$153.85"}</Formula>. Total pre-tax deductions equal:
+              <Formula>{"D_{\\text{pre-tax}} = \\$100.00 + \\$153.85 = \\$253.85"}</Formula>
             </li>
             <li>
-              <strong>Step 3: Calculate FICA Payroll Taxes.</strong> FICA applies to gross minus Section 125 medical: <Formula>{"(\$3{,}076.92 - \$100.00) = \$2{,}976.92"}</Formula>.
-              <Formula>{"T_{\text{fica}} = \$2{,}976.92 \times 0.0765 = \$227.73 \text{ (\$184.57 Social Security + \$43.16 Medicare)}"}</Formula>
+              <strong>Step 3: Calculate FICA Payroll Taxes.</strong> FICA applies to gross minus Section 125 medical: <Formula>{"(\\$3{,}076.92 - \\$100.00) = \\$2{,}976.92"}</Formula>.
+              <Formula>{"T_{\\text{fica}} = \\$2{,}976.92 \\times 0.0765 = \\$227.73 \\text{ (\\$184.57 Social Security + \\$43.16 Medicare)}"}</Formula>
             </li>
             <li>
-              <strong>Step 4: Compute Federal Income Tax Withholding.</strong> Annual taxable federal base equals <Formula>{"\$80{,}000 - \$2{,}600 - \$4{,}000 - \$14{,}600 = \$58{,}800"}</Formula>. Annual federal tax equals $7,989. Divide by 26:
-              <Formula>{"T_{\text{fed}} = \frac{\$7{,}989}{26} = \$307.27 \text{ federal tax per paycheck}"}</Formula>
+              <strong>Step 4: Compute Federal Income Tax Withholding.</strong> Annual taxable federal base equals <Formula>{"\\$80{,}000 - \\$2{,}600 - \\$4{,}000 - \\$14{,}600 = \\$58{,}800"}</Formula>. Annual federal tax equals $7,989. Divide by 26:
+              <Formula>{"T_{\\text{fed}} = \\frac{\\$7{,}989}{26} = \\$307.27 \\text{ federal tax per paycheck}"}</Formula>
             </li>
             <li>
-              <strong>Step 5: Compute State Tax and Net Take-Home Pay.</strong> State tax at 5% effective equals roughly <Formula>{"\$128.50"}</Formula>. Total paycheck withholdings equal <Formula>{"\$253.85 + \$227.73 + \$307.27 + \$128.50 = \$917.35"}</Formula>. Net take-home pay is:
-              <Formula>{"\text{Net Take-Home Pay} = \$3{,}076.92 - \$917.35 = \$2{,}159.57 \text{ per bi-weekly paycheck (\$56,148.82 / year)}"}</Formula>
+              <strong>Step 5: Compute State Tax and Net Take-Home Pay.</strong> State tax at 5% effective equals roughly <Formula>{"\\$128.50"}</Formula>. Total paycheck withholdings equal <Formula>{"\\$253.85 + \\$227.73 + \\$307.27 + \\$128.50 = \\$917.35"}</Formula>. Net take-home pay is:
+              <Formula>{"\\text{Net Take-Home Pay} = \\$3{,}076.92 - \\$917.35 = \\$2{,}159.57 \\text{ per bi-weekly paycheck (\\$56,148.82 / year)}"}</Formula>
             </li>
           </ol>
 

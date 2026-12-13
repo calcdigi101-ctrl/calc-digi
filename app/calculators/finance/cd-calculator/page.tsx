@@ -19,7 +19,7 @@ export default function Page() {
       intro="Calculate exact maturity payouts, earned compound interest, and effective APY on Certificates of Deposit. Model multi-year CD laddering strategies and early withdrawal penalty costs."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="A = P\left(1 + \frac{r}{n}\right)^{nt}, \quad \text{Penalty} = P \times \frac{r}{365} \times \text{Penalty Days}"
+      mathExpression="A = P\\left(1 + \\frac{r}{n}\\right)^{nt}, \\quad \\text{Penalty} = P \\times \\frac{r}{365} \\times \\text{Penalty Days}"
       article={
         <>
           <h2>Direct Answer: How Certificate of Deposit (CD) Interest and Maturity Work</h2>
@@ -37,7 +37,7 @@ export default function Page() {
             The future maturity value <em>A</em> of a Certificate of Deposit with initial deposit principal <em>P</em>, nominal contract interest rate <em>r</em>, compounding frequency <em>n</em>, and term duration in years <em>t</em> is:
           </p>
 
-          <Formula>{"A = P \left(1 + \frac{r}{n}\right)^{nt}"}</Formula>
+          <Formula>{"A = P \\left(1 + \\frac{r}{n}\\right)^{nt}"}</Formula>
           <p>
             Where:
             <br />• <strong>A</strong> = Total guaranteed maturity balance ($)
@@ -49,7 +49,7 @@ export default function Page() {
           <p>
             If cash is withdrawn prior to scheduled contract maturity, banks assess an <strong>Early Withdrawal Penalty (EWP)</strong> calculated in days of simple interest:
           </p>
-          <Formula>{"\text{Early Withdrawal Penalty } (EWP) = P \times \left( \frac{r}{365} \right) \times \text{Penalty Days}"}</Formula>
+          <Formula>{"\\text{Early Withdrawal Penalty } (EWP) = P \\times \\left( \\frac{r}{365} \\right) \\times \\text{Penalty Days}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -58,7 +58,7 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Compute daily periodic compounding rate.</strong>
-              <Formula>{"\frac{r}{n} = \frac{0.0464}{365} = 0.000127123"}</Formula>
+              <Formula>{"\\frac{r}{n} = \\frac{0.0464}{365} = 0.000127123"}</Formula>
             </li>
             <li>
               <strong>Step 2: Calculate compound growth multiplier over 3 years (1,095 days).</strong>
@@ -66,17 +66,17 @@ export default function Page() {
             </li>
             <li>
               <strong>Step 3: Solve for full maturity balance (A).</strong>
-              <Formula>{"A = \$25{,}000 \times 1.149364 = \$28{,}734.10"}</Formula>
-              Total guaranteed interest earned equals <Formula>{"\$28{,}734.10 - \$25{,}000.00 = \$3{,}734.10"}</Formula>.
+              <Formula>{"A = \\$25{,}000 \\times 1.149364 = \\$28{,}734.10"}</Formula>
+              Total guaranteed interest earned equals <Formula>{"\\$28{,}734.10 - \\$25{,}000.00 = \\$3{,}734.10"}</Formula>.
             </li>
             <li>
               <strong>Step 4: Model Early Withdrawal at Month 18.</strong> If the depositor liquidates the CD after 18 months (548 days), accrued interest before penalty equals:
-              <Formula>{"A_{\text{18mo}} = \$25{,}000 \times (1 + 0.000127123)^{548} = \$26{,}795.50 \quad (\text{Accrued Interest} = \$1{,}795.50)"}</Formula>
+              <Formula>{"A_{\\text{18mo}} = \\$25{,}000 \\times (1 + 0.000127123)^{548} = \\$26{,}795.50 \\quad (\\text{Accrued Interest} = \\$1{,}795.50)"}</Formula>
             </li>
             <li>
               <strong>Step 5: Compute 180-Day Penalty Deduction.</strong>
-              <Formula>{"\text{EWP} = \$25{,}000 \times \left( \frac{0.0464}{365} \right) \times 180 = \$25{,}000 \times 0.000127123 \times 180 = \$572.05"}</Formula>
-              Net payout disbursed to investor equals <Formula>{"\$26{,}795.50 - \$572.05 = \$26{,}223.45"}</Formula>. Net interest retained equals <Formula>{"\$1{,}223.45"}</Formula> (an effective realized APY of 3.24%).
+              <Formula>{"\\text{EWP} = \\$25{,}000 \\times \\left( \\frac{0.0464}{365} \\right) \\times 180 = \\$25{,}000 \\times 0.000127123 \\times 180 = \\$572.05"}</Formula>
+              Net payout disbursed to investor equals <Formula>{"\\$26{,}795.50 - \\$572.05 = \\$26{,}223.45"}</Formula>. Net interest retained equals <Formula>{"\\$1{,}223.45"}</Formula> (an effective realized APY of 3.24%).
             </li>
           </ol>
 

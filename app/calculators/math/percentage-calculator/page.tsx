@@ -120,7 +120,7 @@ export default function Page() {
       description={DESCRIPTION}
       category={{ href: "/pages/math", label: "Math" }}
       appCategory="EducationalApplication"
-      mathExpression="P = (X / Y) \times 100"
+      mathExpression="P = (X / Y) \\times 100"
       mathSolver={{
         name: "Percentage Calculator",
         assesses: ["Percentages", "Percentage Calculations", "Percentage Change"],

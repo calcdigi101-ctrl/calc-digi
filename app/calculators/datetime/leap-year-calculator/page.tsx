@@ -99,19 +99,19 @@ export default function LeapYearCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             To eliminate the Julian calendar&apos;s 11-minute annual drift, Pope Gregory XIII and Jesuit astronomer Christopher Clavius established the three-tier Gregorian divisibility rule in 1582. A year Y is a leap year if and only if the following Boolean condition evaluates to true:
           </p>
-          <Formula>{"\text{IsLeapYear}(Y) = \left( (Y \pmod 4 = 0) \land (Y \pmod{100} \neq 0) \right) \lor (Y \pmod{400} = 0)"}</Formula>
+          <Formula>{"\\text{IsLeapYear}(Y) = \\left( (Y \\pmod 4 = 0) \\land (Y \\pmod{100} \\neq 0) \\right) \\lor (Y \\pmod{400} = 0)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In any 400-year Gregorian cycle, the number of leap years N_leap is calculated as:
           </p>
-          <Formula>{"N_{\text{leap}} = \left\lfloor \frac{400}{4} \right\rfloor - \left\lfloor \frac{400}{100} \right\rfloor + \left\lfloor \frac{400}{400} \right\rfloor = 100 - 4 + 1 = 97 \text{ leap years}"}</Formula>
+          <Formula>{"N_{\\text{leap}} = \\left\\lfloor \\frac{400}{4} \\right\\rfloor - \\left\\lfloor \\frac{400}{100} \\right\\rfloor + \\left\\lfloor \\frac{400}{400} \\right\\rfloor = 100 - 4 + 1 = 97 \\text{ leap years}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The average Gregorian year length L_greg is therefore:
           </p>
-          <Formula>{"L_{\text{greg}} = 365 + \frac{97}{400} = 365 + 0.2425 = 365.24250 \text{ days}"}</Formula>
+          <Formula>{"L_{\\text{greg}} = 365 + \\frac{97}{400} = 365 + 0.2425 = 365.24250 \\text{ days}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Comparing L_greg (365.24250 days) with the true tropical year L_trop (365.24219 days) yields an error Delta L:
           </p>
-          <Formula>{"\Delta L = 365.24250 - 365.24219 = +0.00031 \text{ days/year} \approx 26.8 \text{ seconds/year}"}</Formula>
+          <Formula>{"\\Delta L = 365.24250 - 365.24219 = +0.00031 \\text{ days/year} \\approx 26.8 \\text{ seconds/year}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             At 0.00031 days per year, the Gregorian calendar will accumulate only 1 full day of error every 3,226 years (around the year 4808 CE). To compare interval durations across historical periods, explore our <Link href="/calculators/datetime/date-difference-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">date difference calculator</Link> and calculate precise epoch timestamps in our <Link href="/calculators/datetime/unix-timestamp-converter" className="text-emerald-600 dark:text-emerald-400 font-medium underline">UNIX timestamp converter</Link>.
           </p>

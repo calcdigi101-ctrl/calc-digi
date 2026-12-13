@@ -99,15 +99,15 @@ export default function BirthdayCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Assuming an equiprobable distribution of birthdays across d = 365 days, the first person can have any birthday. The second person must avoid the first person&apos;s birthday (probability 364/365). The third person must avoid both preceding birthdays (probability 363/365). Continuing recursively for n individuals:
           </p>
-          <Formula>{"\bar{P}(n) = 1 \times \left(1 - \frac{1}{365}\right) \times \left(1 - \frac{2}{365}\right) \times \cdots \times \left(1 - \frac{n-1}{365}\right) = \frac{365!}{365^n (365 - n)!}"}</Formula>
+          <Formula>{"\\bar{P}(n) = 1 \\times \\left(1 - \\frac{1}{365}\\right) \\times \\left(1 - \\frac{2}{365}\\right) \\times \\cdots \\times \\left(1 - \\frac{n-1}{365}\\right) = \\frac{365!}{365^n (365 - n)!}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The probability P(n) of at least one shared birthday is the logical complement:
           </p>
-          <Formula>{"P(n) = 1 - \bar{P}(n) = 1 - \prod_{k=1}^{n-1} \left(1 - \frac{k}{365}\right)"}</Formula>
+          <Formula>{"P(n) = 1 - \\bar{P}(n) = 1 - \\prod_{k=1}^{n-1} \\left(1 - \\frac{k}{365}\\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Applying Taylor series expansion 1 - x approx e^(-x) for small x = k / 365 provides an asymptotic closed-form approximation:
           </p>
-          <Formula>{"P(n) \approx 1 - \exp\left( -\sum_{k=1}^{n-1} \frac{k}{365} \right) = 1 - \exp\left( -\frac{n(n-1)}{2 \times 365} \right)"}</Formula>
+          <Formula>{"P(n) \\approx 1 - \\exp\\left( -\\sum_{k=1}^{n-1} \\frac{k}{365} \\right) = 1 - \\exp\\left( -\\frac{n(n-1)}{2 \\times 365} \\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Setting P(n) = 0.50 yields n(n-1) approx 2 x 365 x ln(2) approx 505.99, solving to n approx 22.999 (exactly 23 people). In cryptographic security, this mathematical foundation underpins hash collision resistance (birthday attacks on SHA-256 and MD5 digital signatures). To verify statistical odds in percentages, cross-reference our <Link href="/calculators/math/percentage-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage calculator</Link> and calculate event ratios with our <Link href="/calculators/math/ratio-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ratio calculator</Link>.
           </p>

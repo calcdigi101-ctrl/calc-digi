@@ -19,7 +19,7 @@ export default function Page() {
       intro="Simulate long-term investment portfolio accumulation. Model starting capital, periodic contributions, expected asset class returns, expense ratio drag, and inflation-adjusted real wealth."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="FV = PV(1 + R)^t + PMT \times \left[ \frac{(1 + R)^t - 1}{R} \right]"
+      mathExpression="FV = PV(1 + R)^t + PMT \\times \\left[ \\frac{(1 + R)^t - 1}{R} \\right]"
       article={
         <>
           <h2>Direct Answer: How Investment Portfolio Growth Compounding Works</h2>
@@ -37,25 +37,25 @@ export default function Page() {
             The future value <em>FV</em> of an investment portfolio combining starting capital <em>PV</em> and recurring contributions <em>PMT</em> is determined by the net annualized rate of return <em>R</em>:
           </p>
 
-          <Formula>{"FV = PV \times (1 + R)^t + PMT \times 12 \times \left[ \frac{(1 + R)^t - 1}{R} \right]"}</Formula>
+          <Formula>{"FV = PV \\times (1 + R)^t + PMT \\times 12 \\times \\left[ \\frac{(1 + R)^t - 1}{R} \\right]"}</Formula>
           <p>
             Where:
             <br />• <strong>FV</strong> = Future accumulated investment portfolio balance ($)
             <br />• <strong>PV</strong> = Present initial capital investment ($)
-            <br />• <strong>R</strong> = Net effective annual rate of return, calculated as: <Formula>{"R = R_{\text{gross}} - E_{\text{fees}}"}</Formula>
+            <br />• <strong>R</strong> = Net effective annual rate of return, calculated as: <Formula>{"R = R_{\\text{gross}} - E_{\\text{fees}}"}</Formula>
             <br />• <strong>R_gross</strong> = Gross annual nominal return of underlying assets (e.g. 0.09 for 9.0%)
             <br />• <strong>E_fees</strong> = Total annual fund expense ratio and advisory fees (e.g. 0.0075 for 0.75%)
             <br />• <strong>t</strong> = Investment duration horizon in calendar years
-            <br />• <strong>PMT</strong> = Monthly cash contribution ($), annualized as <Formula>{"PMT \times 12"}</Formula>
+            <br />• <strong>PMT</strong> = Monthly cash contribution ($), annualized as <Formula>{"PMT \\times 12"}</Formula>
           </p>
           <p>
-            To evaluate inflation-adjusted purchasing power, calculate real return <Formula>{"R_{\text{real}}"}</Formula> via the Fisher relationship:
+            To evaluate inflation-adjusted purchasing power, calculate real return <Formula>{"R_{\\text{real}}"}</Formula> via the Fisher relationship:
           </p>
-          <Formula>{"R_{\text{real}} = \frac{1 + R}{1 + i_{\text{inflation}}} - 1"}</Formula>
+          <Formula>{"R_{\\text{real}} = \\frac{1 + R}{1 + i_{\\text{inflation}}} - 1"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
-            Consider an investor starting with <strong>$25,000 initial portfolio capital</strong> who contributes <strong>$500 per month</strong> ($6,000 annually) over a <strong>25-year timeline</strong> in a diversified stock index fund producing a <strong>9.00% gross nominal return</strong> with a <strong>0.10% low-cost ETF expense ratio</strong> (<Formula>{"R = 0.090 - 0.001 = 0.089 \text{ (8.90\%)}, t = 25"}</Formula>):
+            Consider an investor starting with <strong>$25,000 initial portfolio capital</strong> who contributes <strong>$500 per month</strong> ($6,000 annually) over a <strong>25-year timeline</strong> in a diversified stock index fund producing a <strong>9.00% gross nominal return</strong> with a <strong>0.10% low-cost ETF expense ratio</strong> (<Formula>{"R = 0.090 - 0.001 = 0.089 \\text{ (8.90\\%)}, t = 25"}</Formula>):
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
@@ -64,19 +64,19 @@ export default function Page() {
             </li>
             <li>
               <strong>Step 2: Calculate future value of starting principal ($25,000).</strong>
-              <Formula>{"FV_{\text{principal}} = \$25{,}000 \times 8.35824 = \$208{,}956.00"}</Formula>
+              <Formula>{"FV_{\\text{principal}} = \\$25{,}000 \\times 8.35824 = \\$208{,}956.00"}</Formula>
             </li>
             <li>
               <strong>Step 3: Calculate future value of recurring monthly contributions.</strong>
-              <Formula>{"\text{Annuity Factor} = \frac{8.35824 - 1}{0.089} = \frac{7.35824}{0.089} = 82.67685"}</Formula>
-              <Formula>{"FV_{\text{contributions}} = \$6{,}000 \times 82.67685 = \$496{,}061.10"}</Formula>
+              <Formula>{"\\text{Annuity Factor} = \\frac{8.35824 - 1}{0.089} = \\frac{7.35824}{0.089} = 82.67685"}</Formula>
+              <Formula>{"FV_{\\text{contributions}} = \\$6{,}000 \\times 82.67685 = \\$496{,}061.10"}</Formula>
             </li>
             <li>
               <strong>Step 4: Sum components to establish total terminal portfolio.</strong>
-              <Formula>{"FV = \$208{,}956.00 + \$496{,}061.10 = \$705{,}017.10"}</Formula>
+              <Formula>{"FV = \\$208{,}956.00 + \\$496{,}061.10 = \\$705{,}017.10"}</Formula>
             </li>
             <li>
-              <strong>Step 5: Contrast out-of-pocket cash vs compound market gains.</strong> Total out-of-pocket capital deposited equals <Formula>{"\$25{,}000 + (\$6{,}000 \times 25) = \$175{,}000.00"}</Formula>. Net investment compound growth equals <Formula>{"\$705{,}017.10 - \$175{,}000.00 = \$530{,}017.10"}</Formula> (representing 75.2% of terminal wealth).
+              <strong>Step 5: Contrast out-of-pocket cash vs compound market gains.</strong> Total out-of-pocket capital deposited equals <Formula>{"\\$25{,}000 + (\\$6{,}000 \\times 25) = \\$175{,}000.00"}</Formula>. Net investment compound growth equals <Formula>{"\\$705{,}017.10 - \\$175{,}000.00 = \\$530{,}017.10"}</Formula> (representing 75.2% of terminal wealth).
             </li>
           </ol>
 

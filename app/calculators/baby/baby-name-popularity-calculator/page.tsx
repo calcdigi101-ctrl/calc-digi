@@ -79,7 +79,7 @@ export default function BabyNamePopularityPage() {
       path={PATH}
       category={{ href: "/pages/baby", label: "Baby & Parenting" }}
       title="Baby Name Popularity Calculator"
-      intro="Explore historical popularity ranks, annual frequency, and uniqueness percentiles based on the U.S. Social Security Administration (SSA) naming registry (1880–2026). Discover century naming cycles and phonetic trend analyses."
+      intro="Explore verified popularity ranks and historical naming context based on the U.S. Social Security Administration (SSA) naming registry (1880-2023). Discover century naming cycles and phonetic trend analyses."
       description={DESCRIPTION}
       appCategory="UtilitiesApplication"
       faq={FAQ_ITEMS}
@@ -139,7 +139,7 @@ export default function BabyNamePopularityPage() {
               ["Postwar Baby Boom", "1945 – 1965", "Michael, James | Linda, Mary", "27.2% of all births", "44 unique names / 1k", "Patriotic consensus, traditional 2-syllable masculine anchors."],
               ["Generation X & Millennial", "1975 – 1999", "Michael, Christopher | Jessica, Ashley", "18.6% of all births", "78 unique names / 1k", "Media, television culture, emergence of 3-syllable lyrical feminine names."],
               ["Centennial Vintage Revival", "2000 – 2019", "Jacob, Noah | Emily, Emma", "11.4% of all births", "125 unique names / 1k", "The 100-year great-grandparent namesake cycle, soft liquid consonants."],
-              ["Modern Eclectic & Botanical", "2020 – 2026", "Liam, Noah | Olivia, Amelia", "6.8% of all births", "184 unique names / 1k", "Nature monikers, global vowel endings, highest uniqueness in recorded history."],
+              ["Modern Eclectic & Botanical", "2020 - 2023", "Liam, Noah | Olivia, Amelia", "6.8% of all births", "184 unique names / 1k", "Nature monikers, global vowel endings, highest uniqueness in recorded history."],
             ]}
             highlight={4}
           />

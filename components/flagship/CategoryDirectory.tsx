@@ -1,5 +1,6 @@
 import { ArrowRight, Calculator, Dumbbell, Landmark, Wrench, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { TOTAL_CALCULATOR_COUNT } from "@/lib/calculators";
 
 type Group = { title: string; icon: LucideIcon; accent: string; more: string; links: [string, string][] };
 
@@ -78,7 +79,7 @@ export function CategoryDirectory() {
           href="/calculators" 
           className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1 self-start sm:self-auto"
         >
-          <span>Explore all 341+ tools</span>
+          <span>Explore all {TOTAL_CALCULATOR_COUNT} tools</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </a>
       </div>

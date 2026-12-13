@@ -114,19 +114,19 @@ export default function FlightTimeCalculatorPage() {
           </p>
 
           <Formula>
-            {"\vec{v}_{\text{ground}} = \vec{v}_{\text{air}} + \vec{w}_{\text{wind}}"}
+            {"\\vec{v}_{\\text{ground}} = \\vec{v}_{\\text{air}} + \\vec{w}_{\\text{wind}}"}
           </Formula>
 
           <Formula>
-            {"T_{\text{airborne}} = \frac{D_{\text{Great Circle}}}{\text{TAS} + v_{\text{wind component}}}"}
+            {"T_{\\text{airborne}} = \\frac{D_{\\text{Great Circle}}}{\\text{TAS} + v_{\\text{wind component}}}"}
           </Formula>
 
           <Formula>
-            {"T_{\text{block}} = T_{\text{airborne}} + \Delta t_{\text{taxi-out}} + \Delta t_{\text{taxi-in}} + \Delta t_{\text{approach buffer}}"}
+            {"T_{\\text{block}} = T_{\\text{airborne}} + \\Delta t_{\\text{taxi-out}} + \\Delta t_{\\text{taxi-in}} + \\Delta t_{\\text{approach buffer}}"}
           </Formula>
 
           <Formula>
-            {"\text{Mach Number } (M) = \frac{\text{TAS}}{a(T)} = \frac{\text{TAS}}{\sqrt{\gamma \cdot R \cdot T_{\text{ambient}}}}"}
+            {"\\text{Mach Number } (M) = \\frac{\\text{TAS}}{a(T)} = \\frac{\\text{TAS}}{\\sqrt{\\gamma \\cdot R \\cdot T_{\\text{ambient}}}}"}
           </Formula>
 
           <h2>Commercial Aircraft Cruising Speed & Fuel Burn Reference Matrix</h2>
@@ -171,28 +171,28 @@ export default function FlightTimeCalculatorPage() {
             <li>
               <strong>Westbound Polar Jet Stream Headwind:</strong> Due to prevailing eastward atmospheric circulation, the flight encounters an average headwind vector of -55 knots:
               <Formula>
-                {"v_{\text{ground, westbound}} = 450\,\text{kts} - 55\,\text{kts} = 395\,\text{knots (454.5 mph)}"}
+                {"v_{\\text{ground, westbound}} = 450\\,\\text{kts} - 55\\,\\text{kts} = 395\\,\\text{knots (454.5 mph)}"}
               </Formula>
             </li>
             <li>
               <strong>Westbound Airborne Duration:</strong>
               <Formula>
-                {"T_{\text{airborne}} = \frac{2{,}146\,\text{NM}}{395\,\text{knots}} = 5.433\,\text{hours} = 5\,\text{hours } 26\,\text{minutes}"}
+                {"T_{\\text{airborne}} = \\frac{2{,}146\\,\\text{NM}}{395\\,\\text{knots}} = 5.433\\,\\text{hours} = 5\\,\\text{hours } 26\\,\\text{minutes}"}
               </Formula>
             </li>
             <li>
               <strong>Airport Taxiway & Gate Block Buffer:</strong> JFK departure taxi-out queue (25 min) plus LAX arrival taxi-in and runway clearance (15 min) adds 40 minutes:
               <Formula>
-                {"T_{\text{block, westbound}} = 5\,\text{h } 26\,\text{m} + 40\,\text{m} = 6\,\text{hours } 06\,\text{minutes}"}
+                {"T_{\\text{block, westbound}} = 5\\,\\text{h } 26\\,\\text{m} + 40\\,\\text{m} = 6\\,\\text{hours } 06\\,\\text{minutes}"}
               </Formula>
             </li>
             <li>
               <strong>Eastbound Return Flight Comparison:</strong> On the return LAX-JFK leg, the aircraft captures the +55 knot tailwind:
               <Formula>
-                {"v_{\text{ground, eastbound}} = 450 + 55 = 505\,\text{knots (581 mph)}"}
+                {"v_{\\text{ground, eastbound}} = 450 + 55 = 505\\,\\text{knots (581 mph)}"}
               </Formula>
               <Formula>
-                {"T_{\text{airborne, eastbound}} = \frac{2{,}146}{505} = 4.25\,\text{hours} = 4\,\text{hours } 15\,\text{minutes}"}
+                {"T_{\\text{airborne, eastbound}} = \\frac{2{,}146}{505} = 4.25\\,\\text{hours} = 4\\,\\text{hours } 15\\,\\text{minutes}"}
               </Formula>
               Adding 35 minutes taxi buffer yields a block time of 4 hours 50 minutes—over 1 hour and 15 minutes faster than the westbound flight solely due to jet stream dynamics.
             </li>
@@ -215,7 +215,7 @@ export default function FlightTimeCalculatorPage() {
           </p>
 
           <Formula>
-            {"a = \sqrt{\gamma \cdot R \cdot T} = \sqrt{1.4 \times 287.05\,\text{J/kg}\cdot\text{K} \times T_{\text{Kelvin}}}"}
+            {"a = \\sqrt{\\gamma \\cdot R \\cdot T} = \\sqrt{1.4 \\times 287.05\\,\\text{J/kg}\\cdot\\text{K} \\times T_{\\text{Kelvin}}}"}
           </Formula>
 
           <p>
