@@ -19,9 +19,10 @@ export const metadata: Metadata = {
     type: "website",
     url: PATH,
     siteName: "CalcDigi",
-    images: [{ url: "https://www.calcdigi.com/og-image.png", width: 1200, height: 630, alt: "Concert Ticket Calculator - CalcDigi" }],
+    images: [{ url: "https://www.calcdigi.com/api/og?type=calc&slug=concert-ticket-calculator", width: 1200, height: 630, alt: "Concert Ticket Calculator - CalcDigi" }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, creator: "@CalcDigi", site: "@CalcDigi" },
+  twitter: { card: "summary_large_image",
+    images: ["https://www.calcdigi.com/api/og?type=calc&slug=concert-ticket-calculator"], title: TITLE, description: DESCRIPTION, creator: "@CalcDigi", site: "@CalcDigi" },
 };
 
 const RELATED_CALCULATORS = [

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "CalcDigi",
     images: [
       {
-        url: "https://www.calcdigi.com/og-image.png",
+        url: "https://www.calcdigi.com/api/og?type=calc&slug=gpa-calculator",
         width: 1200,
         height: 630,
         alt: "CalcDigi",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/og-image.png"],
+    images: ["https://www.calcdigi.com/api/og?type=calc&slug=gpa-calculator"],
     creator: "@CalcDigi",
     site: "@CalcDigi",
   },

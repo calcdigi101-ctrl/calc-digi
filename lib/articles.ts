@@ -1,4 +1,5 @@
 import { getSupabaseArticles } from "@/lib/supabase";
+import { CONSOLIDATED_BLOG_SLUGS } from "@/lib/blogAttribution";
 
 /**
  * Single source of truth for blog articles. The blog index, article pages,
@@ -158,13 +159,22 @@ const LOCAL_ARTICLES: Article[] = [
   }
 ];
 
+export { CONSOLIDATED_BLOG_REDIRECTS, CONSOLIDATED_BLOG_SLUGS } from "@/lib/blogAttribution";
+
 export async function getArticles(): Promise<Article[]> {
   const remote = await getSupabaseArticles();
-  const bySlug = new Map(LOCAL_ARTICLES.map((a) => [a.slug, a]));
-  for (const a of remote) bySlug.set(a.slug, a);
+  const bySlug = new Map(
+    LOCAL_ARTICLES.filter((a) => !CONSOLIDATED_BLOG_SLUGS.has(a.slug)).map((a) => [a.slug, a])
+  );
+  for (const a of remote) {
+    if (!CONSOLIDATED_BLOG_SLUGS.has(a.slug)) {
+      bySlug.set(a.slug, a);
+    }
+  }
   return [...bySlug.values()].sort((a, b) => b.published_at.localeCompare(a.published_at));
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  if (CONSOLIDATED_BLOG_SLUGS.has(slug)) return null;
   return (await getArticles()).find((a) => a.slug === slug) ?? null;
 }

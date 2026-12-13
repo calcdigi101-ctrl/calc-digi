@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { TOTAL_CALCULATOR_COUNT } from "@/lib/calculators";
-import { ArrowRight, BookOpen, Calculator, CheckCircle2, Clock, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, CheckCircle2, Clock, Search, Sparkles, UserCheck, X } from "lucide-react";
 import type { Article } from "@/lib/articles";
+import { formatArticleDate, resolveArticleAttribution } from "@/lib/blogAttribution";
 
 export function BlogDirectory({ articles }: { articles: Article[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -212,9 +213,13 @@ export function BlogDirectory({ articles }: { articles: Article[] }) {
                 {featured.excerpt}
               </p>
 
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", fontWeight: 600, color: "#059669", paddingTop: "4px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", fontSize: "12px", fontWeight: 600, color: "#059669", paddingTop: "4px" }}>
                 <CheckCircle2 style={{ width: "15px", height: "15px" }} />
-                <span>Reviewed by CalcDigi Actuarial Team • Updated for 2026 Guidelines</span>
+                <span>
+                  By {resolveArticleAttribution(featured.slug, featured.category).author.name} · Reviewed by{" "}
+                  {resolveArticleAttribution(featured.slug, featured.category).reviewer.name} · Published{" "}
+                  {formatArticleDate(featured.published_at)} · Updated {formatArticleDate(featured.updated_at)}
+                </span>
               </div>
 
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px", paddingTop: "14px" }}>
@@ -439,6 +444,28 @@ export function BlogDirectory({ articles }: { articles: Article[] }) {
                   >
                     {article.excerpt}
                   </p>
+
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      gap: "6px",
+                      fontSize: "11.5px",
+                      color: "#475569",
+                      marginTop: "6px",
+                    }}
+                    className="dark:text-slate-400"
+                  >
+                    <UserCheck style={{ width: "13px", height: "13px", color: "#059669", flexShrink: 0 }} />
+                    <span style={{ fontWeight: 600 }}>
+                      {resolveArticleAttribution(article.slug, article.category).author.name}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>Published {formatArticleDate(article.published_at)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Updated {formatArticleDate(article.updated_at)}</span>
+                  </div>
                 </div>
               </div>
 

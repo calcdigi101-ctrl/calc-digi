@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     siteName: "CalcDigi",
     images: [
       {
-        url: "https://www.calcdigi.com/og-image.png",
+        url: "https://www.calcdigi.com/api/og?type=calc&slug=due-date-calculator",
         width: 1200, height: 630,
         alt: "Pregnancy Due Date Calculator - CalcDigi",
       },
@@ -30,6 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: ["https://www.calcdigi.com/api/og?type=calc&slug=due-date-calculator"],
     title: TITLE,
     description: DESCRIPTION,
     creator: "@CalcDigi",
