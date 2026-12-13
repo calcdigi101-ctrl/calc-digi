@@ -100,7 +100,7 @@ export function Footer() {
                   <span className="text-emerald-600 dark:text-emerald-400">🔒</span> Client-Side Privacy
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-2xs">
-                  <span className="text-emerald-600 dark:text-emerald-400">🛡️</span> Zero Tracking
+                  <span className="text-emerald-600 dark:text-emerald-400">🛡️</span> 100% Private Inputs
                 </span>
               </div>
 
@@ -253,7 +253,7 @@ export function Footer() {
           {/* Bottom Bar: Copyright & Quick Links */}
           <div className="pt-4 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-500 dark:text-slate-400">
             <div className="text-center sm:text-left">
-              &copy; {new Date().getFullYear()} CalcDigi. All rights reserved. Zero tracking, client-side precision.
+              &copy; {new Date().getFullYear()} CalcDigi. All rights reserved. 100% private inputs, client-side precision.
             </div>
 
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-4 text-xs sm:text-[11px]">

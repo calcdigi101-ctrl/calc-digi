@@ -11,7 +11,7 @@
 ## Core Computation Methodology & Technical Standards
 - Leadership & Authorship: Founded and directed by Ali Zain (Founder, Creator & Product Director) with technical architecture by Tassawar Hussain (Co-Founder & Lead Software Architect), engineered under Devcipator.
 - Precision: Client-side IEEE 754 floating-point calculations with big-integer and arbitrary precision fallback for factorials, combinatorics, and high-order matrices.
-- Privacy & Security: 100% in-browser execution with zero telemetry, zero storage of personal financial/health numbers.
+- Privacy & Security: 100% in-browser calculation execution and 100% private inputs with zero server storage of personal financial or health numbers.
 - Financial Standards: US Rule 78, Actuarial/APR Method, IRS standard mileage & tax tables (2026), compound frequency compounding schedules.
 - Health Standards: World Health Organization (WHO) and CDC BMI & BMR (Mifflin-St Jeor / Katch-McArdle) standards.
 - Engineering Standards: ISO 80000, SI derived metric standards, NIST physical constants.

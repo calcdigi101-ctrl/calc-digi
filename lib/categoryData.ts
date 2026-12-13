@@ -18,7 +18,7 @@ export const CATEGORY_CONTENT: Record<CategoryId, CategoryContent> = {
     guideParagraphs: [
       "Welcoming and caring for a child involves complex medical milestones, developmental tracking, and household budgeting. The CalcDigi Baby & Parenting calculator suite provides parents, expectant families, and pediatric caregivers with accurate, clinically referenced digital tools engineered to eliminate guesswork.",
       "Our tools are built around verified pediatric benchmarks, including the World Health Organization (WHO) and Centers for Disease Control and Prevention (CDC) infant growth curves, Naegele's rule for gestational dating, and standardized pediatric fluid intake recommendations. Whether you are estimating your due date, monitoring weekly percentile changes, calculating feeding fluid ounces by body weight, or projecting monthly childcare expenses, each tool delivers immediate, dependable results.",
-      "All calculations are performed locally in your web browser with zero tracking, ensuring complete confidentiality for your family's sensitive health and developmental data."
+      "All calculations are performed locally in your web browser with 100% private inputs, ensuring complete confidentiality for your family's sensitive health and developmental data."
     ],
     keyFeatures: [
       { title: "Gestational & Delivery Tracking", desc: "Calculate accurate due dates and trimester progression based on your last menstrual period (LMP) or ultrasound confirmation." },

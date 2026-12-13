@@ -256,7 +256,7 @@ export function HomeHero() {
 
             {/* Subtitle */}
             <p className="text-[#6b7280] dark:text-slate-400 text-base sm:text-lg max-w-xl leading-relaxed font-normal text-center lg:text-left mx-auto lg:mx-0">
-              Professional-grade tools for finance, health, math, and everyday life. No ads, no tracking, just precision.
+              Professional-grade tools for finance, health, math, and everyday life. 100% ad-free, 100% private inputs, just precision.
             </p>
 
             {/* Search Bar with Green (?) icon and Live Dropdown */}
@@ -791,7 +791,7 @@ export function HomeHero() {
               <ShieldCheck className="w-5 h-5 stroke-[2.5]" />
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Zero Tracking • Local Compute</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">100% Private Inputs • Local Compute</div>
               <div className="text-xs text-slate-500 dark:text-slate-400">Your numbers never leave your browser.</div>
             </div>
           </div>
