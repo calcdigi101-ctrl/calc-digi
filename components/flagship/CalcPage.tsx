@@ -7,6 +7,37 @@ import { MATH_SOLVERS, type MathSolverConfig } from "@/lib/mathSolvers";
 import { getCompleteCalculatorFaqs } from "@/lib/calcFaqs";
 import { ALL_CALCULATORS } from "@/lib/calculators";
 import { getCalcOgUrl } from "@/lib/og";
+import LASTMOD_MAP from "@/lib/lastmod.json";
+
+function CalculatorSkeleton() {
+  return (
+    <div
+      aria-busy="true"
+      aria-label="Loading calculator"
+      className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,22rem)_1fr] lg:items-start min-h-[540px]"
+    >
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+        <div className="h-4 w-32 rounded bg-slate-200 dark:bg-slate-800" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="h-12 rounded-lg bg-slate-100 dark:bg-slate-800/80" />
+          <div className="h-12 rounded-lg bg-slate-100 dark:bg-slate-800/80" />
+          <div className="h-12 rounded-lg bg-slate-100 dark:bg-slate-800/80" />
+          <div className="h-12 rounded-lg bg-slate-100 dark:bg-slate-800/80" />
+        </div>
+        <div className="h-11 w-full rounded-xl bg-emerald-700/20 dark:bg-emerald-900/40" />
+      </div>
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 dark:border-slate-800 dark:bg-slate-900 space-y-5 min-h-[420px]">
+        <div className="h-12 w-48 rounded-lg bg-slate-100 dark:bg-slate-800" />
+        <div className="mx-auto size-[180px] rounded-full border-[22px] border-slate-100 dark:border-slate-800" />
+        <div className="space-y-2.5 pt-2">
+          <div className="h-4 w-full rounded bg-slate-100 dark:bg-slate-800/70" />
+          <div className="h-4 w-5/6 rounded bg-slate-100 dark:bg-slate-800/70" />
+          <div className="h-4 w-4/6 rounded bg-slate-100 dark:bg-slate-800/70" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /**
  * Shared server-rendered frame for every redesigned calculator: JSON-LD,
@@ -82,17 +113,43 @@ export function CalcPage({
   };
 
   const author = authorOverride || {
-    "@type": "Organization",
-    name: "CalcDigi Editorial Team",
-    url: `${SITE_URL}/pages/about`,
+    "@type": "Person",
+    name: "Ali Zain",
+    url: `${SITE_URL}/pages/about#ali-zain`,
     sameAs: [
       "https://x.com/CalcDigi",
-      "https://www.linkedin.com/in/calc-digi-b684a6449/"
+      "https://www.linkedin.com/in/calc-digi-b684a6449/",
     ],
   };
 
+  const reviewedDateRaw = dateModifiedOverride || (LASTMOD_MAP as Record<string, string>)[path] || "2026-11-15";
   const datePublished = datePublishedOverride || "2026-01-01";
-  const dateModified = dateModifiedOverride || "2026-11-15";
+  const dateModified = reviewedDateRaw;
+  const formattedLastUpdated = new Date(reviewedDateRaw).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
+  const lowerCat = category.label.toLowerCase();
+  const ymylSources =
+    lowerCat.includes("finance") || lowerCat.includes("housing") || lowerCat.includes("business")
+      ? [
+          { publisher: "IRS", label: "Federal Tax Brackets, Standard Deduction & Retirement Caps", url: "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" },
+          { publisher: "SSA", label: "Social Security Wage Base & Benefit Rules", url: "https://www.ssa.gov/oact/cola/cbb.html" },
+          { publisher: "CFPB", label: "Consumer Mortgage & Loan Estimate Rules", url: "https://www.consumerfinance.gov/owning-a-home/" },
+        ]
+      : lowerCat.includes("health") || lowerCat.includes("baby")
+        ? [
+            { publisher: "WHO", label: "Adult BMI & Child Growth Classifications", url: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" },
+            { publisher: "CDC", label: "Anthropometric Growth & Weight Reference Charts", url: "https://www.cdc.gov/bmi/" },
+          ]
+        : lowerCat.includes("education")
+          ? [
+              { publisher: "U.S. Dept. of Education", label: "Carnegie Credit Hour Definition (34 CFR 600.2)", url: "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-600/subpart-A/section-600.2" },
+            ]
+          : [];
 
   const allFaqs = exactFaq ? faq : getCompleteCalculatorFaqs(title, category.label, faq);
 
@@ -260,11 +317,15 @@ export function CalcPage({
         title={title}
         intro={intro}
         canonicalUrl={`${SITE_URL}${path}`}
-        author={authorOverride ? { name: authorOverride.name, url: authorOverride.url?.replace(SITE_URL, "") } : undefined}
-        lastUpdated={dateModifiedOverride ? "November 2026" : undefined}
+        author={
+          authorOverride
+            ? { name: authorOverride.name, url: authorOverride.url?.replace(SITE_URL, "") }
+            : { name: "Ali Zain (Reviewed by Tassawar Hussain)", url: "/pages/about#team" }
+        }
+        lastUpdated={formattedLastUpdated}
         hideEmbedAttribution={hideEmbedAttribution}
       >
-        <Suspense fallback={<div className="mt-6 h-[520px] rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />}>
+        <Suspense fallback={<CalculatorSkeleton />}>
           {children}
         </Suspense>
         {showEmbedBox ? <EmbedWidgetBox title={breadcrumbLabel || title} slug={path} /> : null}
@@ -283,6 +344,26 @@ export function CalcPage({
           <Editorial>
             {article}
             {html ? <div className="fx-prose" dangerouslySetInnerHTML={{ __html: html }} /> : null}
+            {ymylSources.length > 0 && (
+              <div className="my-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-4 sm:p-5 text-xs sm:text-sm">
+                <div className="font-bold text-slate-900 dark:text-white mb-2">
+                  Primary Source Verification &amp; Review
+                </div>
+                <p className="text-slate-600 dark:text-slate-300 mb-2">
+                  Reviewed by <a href="/pages/about#team" className="font-semibold text-emerald-700 dark:text-emerald-400 underline">Tassawar Hussain &amp; Ali Zain</a> · Verified {formattedLastUpdated}. Reference standards:
+                </p>
+                <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
+                  {ymylSources.map((s) => (
+                    <li key={s.url}>
+                      <strong>{s.publisher}:</strong>{" "}
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-emerald-700 dark:text-emerald-400 underline">
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <h2>{faqTitle || "Frequently asked questions"}</h2>
             <Faq items={allFaqs} />
           </Editorial>

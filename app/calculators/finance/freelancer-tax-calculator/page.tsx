@@ -24,7 +24,7 @@ export default function Page() {
         <>
           <h2>Direct Answer: How Self-Employment (1099) Taxes Are Calculated</h2>
           <p>
-            Unlike W-2 corporate employees whose employers cover half of their Social Security and Medicare taxes, self-employed individuals (freelancers, sole proprietors, LLC owners, and 1099 gig workers) are legally responsible for paying the entire <strong>15.3% Self-Employment (SE) Tax</strong> under the <strong>Self-Employment Contributions Act (SECA)</strong>. This comprises <strong>12.4% for Social Security</strong> (up to the wage cap of $168,600 in 2024 / $176,100 in 2025) and <strong>2.9% for Medicare</strong> (uncapped).
+            Unlike W-2 corporate employees whose employers cover half of their Social Security and Medicare taxes, self-employed individuals (freelancers, sole proprietors, LLC owners, and 1099 gig workers) are legally responsible for paying the entire <strong>15.3% Self-Employment (SE) Tax</strong> under the <strong>Self-Employment Contributions Act (SECA)</strong>. This comprises <strong>12.4% for Social Security</strong> (up to the 2026 wage base cap of $184,500) and <strong>2.9% for Medicare</strong> (uncapped).
           </p>
           <p>
             However, independent contractors benefit from powerful tax shelters: you can deduct legitimate ordinary business expenses on <strong>Schedule C</strong> to reduce net taxable profit, deduct <strong>50% of your SE tax</strong> above-the-line, and potentially claim the <strong>20% Qualified Business Income (QBI) deduction</strong> under Section 199A.
@@ -51,7 +51,7 @@ export default function Page() {
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
-            Consider a single 1099 independent contractor generating <strong>$120,000 in gross client billings</strong> with <strong>$20,000 in documented Schedule C business write-offs</strong>, claiming the standard deduction ($14,600 in 2024):
+            Consider a single 1099 independent contractor generating <strong>$120,000 in gross client billings</strong> with <strong>$20,000 in documented Schedule C business write-offs</strong>, claiming the 2026 standard deduction ($16,100):
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
@@ -71,11 +71,11 @@ export default function Page() {
             <li>
               <strong>Step 4: Apply 20% Section 199A QBI Deduction &amp; Standard Deduction.</strong>
               <Formula>{"\\text{QBI 20\\% Deduction} = \\$100{,}000 \\times 0.20 = \\$20{,}000.00"}</Formula>
-              <Formula>{"\\text{Taxable Income} = \\$92{,}935.22 - \\$20{,}000 - \\$14{,}600 = \\$58{,}335.22"}</Formula>
+              <Formula>{"\\text{Taxable Income} = \\$92{,}935.22 - \\$20{,}000 - \\$16{,}100 = \\$56{,}835.22"}</Formula>
             </li>
             <li>
-              <strong>Step 5: Compute Federal Income Tax &amp; Quarterly Installments.</strong> Using 2024 brackets, income tax on $58,335 equals <strong>$7,887.00</strong>. Total federal tax liability equals <Formula>{"\\$14{,}129.55 \\text{ (SE Tax)} + \\$7{,}887.00 \\text{ (Income Tax)} = \\$22{,}016.55"}</Formula>. Required quarterly estimated tax voucher payment:
-              <Formula>{"\\text{Quarterly Estimated Payment (1040-ES)} = \\frac{\\$22{,}016.55}{4} = \\$5{,}504.14 \\text{ / quarter}"}</Formula>
+              <strong>Step 5: Compute Federal Income Tax &amp; Quarterly Installments.</strong> Using 2026 IRS brackets, income tax on $56,835 equals <strong>$7,215.70</strong>. Total federal tax liability equals <Formula>{"\\$14{,}129.55 \\text{ (SE Tax)} + \\$7{,}215.70 \\text{ (Income Tax)} = \\$21{,}345.25"}</Formula>. Required quarterly estimated tax voucher payment:
+              <Formula>{"\\text{Quarterly Estimated Payment (1040-ES)} = \\frac{\\$21{,}345.25}{4} = \\$5{,}336.31 \\text{ / quarter}"}</Formula>
             </li>
           </ol>
 
@@ -101,7 +101,7 @@ export default function Page() {
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li><strong>Simplified Home Office Deduction:</strong> Deduct $5 per square foot of dedicated office space up to 300 sq ft ($1,500 maximum), or calculate actual percentage of rent, utilities, and internet.</li>
-            <li><strong>Standard Mileage Deduction:</strong> Deduct 67 cents per business mile driven (2024 rate), or deduct actual vehicle depreciation, fuel, and insurance.</li>
+            <li><strong>Standard Mileage Deduction:</strong> Deduct 72.5 cents per business mile driven (Jan-Jun 2026) or 76 cents per mile (Jul-Dec 2026 per IRS Announcement 2026-11), or deduct actual vehicle depreciation, fuel, and insurance.</li>
             <li><strong>Self-Employed Health Insurance Deduction:</strong> Deduct 100% of health, dental, and qualified long-term care insurance premiums directly above-the-line.</li>
             <li><strong>Software, Equipment &amp; Section 179:</strong> Immediately expense 100% of computers, cameras, SaaS subscriptions, and office equipment in Year 1.</li>
           </ul>
@@ -111,8 +111,8 @@ export default function Page() {
             Establishing an IRS-qualified retirement plan is the single largest above-the-line deduction available to 1099 contractors:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
-            <li><strong>Solo 401(k) Plan:</strong> As both employee and employer, a sole proprietor can contribute up to $23,000 (2024) in employee elective deferrals PLUS an employer profit-sharing contribution up to 20% of net adjusted self-employment earnings, up to a $69,000 annual maximum.</li>
-            <li><strong>SEP IRA (Simplified Employee Pension):</strong> Allows contributions up to 20% of net self-employment earnings (25% for incorporated businesses), capped at $69,000, with minimal administrative setup requirements.</li>
+            <li><strong>Solo 401(k) Plan:</strong> As both employee and employer, a sole proprietor can contribute up to $24,500 (2026) in employee elective deferrals PLUS an employer profit-sharing contribution up to 20% of net adjusted self-employment earnings, up to a $72,000 annual maximum.</li>
+            <li><strong>SEP IRA (Simplified Employee Pension):</strong> Allows contributions up to 20% of net self-employment earnings (25% for incorporated businesses), capped at $72,000 in 2026, with minimal administrative setup requirements.</li>
             <li><strong>Massive Income Tax Reduction:</strong> Siphoning $30,000 into a Solo 401(k) reduces net taxable income by a full $30,000, saving $6,600 to $9,600 in cash income taxes depending on tax bracket.</li>
           </ul>
 
@@ -164,7 +164,7 @@ export default function Page() {
         },
         {
           q: "What is the standard mileage deduction rate for business travel?",
-          a: "For tax year 2024, the IRS standard business mileage rate is 67 cents per mile driven for business purposes. You must maintain a written contemporaneous mileage log noting dates, mileage, and business purpose.",
+          a: "For tax year 2026, the IRS standard business mileage rate is 72.5 cents per mile for January through June 2026 and 76 cents per mile for July through December 2026 (IRS Announcement 2026-11). You must maintain a written contemporaneous mileage log noting dates, mileage, and business purpose.",
         },
         {
           q: "Are client meals and entertainment tax deductible for freelancers?",

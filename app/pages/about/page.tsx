@@ -170,7 +170,7 @@ export default function Page() {
             {/* Top Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-100/90 dark:bg-emerald-950/80 border border-emerald-300/80 dark:border-emerald-700/80 text-emerald-900 dark:text-emerald-200 mb-6 shadow-xs">
               <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              <span className="tracking-wide uppercase">PEER-REVIEWED &amp; ZERO-KNOWLEDGE ARCHITECTURE</span>
+              <span className="tracking-wide uppercase">CLIENT-SIDE COMPUTATION &amp; DOCUMENTED FORMULAS</span>
             </div>
 
             {/* Single H1 Heading */}
@@ -183,9 +183,9 @@ export default function Page() {
 
             {/* Subheading */}
             <p className="mt-5 text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto">
-              CalcDigi is a privacy-first calculation platform engineered to deliver instant,
-              high-precision mathematical, financial, and clinical results — without ads, paywalls, or
-              personal data collection.
+              CalcDigi is a privacy-focused calculation platform engineered to deliver instant,
+              high-precision mathematical, financial, and health reference results without display ads,
+              paywalls, or server storage of your calculator inputs.
             </p>
 
             {/* 4 Clean Responsive Metric Badges */}
@@ -244,46 +244,50 @@ export default function Page() {
                 subscription paywalls, and opaque financial estimations, CalcDigi delivers a fast,
                 transparent, and private alternative.
               </p>
-              <p>
-                Whether calculating a clinical BMI, sizing a 30-year fixed mortgage with property taxes,
-                planning college study hours, or analyzing business margins, every tool on CalcDigi
-                executes client-side in your browser. We never sell your personal data, never require an
-                account, and never track your numbers.
-              </p>
-            </div>
-          </section>
-
-          {/* 4 Core Pillars Grid (H3 Subheadings) */}
-          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs dark:border-slate-800 dark:bg-slate-900/90 transition-all hover:border-emerald-500/50 hover:shadow-md flex flex-col justify-between">
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-5 border border-emerald-200/60 dark:border-emerald-800/60">
-                  <Lock className="w-5 h-5" />
-                </div>
-                <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white mb-2">
-                  Zero-Knowledge Privacy
-                </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  All calculations process locally in your browser session. No entered numbers, financial
-                  figures, or health metrics are ever transmitted, logged, or stored on external servers.
+                <p>
+                  Whether calculating a clinical BMI, sizing a 30-year fixed mortgage with property taxes,
+                  planning college study hours, or analyzing business margins, every calculator executes
+                  locally in your browser. We never sell personal data, never require an account, and never
+                  transmit or store the numbers you enter into any calculator (see our{" "}
+                  <Link href="/pages/privacy-policy" className="text-emerald-700 dark:text-emerald-400 underline font-semibold">
+                    Privacy Policy
+                  </Link>{" "}
+                  for aggregate traffic analytics details).
                 </p>
               </div>
-            </div>
+            </section>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs dark:border-slate-800 dark:bg-slate-900/90 transition-all hover:border-emerald-500/50 hover:shadow-md flex flex-col justify-between">
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-5 border border-emerald-200/60 dark:border-emerald-800/60">
-                  <Target className="w-5 h-5" />
+            {/* 4 Core Pillars Grid (H3 Subheadings) */}
+            <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs dark:border-slate-800 dark:bg-slate-900/90 transition-all hover:border-emerald-500/50 hover:shadow-md flex flex-col justify-between">
+                <div>
+                  <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-5 border border-emerald-200/60 dark:border-emerald-800/60">
+                    <Lock className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white mb-2">
+                    Client-Side Input Privacy
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    All calculations run locally in your browser session. Entered financial figures,
+                    salaries, and health measurements are never sent to or saved on CalcDigi servers.
+                  </p>
                 </div>
-                <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white mb-2">
-                  Peer-Reviewed Precision
-                </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Algorithms are calibrated directly against official statutory codes and standards from the
-                  IRS, WHO, CDC, CFPB, NIST, and academic research institutions.
-                </p>
               </div>
-            </div>
+
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs dark:border-slate-800 dark:bg-slate-900/90 transition-all hover:border-emerald-500/50 hover:shadow-md flex flex-col justify-between">
+                <div>
+                  <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-5 border border-emerald-200/60 dark:border-emerald-800/60">
+                    <Target className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white mb-2">
+                    Documented Statutory Precision
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Formulas are reviewed internally against published statutory rules and standards from
+                    the IRS, SSA, WHO, CDC, CFPB, NIST, and academic literature.
+                  </p>
+                </div>
+              </div>
 
             <div className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs dark:border-slate-800 dark:bg-slate-900/90 transition-all hover:border-emerald-500/50 hover:shadow-md flex flex-col justify-between">
               <div>
@@ -349,12 +353,12 @@ export default function Page() {
                     <strong className="text-slate-800 dark:text-slate-100">IRS Alignment:</strong> Income
                     tax brackets, standard deduction schedules, and capital gains rates updated per official{" "}
                     <a
-                      href="https://www.irs.gov"
+                      href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline decoration-slate-300 dark:decoration-slate-600 hover:text-emerald-600 dark:hover:text-emerald-400 hover:decoration-emerald-500 transition-colors font-medium"
                     >
-                      IRS Rev. Proc. 2025-45
+                      IRS Rev. Proc. 2025-32
                     </a>{" "}
                     for tax year {TAX_YEAR}.
                   </li>
@@ -563,7 +567,7 @@ export default function Page() {
             <div className="pt-6 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>Last Algorithmic &amp; Statutory Audit: November 2026</span>
+                <span>Last Algorithmic &amp; Statutory Audit: December 2026</span>
               </div>
               <span className="text-[11px] text-slate-400 dark:text-slate-500">
                 Quarterly Editorial &amp; Algorithmic Compliance Cycle

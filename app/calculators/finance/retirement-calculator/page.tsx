@@ -108,7 +108,7 @@ export default function Page() {
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li><strong>Medicare Part B and Part D Premiums:</strong> Deducted directly from Social Security benefit checks.</li>
-            <li><strong>IRMAA Surcharges:</strong> If Modified Adjusted Gross Income (MAGI) exceeds statutory thresholds ($103,000 single, $206,000 married in 2024), retirees incur income-related monthly adjustment surcharges on Medicare premiums.</li>
+            <li><strong>IRMAA Surcharges:</strong> If Modified Adjusted Gross Income (MAGI) exceeds statutory thresholds ($109,000 single, $218,000 married filing jointly in 2026), retirees incur income-related monthly adjustment surcharges on Medicare premiums.</li>
             <li><strong>HSA Rollover Advantages:</strong> Health Savings Accounts (HSAs) can be spent 100% tax-free on qualified medical expenses, Medicare premiums, and long-term care insurance.</li>
           </ul>
 

@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { parseAsFloat, parseAsString, useQueryStates, type ParserBuilder } from "nuqs";
+import { parseAsFloat, parseAsString, type ParserBuilder } from "nuqs";
+import { QuerySync } from "./QuerySync";
 import { Button } from "@/components/ui/button";
 import { Label, NumberField as NumberInput, FieldError, fieldBox } from "@/components/ui/field";
 import { Segmented } from "@/components/ui/segmented";
@@ -43,6 +44,8 @@ const NOTE_TONES: Record<Tone, string> = {
   info: "bg-blue-50 text-blue-900 dark:bg-blue-950/40 dark:text-blue-200",
   neutral: "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200",
 };
+
+const SSR_DEFAULT_TODAY = "2026-12-14";
 
 const today = () => {
   const d = new Date();
@@ -89,20 +92,24 @@ function ChartLegend({ chart }: { chart: Extract<Chart, { type: "donut" }> }) {
 
 export function CalcEngine({ config }: { config: CalcConfig }) {
   const { id, fields } = config;
-  const [todayStr] = useState(today);
+  const [todayStr, setTodayStr] = useState(SSR_DEFAULT_TODAY);
 
   const parsers = useMemo(() => {
     const p: Record<string, ParserBuilder<number> | ParserBuilder<string>> = {};
     for (const f of fields) p[f.key] = f.kind === "number" ? parseAsFloat : parseAsString;
     return p;
   }, [fields]);
-  const [q, setQ] = useQueryStates(parsers, { history: "replace", scroll: false });
+
+  const [q, setQState] = useState<Record<string, number | string | null>>(() =>
+    Object.fromEntries(fields.map((f) => [f.key, null]))
+  );
+  const setQRef = useRef<((next: Partial<Record<string, number | string | null>> | null) => void) | null>(null);
 
   // Committed values come from the URL (shareable); anything invalid falls back to the default.
   const committed: Values = useMemo(() => {
     const res: Values = {};
     for (const f of fields) {
-      const v = q[f.key] === null ? undefined : coerce(f, q[f.key], todayStr);
+      const v = q[f.key] === null || q[f.key] === undefined ? undefined : coerce(f, q[f.key], todayStr);
       res[f.key] = v ?? (coerce(f, defaultOf(f, todayStr), todayStr) as number | string);
     }
     return res;
@@ -134,13 +141,38 @@ export function CalcEngine({ config }: { config: CalcConfig }) {
     [fields, config, todayStr],
   );
 
-  const toForm = (vals: Values) => Object.fromEntries(fields.map((f) => [f.key, String(vals[f.key])]));
+  const toForm = useCallback((vals: Values) => Object.fromEntries(fields.map((f) => [f.key, String(vals[f.key])])), [fields]);
   const { register, handleSubmit, formState, watch, setValue, setFocus, reset } = useForm<Record<string, string>>({
     resolver: zodResolver(schema),
     mode: "onChange",
     shouldFocusError: true,
     defaultValues: toForm(committed),
   });
+
+  // Update any `default: "today"` fields on client mount without SSR hydration mismatch
+  useEffect(() => {
+    const realToday = today();
+    if (realToday === SSR_DEFAULT_TODAY) return;
+    setTodayStr(realToday);
+    for (const f of fields) {
+      if (f.kind === "date" && f.default === "today" && (q[f.key] === null || q[f.key] === undefined)) {
+        setValue(f.key, realToday, { shouldValidate: false, shouldDirty: false });
+      }
+    }
+  }, [fields, q, setValue]);
+
+  const handleUrlSync = useCallback(
+    (urlVals: Record<string, number | string | null>) => {
+      setQState(urlVals);
+      const nextCommitted: Values = {};
+      for (const f of fields) {
+        const v = urlVals[f.key] === null || urlVals[f.key] === undefined ? undefined : coerce(f, urlVals[f.key], todayStr);
+        nextCommitted[f.key] = v ?? (coerce(f, defaultOf(f, todayStr), todayStr) as number | string);
+      }
+      reset(toForm(nextCommitted));
+    },
+    [fields, todayStr, reset, toForm]
+  );
   const errors = formState.errors;
   const live = watch();
 
@@ -198,12 +230,15 @@ export function CalcEngine({ config }: { config: CalcConfig }) {
       // Keep URLs short: omit values equal to their default.
       next[f.key] = c === undefined || String(c) === String(d) ? null : c;
     }
-    void setQ(next);
+    setQState(next);
+    setQRef.current?.(next);
   }
 
   function onReset() {
+    const cleared = Object.fromEntries(fields.map((f) => [f.key, null]));
     reset(toForm(Object.fromEntries(fields.map((f) => [f.key, defaultOf(f, todayStr)]))));
-    void setQ(null);
+    setQState(cleared);
+    setQRef.current?.(null);
   }
 
   function renderField(f: Field): ReactNode {
@@ -542,6 +577,9 @@ export function CalcEngine({ config }: { config: CalcConfig }) {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <QuerySync parsers={parsers} onSync={handleUrlSync} setQRef={setQRef} />
+      </Suspense>
       <div className="fx-web-tool min-h-[520px]">
         <ToolGrid form={formPanel} result={resultPanel} />
         {"error" in output

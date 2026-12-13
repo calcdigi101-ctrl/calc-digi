@@ -19,6 +19,7 @@ export default function Page() {
       intro="Calculate your exact federal income tax liability, marginal tax bracket, effective tax rate, and mandatory FICA payroll deductions under current IRS progressive tax schedules."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      dateModifiedOverride="2026-12-13"
       mathExpression="T_{\\text{fed}} = \\sum_{j=1}^{m} \\tau_j \\times \\max\\left(0, \\; \\min(Y_{\\text{taxable}}, U_j) - L_j\\right)"
       article={
         <>
@@ -44,53 +45,53 @@ export default function Page() {
           <Formula>{"T_{\\text{fed}} = \\sum_{j=1}^{m} \\tau_j \\times \\max\\left(0, \\; \\min(Y_{\\text{taxable}}, U_j) - L_j\\right)"}</Formula>
           <p>
             In addition to federal income taxes, W-2 employees pay mandatory <strong>FICA payroll taxes</strong>:
-            <br />• <strong>Social Security (OASDI):</strong> 6.2% on wages up to the wage base cap ($168,600 in 2024 / $176,100 in 2025)
+            <br />• <strong>Social Security (OASDI):</strong> 6.2% on wages up to the 2026 wage base cap ($184,500)
             <br />• <strong>Medicare (HI):</strong> 1.45% on all wages without cap, plus an Additional Medicare Tax of 0.9% on earnings exceeding $200,000 (single) or $250,000 (married)
           </p>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
-            Consider a <strong>Single W-2 filer earning an annual salary of $95,000</strong> claiming the 2024 standard deduction of <strong>$14,600</strong>, contributing <strong>$5,000 pre-tax to a 401(k)</strong>:
+            Consider a <strong>Single W-2 filer earning an annual salary of $95,000</strong> claiming the 2026 standard deduction of <strong>$16,100</strong>, contributing <strong>$5,000 pre-tax to a 401(k)</strong>:
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Compute Taxable Income.</strong>
-              <Formula>{"Y_{\\text{taxable}} = \\$95{,}000 - \\$5{,}000 \\text{ (401k)} - \\$14{,}600 \\text{ (Standard Deduction)} = \\$75{,}400.00"}</Formula>
+              <Formula>{"Y_{\\text{taxable}} = \\$95{,}000 - \\$5{,}000 \\text{ (401k)} - \\$16{,}100 \\text{ (Standard Deduction)} = \\$73{,}900.00"}</Formula>
             </li>
             <li>
-              <strong>Step 2: Calculate Bracket 1 Tax (10% on $0 to $11,600).</strong>
-              <Formula>{"T_1 = \\$11{,}600 \\times 0.10 = \\$1{,}160.00"}</Formula>
+              <strong>Step 2: Calculate Bracket 1 Tax (10% on $0 to $12,400).</strong>
+              <Formula>{"T_1 = \\$12{,}400 \\times 0.10 = \\$1{,}240.00"}</Formula>
             </li>
             <li>
-              <strong>Step 3: Calculate Bracket 2 Tax (12% on $11,600 to $47,150).</strong>
-              <Formula>{"T_2 = (\\$47{,}150 - \\$11{,}600) \\times 0.12 = \\$35{,}550 \\times 0.12 = \\$4{,}266.00"}</Formula>
+              <strong>Step 3: Calculate Bracket 2 Tax (12% on $12,401 to $50,400).</strong>
+              <Formula>{"T_2 = (\\$50{,}400 - \\$12{,}400) \\times 0.12 = \\$38{,}000 \\times 0.12 = \\$4{,}560.00"}</Formula>
             </li>
             <li>
-              <strong>Step 4: Calculate Bracket 3 Tax (22% on remaining $47,150 to $75,400).</strong>
-              <Formula>{"T_3 = (\\$75{,}400 - \\$47{,}150) \\times 0.22 = \\$28{,}250 \\times 0.22 = \\$6{,}215.00"}</Formula>
+              <strong>Step 4: Calculate Bracket 3 Tax (22% on remaining $50,401 to $73,900).</strong>
+              <Formula>{"T_3 = (\\$73{,}900 - \\$50{,}400) \\times 0.22 = \\$23{,}500 \\times 0.22 = \\$5{,}170.00"}</Formula>
             </li>
             <li>
               <strong>Step 5: Sum Federal Tax &amp; Effective Tax Rate.</strong> Total federal income tax is:
-              <Formula>{"T_{\\text{fed}} = \\$1{,}160 + \\$4{,}266 + \\$6{,}215 = \\$11{,}641.00"}</Formula>
-              While in the 22% marginal bracket, the <strong>Effective Federal Tax Rate is only 12.25%</strong> (<Formula>{"\\$11{,}641 / \\$95{,}000"}</Formula>). Adding FICA (<Formula>{"\\$95{,}000 \\times 0.0765 = \\$7{,}267.50"}</Formula>) brings total federal withholdings to <strong>$18,908.50</strong>.
+              <Formula>{"T_{\\text{fed}} = \\$1{,}240 + \\$4{,}560 + \\$5{,}170 = \\$10{,}970.00"}</Formula>
+              While in the 22% marginal bracket, the <strong>Effective Federal Tax Rate is only 11.55%</strong> (<Formula>{"\\$10{,}970 / \\$95{,}000"}</Formula>). Adding FICA (<Formula>{"\\$95{,}000 \\times 0.0765 = \\$7{,}267.50"}</Formula>) brings total federal withholdings to <strong>$18,237.50</strong>.
             </li>
           </ol>
 
-          <h2>2024 Federal Marginal Tax Brackets &amp; Thresholds (Single vs. Married)</h2>
+          <h2>2026 Federal Marginal Tax Brackets &amp; Thresholds (Single vs. Married)</h2>
           <p>
-            The table below itemizes the 2024 marginal tax brackets and cumulative tax thresholds under current IRS schedules:
+            The table below itemizes the 2026 marginal tax brackets and cumulative tax thresholds under IRS Rev. Proc. 2025-32 schedules:
           </p>
 
           <DataTable
             head={["Marginal Tax Rate", "Single Filer Taxable Bracket", "Married Filing Jointly Bracket", "Base Tax for Bracket"]}
             rows={[
-              ["10% Bracket", "$0 to $11,600", "$0 to $23,200", "$0.00"],
-              ["12% Bracket", "$11,600 to $47,150", "$23,200 to $94,300", "$1,160.00 (Single) / $2,320.00 (MFJ)"],
-              ["22% Bracket", "$47,150 to $100,525", "$94,300 to $201,050", "$5,426.00 (Single) / $10,852.00 (MFJ)"],
-              ["24% Bracket", "$100,525 to $191,950", "$201,050 to $383,900", "$17,168.50 (Single) / $34,337.00 (MFJ)"],
-              ["32% Bracket", "$191,950 to $243,725", "$383,900 to $487,450", "$39,110.50 (Single) / $78,221.00 (MFJ)"],
-              ["35% Bracket", "$243,725 to $609,350", "$487,450 to $731,200", "$55,678.50 (Single) / $111,357.00 (MFJ)"],
-              ["37% Top Bracket", "Over $609,350", "Over $731,200", "$183,647.25 (Single) / $196,669.50 (MFJ)"],
+              ["10% Bracket", "$0 to $12,400", "$0 to $24,800", "$0.00"],
+              ["12% Bracket", "$12,401 to $50,400", "$24,801 to $100,800", "$1,240.00 (Single) / $2,480.00 (MFJ)"],
+              ["22% Bracket", "$50,401 to $105,700", "$100,801 to $211,400", "$5,800.00 (Single) / $11,600.00 (MFJ)"],
+              ["24% Bracket", "$105,701 to $201,775", "$211,401 to $403,550", "$17,966.00 (Single) / $35,932.00 (MFJ)"],
+              ["32% Bracket", "$201,776 to $256,225", "$403,551 to $512,450", "$41,024.00 (Single) / $82,048.00 (MFJ)"],
+              ["35% Bracket", "$256,226 to $640,600", "$512,451 to $768,700", "$58,448.00 (Single) / $116,896.00 (MFJ)"],
+              ["37% Top Bracket", "Over $640,600", "Over $768,700", "$192,979.25 (Single) / $206,583.50 (MFJ)"],
             ]}
           />
 
@@ -109,7 +110,7 @@ export default function Page() {
             Taxpayers must choose between claiming the standard deduction or itemizing eligible deductions:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
-            <li><strong>2024 Standard Deductions:</strong> $14,600 for Single filers, $29,200 for Married Filing Jointly, and $21,900 for Head of Household.</li>
+            <li><strong>2026 Standard Deductions:</strong> $16,100 for Single filers, $32,200 for Married Filing Jointly, and $24,150 for Head of Household.</li>
             <li><strong>When to Itemize:</strong> Itemizing is only advantageous when qualifying expenses—including mortgage interest on up to $750,000 of debt, state and local taxes (SALT capped at $10,000), and charitable gifts—exceed your standard deduction. Over 90% of U.S. taxpayers claim the standard deduction.</li>
           </ul>
 
@@ -149,7 +150,7 @@ export default function Page() {
         },
         {
           q: "What is FICA tax and who pays it?",
-          a: "FICA stands for Federal Insurance Contributions Act. It consists of Social Security tax (6.2% up to $168,600) and Medicare tax (1.45% uncapped). W-2 employees pay 7.65% from their paychecks, while employers pay a matching 7.65%.",
+          a: "FICA stands for Federal Insurance Contributions Act. It consists of Social Security tax (6.2% up to the $184,500 wage base in 2026) and Medicare tax (1.45% uncapped). W-2 employees pay 7.65% from their paychecks, while employers pay a matching 7.65%.",
         },
         {
           q: "What are above-the-line tax deductions?",
@@ -161,7 +162,7 @@ export default function Page() {
         },
         {
           q: "How can I lower my taxable income legally?",
-          a: "Max out pre-tax retirement contributions (Traditional 401(k) up to $23,000), fund a Health Savings Account (HSA up to $4,150 single / $8,300 family), utilize Flexible Spending Accounts (FSA), and claim all qualifying tax credits.",
+          a: "Max out pre-tax retirement contributions (Traditional 401(k) up to $24,500 in 2026), fund a Health Savings Account (HSA), utilize Flexible Spending Accounts (FSA), and claim all qualifying tax credits.",
         },
         {
           q: "What happens if I under-withhold taxes during the year?",

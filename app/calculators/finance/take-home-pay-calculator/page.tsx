@@ -19,6 +19,7 @@ export default function Page() {
       intro="Determine your actual net take-home paycheck. Model pre-tax health insurance, 401(k) retirement contributions, federal income tax brackets, FICA taxes, and state withholding rates."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      dateModifiedOverride="2026-12-13"
       mathExpression="\\text{Net Pay} = \\text{Gross Pay} - \\text{Pre-Tax Deductions} - \\text{Fed Tax} - \\text{FICA} - \\text{State Tax}"
       article={
         <>
@@ -43,7 +44,7 @@ export default function Page() {
           <Formula>{"\\text{Net Take-Home Pay} = G - D_{\\text{pre-tax}} - T_{\\text{fed}} - T_{\\text{fica}} - T_{\\text{state}} - D_{\\text{post-tax}}"}</Formula>
           <p>
             Where:
-            <br />• <strong>T_fica</strong> = Mandatory FICA taxes: 6.2% Social Security (capped at $168,600 wage base in 2024) + 1.45% Medicare (uncapped)
+            <br />• <strong>T_fica</strong> = Mandatory FICA taxes: 6.2% Social Security (capped at $184,500 wage base in 2026) + 1.45% Medicare (uncapped)
             <br />• <strong>T_fed</strong> = Federal income tax withheld based on Form W-4 coordinates and IRS progressive brackets
             <br />• <strong>T_state</strong> = State and municipal local income taxes (ranging from 0% in TX/FL/WA to over 10% in CA/NY)
             <br />• <strong>D_pre-tax</strong> = Section 125 health insurance, HSA/FSA, and pre-tax 401(k) contributions
@@ -51,7 +52,7 @@ export default function Page() {
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
-            Consider a single employee in an average 5.0% state tax bracket earning an annual salary of <strong>$80,000 paid bi-weekly (26 pay periods)</strong>, contributing <strong>5% ($4,000/yr) to a pre-tax 401(k)</strong>, with <strong>$100/bi-weekly ($2,600/yr) in pre-tax health insurance</strong>, claiming the standard deduction ($14,600):
+            Consider a single employee in an average 5.0% state tax bracket earning an annual salary of <strong>$80,000 paid bi-weekly (26 pay periods)</strong>, contributing <strong>5% ($4,000/yr) to a pre-tax 401(k)</strong>, with <strong>$100/bi-weekly ($2,600/yr) in pre-tax health insurance</strong>, claiming the 2026 standard deduction ($16,100):
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
@@ -67,12 +68,12 @@ export default function Page() {
               <Formula>{"T_{\\text{fica}} = \\$2{,}976.92 \\times 0.0765 = \\$227.73 \\text{ (\\$184.57 Social Security + \\$43.16 Medicare)}"}</Formula>
             </li>
             <li>
-              <strong>Step 4: Compute Federal Income Tax Withholding.</strong> Annual taxable federal base equals <Formula>{"\\$80{,}000 - \\$2{,}600 - \\$4{,}000 - \\$14{,}600 = \\$58{,}800"}</Formula>. Annual federal tax equals $7,989. Divide by 26:
-              <Formula>{"T_{\\text{fed}} = \\frac{\\$7{,}989}{26} = \\$307.27 \\text{ federal tax per paycheck}"}</Formula>
+              <strong>Step 4: Compute Federal Income Tax Withholding.</strong> Annual taxable federal base equals <Formula>{"\\$80{,}000 - \\$2{,}600 - \\$4{,}000 - \\$16{,}100 = \\$57{,}300"}</Formula>. Annual 2026 federal tax equals $7,318. Divide by 26:
+              <Formula>{"T_{\\text{fed}} = \\frac{\\$7{,}318}{26} = \\$281.46 \\text{ federal tax per paycheck}"}</Formula>
             </li>
             <li>
-              <strong>Step 5: Compute State Tax and Net Take-Home Pay.</strong> State tax at 5% effective equals roughly <Formula>{"\\$128.50"}</Formula>. Total paycheck withholdings equal <Formula>{"\\$253.85 + \\$227.73 + \\$307.27 + \\$128.50 = \\$917.35"}</Formula>. Net take-home pay is:
-              <Formula>{"\\text{Net Take-Home Pay} = \\$3{,}076.92 - \\$917.35 = \\$2{,}159.57 \\text{ per bi-weekly paycheck (\\$56,148.82 / year)}"}</Formula>
+              <strong>Step 5: Compute State Tax and Net Take-Home Pay.</strong> State tax at 5% effective equals roughly <Formula>{"\\$128.50"}</Formula>. Total paycheck withholdings equal <Formula>{"\\$253.85 + \\$227.73 + \\$281.46 + \\$128.50 = \\$891.54"}</Formula>. Net take-home pay is:
+              <Formula>{"\\text{Net Take-Home Pay} = \\$3{,}076.92 - \\$891.54 = \\$2{,}185.38 \\text{ per bi-weekly paycheck (\\$56{,}819.88 / year)}"}</Formula>
             </li>
           </ol>
 
