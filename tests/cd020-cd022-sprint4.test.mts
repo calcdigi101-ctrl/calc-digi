@@ -84,6 +84,7 @@ test("CD-022: Live regions, URL query params on all tool families, focus-visible
   const sci = fs.readFileSync(path.join(REPO, "components/calcs/math/scientific-calculator.tsx"), "utf8");
   assert.match(sci, /URLSearchParams/);
   assert.match(sci, /url\.searchParams\.set\("q"/);
+  assert.match(sci, /decodeURIComponent/);
 
   const macro = fs.readFileSync(path.join(REPO, "components/flagship/health/MacroCalculator.tsx"), "utf8");
   assert.match(macro, /replaceState/);

@@ -113,8 +113,18 @@ export default function ScientificCalculator() {
   // Sync ?q= and ?angle= URL params cleanly without forcing SSR bailout
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const p = new URLSearchParams(window.location.search);
-    const qParam = p.get("q");
+    const rawSearch = window.location.search;
+    const p = new URLSearchParams(rawSearch);
+    // Extract raw `q` with decodeURIComponent so unescaped '+' in math URLs like ?q=sin(30)+2 stays '+'
+    const rawQMatch = rawSearch.match(/(?:^\?|&)q=([^&]*)/);
+    let qParam = p.get("q");
+    if (rawQMatch && rawQMatch[1]) {
+      try {
+        qParam = decodeURIComponent(rawQMatch[1]);
+      } catch {
+        // Fallback to URLSearchParams value if malformed URI sequence
+      }
+    }
     const angleParam = p.get("angle");
     const initialAngle: AngleMode =
       angleParam === "rad" || angleParam === "grad" || angleParam === "deg" ? angleParam : angleMode;
