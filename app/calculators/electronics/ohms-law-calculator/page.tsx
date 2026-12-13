@@ -99,11 +99,11 @@ export default function OhmsLawCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The fundamental formulation relates electrical potential difference, measured in Volts (V), electric current, measured in Amperes (I), and resistance, measured in Ohms (Ω):
           </p>
-          <Formula>{"V = I \times R \quad \iff \quad I = \frac{V}{R} \quad \iff \quad R = \frac{V}{I}"}</Formula>
+          <Formula>{"V = I \\times R \\quad \\iff \\quad I = \\frac{V}{R} \\quad \\iff \\quad R = \\frac{V}{I}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             By integrating Joule&apos;s Law of electrical power (P = V × I, measured in Watts), engineers derive twelve interconnected algebraic permutations often referred to as the Ohm&apos;s Law Wheel:
           </p>
-          <Formula>{"P = V \times I = I^2 \times R = \frac{V^2}{R}"}</Formula>
+          <Formula>{"P = V \\times I = I^2 \\times R = \\frac{V^2}{R}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             When sizing current-limiting components for optoelectronic devices, calculate ballast resistors using our <Link href="/calculators/electronics/led-resistor-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">led resistor calculator</Link> and decode manufacturing color bands with our <Link href="/calculators/electronics/resistor-color-code-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">resistor color code calculator</Link>.
           </p>
@@ -159,7 +159,7 @@ export default function OhmsLawCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             While basic metallic conductors and discrete resistors follow linear Ohm&apos;s Law with high fidelity, semiconductor junctions exhibit non-linear exponential current-voltage curves defined by the Shockley diode equation:
           </p>
-          <Formula>{"I_D = I_S \left( e^{\frac{q V_D}{n k T}} - 1 \right)"}</Formula>
+          <Formula>{"I_D = I_S \\left( e^{\\frac{q V_D}{n k T}} - 1 \\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In silicon p-n diodes, applying 0.3 V produces negligible conduction current (microamperes). Once voltage reaches the forward knee threshold of approximately 0.65 V to 0.70 V, conduction increases exponentially, causing the dynamic small-signal resistance (r_d = dV / dI) to plummet to fractions of an Ohm. Consequently, semiconductor circuits must always incorporate series current-limiting impedances to prevent catastrophic thermal runaway.
           </p>

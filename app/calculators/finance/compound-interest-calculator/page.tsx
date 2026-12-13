@@ -53,7 +53,7 @@ export default function Page() {
       intro="See how your savings multiply exponentially when interest earns interest. Project starting principal, recurring deposits, compounding frequencies, and real inflation-adjusted wealth."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="A = P\left(1 + \frac{r}{n}\right)^{nt} + PMT \times \left[ \frac{\left(1 + \frac{r}{n}\right)^{nt} - 1}{\frac{r}{n}} \right]"
+      mathExpression="A = P\\left(1 + \\frac{r}{n}\\right)^{nt} + PMT \\times \\left[ \\frac{\\left(1 + \\frac{r}{n}\\right)^{nt} - 1}{\\frac{r}{n}} \\right]"
       article={
         <>
           <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20 text-sm leading-relaxed mb-6">
@@ -85,7 +85,7 @@ export default function Page() {
             When modeling an initial lump-sum principal <em>P</em> supplemented by recurring periodic deposits <em>PMT</em>, the future accumulated wealth <em>A</em> after <em>t</em> years is governed by the combined future value equation:
           </p>
 
-          <Formula>{"A = P \left(1 + \frac{r}{n}\right)^{nt} + PMT \times \left[ \frac{\left(1 + \frac{r}{n}\right)^{nt} - 1}{\frac{r}{n}} \right]"}</Formula>
+          <Formula>{"A = P \\left(1 + \\frac{r}{n}\\right)^{nt} + PMT \\times \\left[ \\frac{\\left(1 + \\frac{r}{n}\\right)^{nt} - 1}{\\frac{r}{n}} \\right]"}</Formula>
           <p>
             Where:
             <br />• <strong>A</strong> = Final accumulated future portfolio balance ($)
@@ -96,9 +96,9 @@ export default function Page() {
             <br />• <strong>PMT</strong> = Fixed periodic monthly cash contribution ($), assumed at the end of each period
           </p>
           <p>
-            In the theoretical limit where compounding occurs continuously (<Formula>{"n \to \infty"}</Formula>), the lump-sum principal component resolves to Euler&rsquo;s exponential constant:
+            In the theoretical limit where compounding occurs continuously (<Formula>{"n \\to \\infty"}</Formula>), the lump-sum principal component resolves to Euler&rsquo;s exponential constant:
           </p>
-          <Formula>{"A_{\text{continuous}} = P \times e^{rt}"}</Formula>
+          <Formula>{"A_{\\text{continuous}} = P \\times e^{rt}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -107,24 +107,24 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Compute periodic rate (r/n) and periods (nt).</strong>
-              <Formula>{"\frac{r}{n} = \frac{0.08}{12} = 0.0066667, \quad nt = 12 \times 20 = 240"}</Formula>
+              <Formula>{"\\frac{r}{n} = \\frac{0.08}{12} = 0.0066667, \\quad nt = 12 \\times 20 = 240"}</Formula>
             </li>
             <li>
               <strong>Step 2: Calculate growth on initial $10,000 principal.</strong>
               <Formula>{"(1 + 0.0066667)^{240} = 4.92680"}</Formula>
-              <Formula>{"A_{\text{principal}} = \$10{,}000 \times 4.92680 = \$49{,}268.00"}</Formula>
+              <Formula>{"A_{\\text{principal}} = \\$10{,}000 \\times 4.92680 = \\$49{,}268.00"}</Formula>
             </li>
             <li>
               <strong>Step 3: Calculate future value of recurring monthly contributions.</strong>
-              <Formula>{"\text{Annuity Factor} = \frac{4.92680 - 1}{0.0066667} = \frac{3.92680}{0.0066667} = 589.020"}</Formula>
-              <Formula>{"A_{\text{deposits}} = \$250 \times 589.020 = \$147{,}255.00"}</Formula>
+              <Formula>{"\\text{Annuity Factor} = \\frac{4.92680 - 1}{0.0066667} = \\frac{3.92680}{0.0066667} = 589.020"}</Formula>
+              <Formula>{"A_{\\text{deposits}} = \\$250 \\times 589.020 = \\$147{,}255.00"}</Formula>
             </li>
             <li>
               <strong>Step 4: Sum components to determine total portfolio balance.</strong>
-              <Formula>{"A = \$49{,}268.00 + \$147{,}255.00 = \$196{,}523.00"}</Formula>
+              <Formula>{"A = \\$49{,}268.00 + \\$147{,}255.00 = \\$196{,}523.00"}</Formula>
             </li>
             <li>
-              <strong>Step 5: Isolate net compound interest earnings.</strong> Total cash deposited out-of-pocket equals <Formula>{"\$10{,}000 + (\$250 \times 240) = \$70{,}000.00"}</Formula>. Total pure interest earned equals <Formula>{"\$196{,}523 - \$70{,}000 = \$126{,}523.00"}</Formula>. Compound interest accounts for <strong>64.4%</strong> of the final balance.
+              <strong>Step 5: Isolate net compound interest earnings.</strong> Total cash deposited out-of-pocket equals <Formula>{"\\$10{,}000 + (\\$250 \\times 240) = \\$70{,}000.00"}</Formula>. Total pure interest earned equals <Formula>{"\\$196{,}523 - \\$70{,}000 = \\$126{,}523.00"}</Formula>. Compound interest accounts for <strong>64.4%</strong> of the final balance.
             </li>
           </ol>
 
@@ -177,9 +177,9 @@ export default function Page() {
             To approximate how many years are required for an investment to double at a fixed interest rate, apply the <strong>Rule of 72</strong>: divide 72 by the annual return percentage. At 7%, capital doubles every 10.3 years; at 10%, it doubles every 7.2 years.
           </p>
           <p>
-            However, prudent wealth planning requires adjusting nominal returns for the erosion of consumer purchasing power. Under the <strong>Fisher Equation</strong>, the real inflation-adjusted rate of return <Formula>{"r_{\text{real}}"}</Formula> is:
+            However, prudent wealth planning requires adjusting nominal returns for the erosion of consumer purchasing power. Under the <strong>Fisher Equation</strong>, the real inflation-adjusted rate of return <Formula>{"r_{\\text{real}}"}</Formula> is:
           </p>
-          <Formula>{"r_{\text{real}} = \frac{1 + r_{\text{nominal}}}{1 + i_{\text{inflation}}} - 1 \approx r_{\text{nominal}} - i_{\text{inflation}}"}</Formula>
+          <Formula>{"r_{\\text{real}} = \\frac{1 + r_{\\text{nominal}}}{1 + i_{\\text{inflation}}} - 1 \\approx r_{\\text{nominal}} - i_{\\text{inflation}}"}</Formula>
           <p>
             If a stock portfolio produces a 10.0% nominal return during an economic climate experiencing 3.0% annual CPI inflation, your real wealth accumulation compounding rate is 6.80% per year.
           </p>

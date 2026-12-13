@@ -114,19 +114,19 @@ export default function RecipeScalerPage() {
           </p>
 
           <Formula>
-            {"\text{Batch Multiplier Factor } (M) = \frac{\text{Desired Yield (Servings)}}{\text{Original Yield (Servings)}}"}
+            {"\\text{Batch Multiplier Factor } (M) = \\frac{\\text{Desired Yield (Servings)}}{\\text{Original Yield (Servings)}}"}
           </Formula>
 
           <Formula>
-            {"\text{Baker's Percentage (\%)} = \left(\frac{\text{Ingredient Weight (g)}}{\text{Total Flour Weight (g)}}\right) \times 100"}
+            {"\\text{Baker's Percentage (\\%)} = \\left(\\frac{\\text{Ingredient Weight (g)}}{\\text{Total Flour Weight (g)}}\\right) \\times 100"}
           </Formula>
 
           <Formula>
-            {"\text{Pan Area Scaling Factor} = \frac{\text{Target Area } (\pi r_{\text{new}}^2)}{\text{Original Area } (\pi r_{\text{old}}^2)} = \frac{d_{\text{new}}^2}{d_{\text{old}}^2}"}
+            {"\\text{Pan Area Scaling Factor} = \\frac{\\text{Target Area } (\\pi r_{\\text{new}}^2)}{\\text{Original Area } (\\pi r_{\\text{old}}^2)} = \\frac{d_{\\text{new}}^2}{d_{\\text{old}}^2}"}
           </Formula>
 
           <Formula>
-            {"\text{Non-Linear Seasoning Scaling } (M > 2.0) = M^{0.85} \approx M \times 0.88"}
+            {"\\text{Non-Linear Seasoning Scaling } (M > 2.0) = M^{0.85} \\approx M \\times 0.88"}
           </Formula>
 
           <h2>Culinary Scaling Matrix & Component Adjustment Rules</h2>
@@ -171,7 +171,7 @@ export default function RecipeScalerPage() {
             <li>
               <strong>Batch Multiplier Calculation:</strong> Desired yield = 8 loaves. Original yield = 2 loaves.
               <Formula>
-                {"M = \frac{8}{2} = 4.0\,\text{Multiplier Factor}"}
+                {"M = \\frac{8}{2} = 4.0\\,\\text{Multiplier Factor}"}
               </Formula>
             </li>
             <li>
@@ -208,7 +208,7 @@ export default function RecipeScalerPage() {
           </p>
 
           <Formula>
-            {"\text{Area}_{8\text{-inch}} = \pi \times (4)^2 = 16\pi \approx 50.27\,\text{sq in}, \quad \text{Area}_{10\text{-inch}} = \pi \times (5)^2 = 25\pi \approx 78.54\,\text{sq in}"}
+            {"\\text{Area}_{8\\text{-inch}} = \\pi \\times (4)^2 = 16\\pi \\approx 50.27\\,\\text{sq in}, \\quad \\text{Area}_{10\\text{-inch}} = \\pi \\times (5)^2 = 25\\pi \\approx 78.54\\,\\text{sq in}"}
           </Formula>
 
           <p>

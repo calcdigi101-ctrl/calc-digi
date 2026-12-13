@@ -137,11 +137,11 @@ export default function WeekNumberCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             To determine the ISO week number W for any calendar date D, the algorithm first identifies the calendar date of the Thursday belonging to the current week:
           </p>
-          <Formula>{"\text{ThursdayDate}(D) = D + 4 - \text{DayOfWeekISO}(D)"}</Formula>
+          <Formula>{"\\text{ThursdayDate}(D) = D + 4 - \\text{DayOfWeekISO}(D)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Where DayOfWeekISO maps Monday to 1 through Sunday to 7. The ISO year Y_iso is defined as the Gregorian year of this Thursday anchor. The week number W is then derived from the ordinal day of the year (DayOfYear) of the Thursday anchor:
           </p>
-          <Formula>{"W = \left\lceil \frac{\text{DayOfYear}(\text{ThursdayDate}(D))}{7} \right\rceil = \left\lfloor \frac{10 + \text{DayOfYear}(D) - \text{DayOfWeekISO}(D)}{7} \right\rfloor"}</Formula>
+          <Formula>{"W = \\left\\lceil \\frac{\\text{DayOfYear}(\\text{ThursdayDate}(D))}{7} \\right\\rceil = \\left\\lfloor \\frac{10 + \\text{DayOfYear}(D) - \\text{DayOfWeekISO}(D)}{7} \\right\\rfloor"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             If this formula yields W = 0, the date belongs to the final week (Week 52 or 53) of the preceding ISO year. If it yields W = 53 in a year that does not satisfy the 53-week criterion, it rolls into Week 01 of the subsequent ISO year. To evaluate project sprint allocations, explore our <Link href="/calculators/datetime/workdays-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">workdays calculator</Link> and calculate milestone countdowns in our <Link href="/calculators/datetime/days-until-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">days until calculator</Link>.
           </p>

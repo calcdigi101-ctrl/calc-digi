@@ -57,7 +57,7 @@ export default function WaistToHeightRatioPage() {
       intro="Evaluate your cardiometabolic health and visceral fat accumulation using the universally validated Waist-to-Height Ratio (WHtR). Built on Dr. Margaret Ashwell's landmark clinical meta-analyses."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="\text{WHtR} = \frac{\text{Waist Circumference}}{\text{Standing Height}} \quad (\text{Threshold: } \text{WHtR} < 0.50)"
+      mathExpression="\\text{WHtR} = \\frac{\\text{Waist Circumference}}{\\text{Standing Height}} \\quad (\\text{Threshold: } \\text{WHtR} < 0.50)"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

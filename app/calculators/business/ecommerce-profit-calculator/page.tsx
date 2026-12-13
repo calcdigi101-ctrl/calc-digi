@@ -97,25 +97,25 @@ export default function EcommerceProfitCalculatorPage() {
             In digital commerce, store profitability is governed by four distinct contribution margin tiers. Contribution Margin 1 (CM1) measures gross product profit after direct production:
           </p>
           <Formula>
-            {"\text{CM1} = \text{Gross Merchandise Value (GMV)} - \text{Landed Product COGS}"}
+            {"\\text{CM1} = \\text{Gross Merchandise Value (GMV)} - \\text{Landed Product COGS}"}
           </Formula>
           <p>
             Contribution Margin 2 (CM2) subtracts direct pick, pack, and shipping fulfillment expenses:
           </p>
           <Formula>
-            {"\text{CM2} = \text{CM1} - \sum (\text{Outbound Freight} + \text{3PL Pick \& Pack} + \text{Packaging Material})"}
+            {"\\text{CM2} = \\text{CM1} - \\sum (\\text{Outbound Freight} + \\text{3PL Pick \\& Pack} + \\text{Packaging Material})"}
           </Formula>
           <p>
             Contribution Margin 3 (CM3), or Order Contribution Margin, subtracts variable payment processing fees and direct performance advertising outlays:
           </p>
           <Formula>
-            {"\text{CM3} = \text{CM2} - \text{Paid Ad Spend} - \text{Payment Gateway Fees (2.9\% + \$0.30/tx)}"}
+            {"\\text{CM3} = \\text{CM2} - \\text{Paid Ad Spend} - \\text{Payment Gateway Fees (2.9\\% + \\$0.30/tx)}"}
           </Formula>
           <p>
             Finally, Operating Net Profit subtracts fixed operating overhead (Shopify apps, corporate salaries, warehouse storage, and returns processing):
           </p>
           <Formula>
-            {"\text{Net Profit} = \text{CM3} - \text{Fixed Software Overhead} - \text{Net Return Losses}"}
+            {"\\text{Net Profit} = \\text{CM3} - \\text{Fixed Software Overhead} - \\text{Net Return Losses}"}
           </Formula>
           <p>
             Store founders integrate contribution tiers with <Link href="/calculators/business/break-even-calculator">store break-even calculations</Link>, evaluate long-term repurchase value via the <Link href="/calculators/business/ltv-calculator">customer lifetime value tool</Link>, and model sales discounting strategies using the <Link href="/calculators/business/discount-calculator">discount calculator</Link>.
@@ -209,7 +209,7 @@ export default function EcommerceProfitCalculatorPage() {
             To combat escalating customer acquisition costs, leading e-commerce operators focus on Owned Media retention channels: automated SMS and email lifecycle funnels that drive high-margin repeat purchases without incurring incremental ad spend. The mathematical formula for blended e-commerce equity is:
           </p>
           <Formula>
-            {"\text{Net Store Cashflow} = (\text{New Customers} \times \text{First-Order Margin}) + (\text{Repeat Customers} \times \text{Organic Margin})"}
+            {"\\text{Net Store Cashflow} = (\\text{New Customers} \\times \\text{First-Order Margin}) + (\\text{Repeat Customers} \\times \\text{Organic Margin})"}
           </Formula>
           <p>
             Because repeat orders bypass paid search and social media bidding auctions, organic customer reorders frequently achieve net profit margins exceeding 45%. Merchandisers integrate email revenue metrics with <Link href="/calculators/business/business-revenue-calculator">annualized revenue models</Link>, calculate sales tax obligations through the <Link href="/calculators/business/sales-tax-calculator">sales tax calculator</Link>, and evaluate capital returns using the <Link href="/calculators/business/roi-calculator">ROI calculator</Link>.

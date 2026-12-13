@@ -126,19 +126,19 @@ export default function TipCalculatorPage() {
           </p>
 
           <Formula>
-            {"\text{Tip Amount (\$)} = \text{Subtotal (\$)} \times \left(\frac{\text{Tip \%}}{100}\right)"}
+            {"\\text{Tip Amount (\\$)} = \\text{Subtotal (\\$)} \\times \\left(\\frac{\\text{Tip \\%}}{100}\\right)"}
           </Formula>
 
           <Formula>
-            {"\text{Grand Total (\$)} = \text{Subtotal} + \text{Tip Amount} + \left(\text{Subtotal} \times \frac{\text{Sales Tax \%}}{100}\right)"}
+            {"\\text{Grand Total (\\$)} = \\text{Subtotal} + \\text{Tip Amount} + \\left(\\text{Subtotal} \\times \\frac{\\text{Sales Tax \\%}}{100}\\right)"}
           </Formula>
 
           <Formula>
-            {"\text{Per Diner Share (\$)} = \frac{\text{Grand Total (\$)}}{\text{Number of Diners (N)}}"}
+            {"\\text{Per Diner Share (\\$)} = \\frac{\\text{Grand Total (\\$)}}{\\text{Number of Diners (N)}}"}
           </Formula>
 
           <Formula>
-            {"\text{Post-Tax vs Pre-Tax Discrepancy} = \text{Tax (\$)} \times \left(\frac{\text{Tip \%}}{100}\right)"}
+            {"\\text{Post-Tax vs Pre-Tax Discrepancy} = \\text{Tax (\\$)} \\times \\left(\\frac{\\text{Tip \\%}}{100}\\right)"}
           </Formula>
 
           <h2>Standard Hospitality Gratuity Percentiles & Service Modality Table</h2>
@@ -183,25 +183,25 @@ export default function TipCalculatorPage() {
             <li>
               <strong>Local Sales Tax:</strong> State and municipal dining tax of 8.875%:
               <Formula>
-                {"\text{Sales Tax} = \$200.00 \times 0.08875 = \$17.75"}
+                {"\\text{Sales Tax} = \\$200.00 \\times 0.08875 = \\$17.75"}
               </Formula>
             </li>
             <li>
               <strong>Standard Service Gratuity (20%):</strong> Calculated on the $200.00 pre-tax subtotal:
               <Formula>
-                {"\text{Tip Amount} = \$200.00 \times 0.20 = \$40.00"}
+                {"\\text{Tip Amount} = \\$200.00 \\times 0.20 = \\$40.00"}
               </Formula>
             </li>
             <li>
               <strong>Grand Total Bill:</strong>
               <Formula>
-                {"\text{Grand Total} = \$200.00\,(\text{subtotal}) + \$17.75\,(\text{tax}) + \$40.00\,(\text{tip}) = \$257.75"}
+                {"\\text{Grand Total} = \\$200.00\\,(\\text{subtotal}) + \\$17.75\\,(\\text{tax}) + \\$40.00\\,(\\text{tip}) = \\$257.75"}
               </Formula>
             </li>
             <li>
               <strong>Equal Per-Person Split (4 Diners):</strong>
               <Formula>
-                {"\text{Per Person} = \frac{\$257.75}{4} = \$64.44\,\text{per person}"}
+                {"\\text{Per Person} = \\frac{\\$257.75}{4} = \\$64.44\\,\\text{per person}"}
               </Formula>
               (Each diner contributes $50.00 food/beverage, $4.44 tax, and $10.00 gratuity).
             </li>

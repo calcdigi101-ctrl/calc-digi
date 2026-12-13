@@ -24,7 +24,7 @@ export default function Page() {
       intro="Calculate your true net cryptocurrency profit and loss. Deduct exchange maker/taker commissions, network blockchain gas fees, and statutory short-term versus long-term capital gains tax liabilities."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Net Crypto Profit} = (V_{\text{exit}} - \text{Fees}_{\text{exit}} - \text{Gas}_{\text{out}}) - (V_{\text{entry}} + \text{Fees}_{\text{entry}} + \text{Gas}_{\text{in}}) - \text{Taxes}"
+      mathExpression="\\text{Net Crypto Profit} = (V_{\\text{exit}} - \\text{Fees}_{\\text{exit}} - \\text{Gas}_{\\text{out}}) - (V_{\\text{entry}} + \\text{Fees}_{\\text{entry}} + \\text{Gas}_{\\text{in}}) - \\text{Taxes}"
       article={
         <>
           <h2>Direct Answer: How Are Net Crypto Profit &amp; Capital Gains Calculated?</h2>
@@ -42,19 +42,19 @@ export default function Page() {
             Your <strong>Adjusted Cost Basis</strong> incorporates the purchase price plus all acquisition fees and network gas costs:
           </p>
 
-          <Formula>{"\text{Adjusted Cost Basis} = (P_{\text{buy}} \times Q) + \text{Fee}_{\text{exchange, in}} + \text{Gas}_{\text{blockchain, in}}"}</Formula>
+          <Formula>{"\\text{Adjusted Cost Basis} = (P_{\\text{buy}} \\times Q) + \\text{Fee}_{\\text{exchange, in}} + \\text{Gas}_{\\text{blockchain, in}}"}</Formula>
           <p>
             Your <strong>Net Sales Proceeds</strong> represent the liquidation gross value minus exit trading fees and gas costs:
           </p>
-          <Formula>{"\text{Net Proceeds} = (P_{\text{sell}} \times Q) - \text{Fee}_{\text{exchange, out}} - \text{Gas}_{\text{blockchain, out}}"}</Formula>
+          <Formula>{"\\text{Net Proceeds} = (P_{\\text{sell}} \\times Q) - \\text{Fee}_{\\text{exchange, out}} - \\text{Gas}_{\\text{blockchain, out}}"}</Formula>
           <p>
             The <strong>Pre-Tax Realized Profit (Capital Gain)</strong> is:
           </p>
-          <Formula>{"\text{Realized Capital Gain} = \text{Net Proceeds} - \text{Adjusted Cost Basis}"}</Formula>
+          <Formula>{"\\text{Realized Capital Gain} = \\text{Net Proceeds} - \\text{Adjusted Cost Basis}"}</Formula>
           <p>
             Finally, <strong>After-Tax Net Profit</strong> accounts for the investor&rsquo;s holding period tax classification:
           </p>
-          <Formula>{"\text{After-Tax Profit} = \text{Realized Capital Gain} \times (1 - t_{\text{effective}}) \quad \text{where } t \in \{t_{\text{short-term}}, t_{\text{long-term}}\}"}</Formula>
+          <Formula>{"\\text{After-Tax Profit} = \\text{Realized Capital Gain} \\times (1 - t_{\\text{effective}}) \\quad \\text{where } t \\in \\{t_{\\text{short-term}}, t_{\\text{long-term}}\\}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>

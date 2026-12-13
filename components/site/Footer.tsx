@@ -1,6 +1,6 @@
 "use client";
 
-import { CATEGORIES, categoryPath, type CategoryId } from "@/lib/calculators";
+import { CATEGORIES, TOTAL_CALCULATOR_COUNT, categoryPath, type CategoryId } from "@/lib/calculators";
 
 const POPULAR_TOOLS: [string, string][] = [
   ["Mortgage Calculator", "/calculators/finance/mortgage-calculator"],
@@ -21,7 +21,7 @@ const GUIDES_LINKS: [string, string][] = [
 ];
 
 const PLATFORM_LINKS: [string, string][] = [
-  ["All 20 Categories (341+ Tools)", "/calculators"],
+  [`All ${CATEGORIES.length} Categories (${TOTAL_CALCULATOR_COUNT} Tools)`, "/calculators"],
   ["Ask CalcDigi AI Assistant", "/#ai-assistant"],
   ["Learning Center & Guides", "/pages/blog"],
   ["Frequently Asked Questions", "/#faq"],

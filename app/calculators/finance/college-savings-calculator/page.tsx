@@ -19,7 +19,7 @@ export default function Page() {
       intro="Project total 4-year college tuition expenses, room and board costs, and required monthly 529 plan contributions. Model tuition inflation rates alongside compound investment returns."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="FV_{\text{tuition}} = C_{\text{annual}} \times (1 + g)^t \times \left[ \frac{1 - (1+g)^4 (1+r)^{-4}}{r - g} \right]"
+      mathExpression="FV_{\\text{tuition}} = C_{\\text{annual}} \\times (1 + g)^t \\times \\left[ \\frac{1 - (1+g)^4 (1+r)^{-4}}{r - g} \\right]"
       article={
         <>
           <h2>Direct Answer: How to Project College Tuition Costs &amp; 529 Savings Targets</h2>
@@ -34,14 +34,14 @@ export default function Page() {
 
           <h2>Actuarial Mathematics of Tuition Inflation &amp; 529 Annuity Modeling</h2>
           <p>
-            Let <Formula>{"C_{\text{current}}"}</Formula> be current annual comprehensive college costs (tuition, fees, room, and board). If a child matriculates in <em>t</em> years, the projected cost for year 1 of college <Formula>{"C_1"}</Formula> under annual tuition inflation rate <em>g</em> is:
+            Let <Formula>{"C_{\\text{current}}"}</Formula> be current annual comprehensive college costs (tuition, fees, room, and board). If a child matriculates in <em>t</em> years, the projected cost for year 1 of college <Formula>{"C_1"}</Formula> under annual tuition inflation rate <em>g</em> is:
           </p>
 
-          <Formula>{"C_1 = C_{\text{current}} \times (1 + g)^t"}</Formula>
+          <Formula>{"C_1 = C_{\\text{current}} \\times (1 + g)^t"}</Formula>
           <p>
             Because college spans four consecutive academic years while the remaining 529 balance continues to earn annual investment return <em>r</em> during matriculation, the present value of the 4-year tuition obligation at matriculation date is:
           </p>
-          <Formula>{"FV_{\text{tuition}} = C_1 \times \sum_{k=0}^{3} \left( \frac{1 + g}{1 + r} \right)^k"}</Formula>
+          <Formula>{"FV_{\\text{tuition}} = C_1 \\times \\sum_{k=0}^{3} \\left( \\frac{1 + g}{1 + r} \\right)^k"}</Formula>
           <p>
             Where:
             <br />• <strong>FV_tuition</strong> = Total capital sum required in the 529 plan upon child&rsquo;s matriculation ($)
@@ -54,28 +54,28 @@ export default function Page() {
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
-            Consider parents opening a 529 account for a <strong>newborn infant</strong> (<Formula>{"t = 18 \text{ years until enrollment}"}</Formula>) aiming to fund an in-state public university currently costing <strong>$28,000 per year</strong>, assuming <strong>4.50% annual tuition inflation</strong> (<Formula>{"g = 0.045"}</Formula>), <strong>7.00% annual 529 portfolio return</strong> (<Formula>{"r = 0.070, r/12 = 0.005833"}</Formula>), and <strong>$5,000 initial seed gift</strong>:
+            Consider parents opening a 529 account for a <strong>newborn infant</strong> (<Formula>{"t = 18 \\text{ years until enrollment}"}</Formula>) aiming to fund an in-state public university currently costing <strong>$28,000 per year</strong>, assuming <strong>4.50% annual tuition inflation</strong> (<Formula>{"g = 0.045"}</Formula>), <strong>7.00% annual 529 portfolio return</strong> (<Formula>{"r = 0.070, r/12 = 0.005833"}</Formula>), and <strong>$5,000 initial seed gift</strong>:
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Project Freshman Year Annual Tuition (t = 18).</strong>
-              <Formula>{"C_1 = \$28{,}000 \times (1 + 0.045)^{18} = \$28{,}000 \times 2.20848 = \$61{,}837.40"}</Formula>
+              <Formula>{"C_1 = \\$28{,}000 \\times (1 + 0.045)^{18} = \\$28{,}000 \\times 2.20848 = \\$61{,}837.40"}</Formula>
             </li>
             <li>
               <strong>Step 2: Calculate total 4-year educational obligation at enrollment.</strong> Summing across 4 academic years adjusted for ongoing return during college yields a target 529 funding need of:
-              <Formula>{"FV_{\text{tuition}} \approx \$232{,}450.00"}</Formula>
+              <Formula>{"FV_{\\text{tuition}} \\approx \\$232{,}450.00"}</Formula>
             </li>
             <li>
               <strong>Step 3: Calculate future growth of $5,000 seed deposit over 18 years.</strong>
-              <Formula>{"FV_{\text{seed}} = \$5{,}000 \times (1 + 0.070)^{18} = \$5{,}000 \times 3.37993 = \$16{,}899.65"}</Formula>
+              <Formula>{"FV_{\\text{seed}} = \\$5{,}000 \\times (1 + 0.070)^{18} = \\$5{,}000 \\times 3.37993 = \\$16{,}899.65"}</Formula>
             </li>
             <li>
               <strong>Step 4: Determine net remaining funding shortfall.</strong>
-              <Formula>{"\text{Target Shortfall} = \$232{,}450.00 - \$16{,}899.65 = \$215{,}550.35"}</Formula>
+              <Formula>{"\\text{Target Shortfall} = \\$232{,}450.00 - \\$16{,}899.65 = \\$215{,}550.35"}</Formula>
             </li>
             <li>
-              <strong>Step 5: Solve for required monthly 529 contribution (PMT).</strong> Over 216 monthly contributions (<Formula>{"18 \times 12 = 216"}</Formula>) at periodic rate 0.005833, the monthly annuity factor is 427.65:
-              <Formula>{"PMT = \frac{\$215{,}550.35}{427.65} = \$504.03 \text{ / month}"}</Formula>
+              <strong>Step 5: Solve for required monthly 529 contribution (PMT).</strong> Over 216 monthly contributions (<Formula>{"18 \\times 12 = 216"}</Formula>) at periodic rate 0.005833, the monthly annuity factor is 427.65:
+              <Formula>{"PMT = \\frac{\\$215{,}550.35}{427.65} = \\$504.03 \\text{ / month}"}</Formula>
               Saving <strong>$504/month</strong> starting at birth fully funds the entire 4-year degree without student debt. Total out-of-pocket cash paid is $113,870; tax-free 529 investment growth pays the remaining $118,580.
             </li>
           </ol>

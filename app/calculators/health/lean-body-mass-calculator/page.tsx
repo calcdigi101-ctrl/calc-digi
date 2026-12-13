@@ -55,7 +55,7 @@ export default function LeanBodyMassPage() {
       intro="Accurately determine your Lean Body Mass (LBM), skeletal muscle reserve, and Fat-Free Mass Index (FFMI) using the three clinical gold-standard equations: Boer, James, and Hume."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="LBM_{Boer} = 0.407 \cdot W + 0.267 \cdot H - 19.2 \;(\text{male})"
+      mathExpression="LBM_{Boer} = 0.407 \\cdot W + 0.267 \\cdot H - 19.2 \\;(\\text{male})"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

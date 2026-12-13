@@ -19,7 +19,7 @@ export default function Page() {
       intro="Determine your target liquid emergency cash cushion based on monthly essential expenses, household income stability, and dependent obligations. Project monthly savings accumulation schedules."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Emergency Cushion} = M_{\text{runway}} \times \sum (\text{Essential Non-Discretionary Expenses})"
+      mathExpression="\\text{Emergency Cushion} = M_{\\text{runway}} \\times \\sum (\\text{Essential Non-Discretionary Expenses})"
       article={
         <>
           <h2>Direct Answer: How to Size Your Emergency Fund &amp; Calculate Cash Runway</h2>
@@ -34,11 +34,11 @@ export default function Page() {
 
           <h2>Actuarial Mathematics of Emergency Fund Sizing &amp; Accumulation Timelines</h2>
           <p>
-            To compute the target emergency cushion <Formula>{"E_{\text{target}}"}</Formula>, aggregate essential non-discretionary living expenses <Formula>{"B_{\text{essential}}"}</Formula> and multiply by target runway months <Formula>{"M_{\text{runway}}"}</Formula>:
+            To compute the target emergency cushion <Formula>{"E_{\\text{target}}"}</Formula>, aggregate essential non-discretionary living expenses <Formula>{"B_{\\text{essential}}"}</Formula> and multiply by target runway months <Formula>{"M_{\\text{runway}}"}</Formula>:
           </p>
 
-          <Formula>{"B_{\text{essential}} = \text{Housing} + \text{Utilities} + \text{Groceries} + \text{Insurance} + \text{Min Debt Service} + \text{Healthcare}"}</Formula>
-          <Formula>{"E_{\text{target}} = B_{\text{essential}} \times M_{\text{runway}}"}</Formula>
+          <Formula>{"B_{\\text{essential}} = \\text{Housing} + \\text{Utilities} + \\text{Groceries} + \\text{Insurance} + \\text{Min Debt Service} + \\text{Healthcare}"}</Formula>
+          <Formula>{"E_{\\text{target}} = B_{\\text{essential}} \\times M_{\\text{runway}}"}</Formula>
           <p>
             Where:
             <br />• <strong>E_target</strong> = Total target liquid emergency fund balance ($)
@@ -46,34 +46,34 @@ export default function Page() {
             <br />• <strong>M_runway</strong> = Target cash runway duration in months (typically 3, 6, or 9 months)
           </p>
           <p>
-            If you have existing cash reserves <Formula>{"E_{\text{current}}"}</Formula> and commit a fixed monthly savings transfer <em>PMT</em> into a high-yield account earning interest <em>r</em>, the number of months <em>T</em> required to reach the target is:
+            If you have existing cash reserves <Formula>{"E_{\\text{current}}"}</Formula> and commit a fixed monthly savings transfer <em>PMT</em> into a high-yield account earning interest <em>r</em>, the number of months <em>T</em> required to reach the target is:
           </p>
-          <Formula>{"T = \frac{\ln\left[ 1 + \frac{(E_{\text{target}} - E_{\text{current}}) \times (r/12)}{PMT} \right]}{\ln(1 + r/12)}"}</Formula>
+          <Formula>{"T = \\frac{\\ln\\left[ 1 + \\frac{(E_{\\text{target}} - E_{\\text{current}}) \\times (r/12)}{PMT} \\right]}{\\ln(1 + r/12)}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
-            Consider a household with <strong>$4,500 in monthly essential non-discretionary expenses</strong> ($2,200 mortgage/rent, $400 utilities, $700 groceries, $400 health/auto insurance, $500 minimum debt payments, and $300 critical care), targeting a <strong>6-month emergency runway</strong> (<Formula>{"M_{\text{runway}} = 6"}</Formula>), with <strong>$3,000 in starting seed savings</strong> and a committed <strong>$600 per month savings transfer</strong> into a <strong>4.50% APY High-Yield Savings Account</strong> (<Formula>{"r = 0.045 / 12 = 0.00375"}</Formula>):
+            Consider a household with <strong>$4,500 in monthly essential non-discretionary expenses</strong> ($2,200 mortgage/rent, $400 utilities, $700 groceries, $400 health/auto insurance, $500 minimum debt payments, and $300 critical care), targeting a <strong>6-month emergency runway</strong> (<Formula>{"M_{\\text{runway}} = 6"}</Formula>), with <strong>$3,000 in starting seed savings</strong> and a committed <strong>$600 per month savings transfer</strong> into a <strong>4.50% APY High-Yield Savings Account</strong> (<Formula>{"r = 0.045 / 12 = 0.00375"}</Formula>):
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Calculate target emergency fund balance.</strong>
-              <Formula>{"E_{\text{target}} = \$4{,}500 \times 6 = \$27{,}000.00"}</Formula>
+              <Formula>{"E_{\\text{target}} = \\$4{,}500 \\times 6 = \\$27{,}000.00"}</Formula>
             </li>
             <li>
               <strong>Step 2: Determine net remaining savings shortfall.</strong>
-              <Formula>{"\text{Savings Shortfall} = \$27{,}000 - \$3{,}000 = \$24{,}000.00"}</Formula>
+              <Formula>{"\\text{Savings Shortfall} = \\$27{,}000 - \\$3{,}000 = \\$24{,}000.00"}</Formula>
             </li>
             <li>
               <strong>Step 3: Evaluate monthly compounding accumulation equation.</strong>
-              <Formula>{"\frac{\text{Shortfall} \times r}{PMT} = \frac{\$24{,}000 \times 0.00375}{\$600} = \frac{\$90.00}{\$600} = 0.1500"}</Formula>
-              <Formula>{"\ln(1 + 0.1500) = \ln(1.1500) = 0.139762, \quad \ln(1 + 0.00375) = 0.003743"}</Formula>
+              <Formula>{"\\frac{\\text{Shortfall} \\times r}{PMT} = \\frac{\\$24{,}000 \\times 0.00375}{\\$600} = \\frac{\\$90.00}{\\$600} = 0.1500"}</Formula>
+              <Formula>{"\\ln(1 + 0.1500) = \\ln(1.1500) = 0.139762, \\quad \\ln(1 + 0.00375) = 0.003743"}</Formula>
             </li>
             <li>
               <strong>Step 4: Solve for months required (T).</strong>
-              <Formula>{"T = \frac{0.139762}{0.003743} = 37.34 \text{ months (approx. 3 years and 1 month)}"}</Formula>
+              <Formula>{"T = \\frac{0.139762}{0.003743} = 37.34 \\text{ months (approx. 3 years and 1 month)}"}</Formula>
             </li>
             <li>
-              <strong>Step 5: Compare out-of-pocket deposits vs earned interest.</strong> Over 37.3 months, out-of-pocket transfers equal <Formula>{"\$3{,}000 + (\$600 \times 37.34) = \$25{,}404.00"}</Formula>. The HYSA generates <strong>$1,596.00 in compound interest</strong>, shaving over 2.5 months off the funding journey.
+              <strong>Step 5: Compare out-of-pocket deposits vs earned interest.</strong> Over 37.3 months, out-of-pocket transfers equal <Formula>{"\\$3{,}000 + (\\$600 \\times 37.34) = \\$25{,}404.00"}</Formula>. The HYSA generates <strong>$1,596.00 in compound interest</strong>, shaving over 2.5 months off the funding journey.
             </li>
           </ol>
 

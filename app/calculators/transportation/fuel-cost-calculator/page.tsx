@@ -114,19 +114,19 @@ export default function FuelCostCalculatorPage() {
           </p>
 
           <Formula>
-            {"\text{Total Fuel Cost (\$)} = \left(\frac{\text{Trip Distance (Miles)}}{\text{Vehicle MPG}}\right) \times P_{\text{fuel/gal}}"}
+            {"\\text{Total Fuel Cost (\\$)} = \\left(\\frac{\\text{Trip Distance (Miles)}}{\\text{Vehicle MPG}}\\right) \\times P_{\\text{fuel/gal}}"}
           </Formula>
 
           <Formula>
-            {"\text{Driving Fuel Cost Per Mile} = \frac{P_{\text{fuel/gal}}}{\text{Vehicle MPG}}"}
+            {"\\text{Driving Fuel Cost Per Mile} = \\frac{P_{\\text{fuel/gal}}}{\\text{Vehicle MPG}}"}
           </Formula>
 
           <Formula>
-            {"\text{Cost Per 100 Miles} = \left(\frac{100}{\text{MPG}}\right) \times P_{\text{fuel/gal}}"}
+            {"\\text{Cost Per 100 Miles} = \\left(\\frac{100}{\\text{MPG}}\\right) \\times P_{\\text{fuel/gal}}"}
           </Formula>
 
           <Formula>
-            {"\text{Passenger Equal Split (\$)} = \frac{\text{Total Trip Fuel Outlay}}{\text{Number of Travelers (N)}}"}
+            {"\\text{Passenger Equal Split (\\$)} = \\frac{\\text{Total Trip Fuel Outlay}}{\\text{Number of Travelers (N)}}"}
           </Formula>
 
           <h2>Vehicle Segment Fuel Cost Comparison Matrix: 500-Mile Road Trip</h2>
@@ -169,19 +169,19 @@ export default function FuelCostCalculatorPage() {
             <li>
               <strong>Total Fuel Volume Consumed:</strong>
               <Formula>
-                {"\text{Gallons} = \frac{650.0\,\text{miles}}{27.0\,\text{MPG}} = 24.07\,\text{gallons} = 91.13\,\text{Liters}"}
+                {"\\text{Gallons} = \\frac{650.0\\,\\text{miles}}{27.0\\,\\text{MPG}} = 24.07\\,\\text{gallons} = 91.13\\,\\text{Liters}"}
               </Formula>
             </li>
             <li>
               <strong>Total Fuel Outlay:</strong>
               <Formula>
-                {"\text{Total Fuel Cost} = 24.074\,\text{gallons} \times \$3.80/\text{gal} = \$91.48"}
+                {"\\text{Total Fuel Cost} = 24.074\\,\\text{gallons} \\times \\$3.80/\\text{gal} = \\$91.48"}
               </Formula>
             </li>
             <li>
               <strong>Driving Cost Per Mile:</strong>
               <Formula>
-                {"\text{Cost/Mile} = \frac{\$91.48}{650\,\text{miles}} = \$0.1407/\text{mile} \quad (\$14.07/100\,\text{miles})"}
+                {"\\text{Cost/Mile} = \\frac{\\$91.48}{650\\,\\text{miles}} = \\$0.1407/\\text{mile} \\quad (\\$14.07/100\\,\\text{miles})"}
               </Formula>
             </li>
             <li>

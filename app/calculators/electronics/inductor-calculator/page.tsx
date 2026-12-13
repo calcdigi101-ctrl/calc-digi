@@ -99,15 +99,15 @@ export default function InductorCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The fundamental relationship for induced back-electromotive force (v_L(t)) as a function of the time rate of change of current (di/dt) is:
           </p>
-          <Formula>{"v_L(t) = L \frac{di(t)}{dt}"}</Formula>
+          <Formula>{"v_L(t) = L \\frac{di(t)}{dt}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             When excited by a steady-state sinusoidal AC signal of frequency (f, in Hertz), inductive reactance (X_L, in Ohms) is defined as:
           </p>
-          <Formula>{"X_L = 2 \pi f L = \omega L"}</Formula>
+          <Formula>{"X_L = 2 \\pi f L = \\omega L"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The total magnetic potential energy (E, in Joules) stored within the surrounding magnetic field and Quality Factor (Q) are computed as:
           </p>
-          <Formula>{"E = \frac{1}{2} L I^2, \quad Q = \frac{\omega L}{R_{DCR}}"}</Formula>
+          <Formula>{"E = \\frac{1}{2} L I^2, \\quad Q = \\frac{\\omega L}{R_{DCR}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For three-phase motor windings and reactive energy billing, calculate parameters in our <Link href="/calculators/electronics/three-phase-power-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">three phase power calculator</Link> and calculate circuit power in our <Link href="/calculators/electronics/power-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">power calculator</Link>.
           </p>
@@ -171,7 +171,7 @@ export default function InductorCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             At the Self-Resonant Frequency (SRF), inductive reactance equals parasitic capacitive reactance:
           </p>
-          <Formula>{"f_{SRF} = \frac{1}{2 \pi \sqrt{L \times C_p}}"}</Formula>
+          <Formula>{"f_{SRF} = \\frac{1}{2 \\pi \\sqrt{L \\times C_p}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Above the SRF, capacitive reactance dominates, and the component effectively ceases to function as an inductor, instead behaving as a shunt capacitor. High-frequency RF circuit designs must always verify that operating frequencies remain well below the manufacturer&apos;s published SRF rating.
           </p>
@@ -211,7 +211,7 @@ export default function InductorCalculatorPage() {
             To store substantial physical magnetic energy (E = (1 / 2) L I²), engineers deliberately introduce an air gap into the magnetic core structure. Because the magnetic permeability of air (µ_0) is thousands of times lower than the surrounding ferrite, nearly all of the magnetic reluctance and stored energy concentrates directly within the physical volume of the air gap:
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            <Formula>{"E_{gap} \approx \frac{B^2}{2 \mu_0} \times A \times l_{gap}"}</Formula>
+            <Formula>{"E_{gap} \\approx \\frac{B^2}{2 \\mu_0} \\times A \\times l_{gap}"}</Formula>
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Alternatively, composite powdered-iron cores feature millions of microscopic non-magnetic binder gaps distributed uniformly throughout the core matrix (&lsquo;distributed air gap&rsquo;), providing smooth soft-saturation characteristics ideal for high-current automotive power inductors.

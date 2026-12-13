@@ -97,19 +97,19 @@ export default function BreakEvenCalculatorPage() {
             Cost-Volume-Profit (CVP) analysis examines the interaction between product selling prices, production volume, variable expenses, and fixed operational burdens. The fundamental profit equation is expressed as:
           </p>
           <Formula>
-            {"\text{Operating Income} = (P \cdot Q) - (V \cdot Q) - F = Q \cdot (P - V) - F"}
+            {"\\text{Operating Income} = (P \\cdot Q) - (V \\cdot Q) - F = Q \\cdot (P - V) - F"}
           </Formula>
           <p>
             Where P is the unit selling price, V is the direct variable cost per unit, F is total fixed overhead costs per reporting period, and Q is the sales volume in units. Setting operating income to zero derives the break-even volume (Q_BEP):
           </p>
           <Formula>
-            {"Q_{\text{BEP}} = \frac{F}{P - V} = \frac{F}{\text{Contribution Margin per Unit}}"}
+            {"Q_{\\text{BEP}} = \\frac{F}{P - V} = \\frac{F}{\\text{Contribution Margin per Unit}}"}
           </Formula>
           <p>
             The contribution margin ratio (CMR) represents the percentage of each revenue dollar available to amortize fixed overhead and generate operating income:
           </p>
           <Formula>
-            {"\text{CMR} = \frac{P - V}{P} = 1 - \frac{V}{P}, \quad \text{Break-Even Revenue} = \frac{F}{\text{CMR}}"}
+            {"\\text{CMR} = \\frac{P - V}{P} = 1 - \\frac{V}{P}, \\quad \\text{Break-Even Revenue} = \\frac{F}{\\text{CMR}}"}
           </Formula>
           <p>
             When financial planners establish pricing strategies, they integrate unit cost benchmarks from the <Link href="/calculators/business/markup-calculator">product markup calculator</Link> and monitor customer acquisition economics via the <Link href="/calculators/business/cac-calculator">customer acquisition cost calculator</Link> to ensure sales commissions do not erode variable margins.
@@ -204,7 +204,7 @@ export default function BreakEvenCalculatorPage() {
             Under International Financial Reporting Standards (IFRS) and GAAP managerial accounting, cost segregation requires rigorous statistical separation of mixed costs using regression analysis or high-low methodologies. Operating Leverage measures the sensitivity of net operating income to percentage changes in revenue:
           </p>
           <Formula>
-            {"\text{Degree of Operating Leverage (DOL)} = \frac{\text{Total Contribution Margin}}{\text{Net Operating Income}} = \frac{Q \cdot (P - V)}{Q \cdot (P - V) - F}"}
+            {"\\text{Degree of Operating Leverage (DOL)} = \\frac{\\text{Total Contribution Margin}}{\\text{Net Operating Income}} = \\frac{Q \\cdot (P - V)}{Q \\cdot (P - V) - F}"}
           </Formula>
           <p>
             A high degree of operating leverage amplifies profit growth during economic expansions but dramatically elevates downside vulnerability during demand contractions. Corporate controllers monitor working capital ratios, evaluate labor costs via the <Link href="/calculators/business/employee-cost-calculator">employee fully loaded cost calculator</Link>, and optimize distributor margins through the <Link href="/calculators/business/wholesale-price-calculator">wholesale pricing calculator</Link>.
@@ -219,7 +219,7 @@ export default function BreakEvenCalculatorPage() {
             Commercial enterprises rarely manufacture or sell a single standalone product. In multi-product retail and contract manufacturing environments, establishing an accurate break-even threshold requires calculating the Weighted Average Contribution Margin (WACM) based on each product line &apos;s proportional share of total sales:
           </p>
           <Formula>
-            {"\text{WACM} = \sum_{i=1}^{n} \left( \text{CM}_i \times \%\text{Sales Mix}_i \right), \quad \text{Break-Even Package Units} = \frac{\text{Total Fixed Costs}}{\text{WACM}}"}
+            {"\\text{WACM} = \\sum_{i=1}^{n} \\left( \\text{CM}_i \\times \\%\\text{Sales Mix}_i \\right), \\quad \\text{Break-Even Package Units} = \\frac{\\text{Total Fixed Costs}}{\\text{WACM}}"}
           </Formula>
           <p>
             When customer purchasing patterns shift toward low-margin promotional items, the overall composite contribution margin compresses, artificially forcing the required sales volume higher to cover fixed factory overhead. Operations planners combine composite sales mix modeling with wholesale discounts via the <Link href="/calculators/business/wholesale-price-calculator">wholesale price calculator</Link> and account for physical inventory losses using the <Link href="/calculators/business/shrinkage-calculator">inventory shrinkage calculator</Link> to ensure audited gross margins reflect true dock-to-consumer realizations.

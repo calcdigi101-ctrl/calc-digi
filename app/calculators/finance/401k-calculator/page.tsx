@@ -19,7 +19,7 @@ export default function Page() {
       intro="Project your 401(k) retirement nest egg, employer matching contributions, tax-deferred compounding, and terminal distribution balances under current IRS contribution limits."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Total 401k Contribution} = C_{\text{employee}} + \min(S \times m_{\text{cap}}, \; S \times C_{\text{rate}} \times m_{\text{match}})"
+      mathExpression="\\text{Total 401k Contribution} = C_{\\text{employee}} + \\min(S \\times m_{\\text{cap}}, \\; S \\times C_{\\text{rate}} \\times m_{\\text{match}})"
       article={
         <>
           <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20 text-sm leading-relaxed mb-6">
@@ -40,7 +40,7 @@ export default function Page() {
             The annual capital inflow into an employee&rsquo;s 401(k) combining salary deferrals and corporate matching formulas is governed by:
           </p>
 
-          <Formula>{"C_{\text{annual}} = (S \times c_{\text{employee}}) + \min\left( S \times m_{\text{cap}}, \; S \times c_{\text{employee}} \times m_{\text{match}} \right)"}</Formula>
+          <Formula>{"C_{\\text{annual}} = (S \\times c_{\\text{employee}}) + \\min\\left( S \\times m_{\\text{cap}}, \\; S \\times c_{\\text{employee}} \\times m_{\\text{match}} \\right)"}</Formula>
           <p>
             Where:
             <br />• <strong>S</strong> = Annual gross employee compensation ($)
@@ -51,7 +51,7 @@ export default function Page() {
           <p>
             The future accumulated retirement balance <em>FV</em> after <em>t</em> working years with annual wage growth <em>g</em> and investment portfolio return <em>r</em> is:
           </p>
-          <Formula>{"FV = PV_0(1 + r)^t + \sum_{k=1}^{t} C_{\text{annual}, k} \times (1 + r)^{t - k}"}</Formula>
+          <Formula>{"FV = PV_0(1 + r)^t + \\sum_{k=1}^{t} C_{\\text{annual}, k} \\times (1 + r)^{t - k}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -60,22 +60,22 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Compute employee annual salary contribution.</strong>
-              <Formula>{"C_{\text{employee}} = \$100{,}000 \times 0.06 = \$6{,}000.00 \text{ / year}"}</Formula>
+              <Formula>{"C_{\\text{employee}} = \\$100{,}000 \\times 0.06 = \\$6{,}000.00 \\text{ / year}"}</Formula>
             </li>
             <li>
               <strong>Step 2: Calculate corporate employer matching addition.</strong> The company matches 50% of the first 6%:
-              <Formula>{"C_{\text{match}} = \$6{,}000 \times 0.50 = \$3{,}000.00 \text{ / year (an immediate +50\% instant return)}"}</Formula>
+              <Formula>{"C_{\\text{match}} = \\$6{,}000 \\times 0.50 = \\$3{,}000.00 \\text{ / year (an immediate +50\\% instant return)}"}</Formula>
             </li>
             <li>
               <strong>Step 3: Determine total combined annual 401(k) cash inflow.</strong>
-              <Formula>{"C_{\text{annual}} = \$6{,}000 + \$3{,}000 = \$9{,}000.00 \text{ / year (\$750.00 / month)}"}</Formula>
+              <Formula>{"C_{\\text{annual}} = \\$6{,}000 + \\$3{,}000 = \\$9{,}000.00 \\text{ / year (\\$750.00 / month)}"}</Formula>
             </li>
             <li>
               <strong>Step 4: Solve for terminal 30-year nest egg (FV).</strong> At 8.00% annual return over 30 years, the ordinary annuity future value factor is 113.283:
-              <Formula>{"FV = \$9{,}000 \times 113.2832 = \$1{,}019{,}549.00"}</Formula>
+              <Formula>{"FV = \\$9{,}000 \\times 113.2832 = \\$1{,}019{,}549.00"}</Formula>
             </li>
             <li>
-              <strong>Step 5: Isolate employee contributions vs employer cash vs compound growth.</strong> Total employee out-of-pocket payroll contributions equal <Formula>{"\$6{,}000 \times 30 = \$180{,}000.00"}</Formula>. Employer match adds <Formula>{"\$3{,}000 \times 30 = \$90{,}000.00"}</Formula>. Compound investment growth generates <Formula>{"\$1{,}019{,}549 - \$270{,}000 = \$749{,}549.00"}</Formula>.
+              <strong>Step 5: Isolate employee contributions vs employer cash vs compound growth.</strong> Total employee out-of-pocket payroll contributions equal <Formula>{"\\$6{,}000 \\times 30 = \\$180{,}000.00"}</Formula>. Employer match adds <Formula>{"\\$3{,}000 \\times 30 = \\$90{,}000.00"}</Formula>. Compound investment growth generates <Formula>{"\\$1{,}019{,}549 - \\$270{,}000 = \\$749{,}549.00"}</Formula>.
             </li>
           </ol>
 

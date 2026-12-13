@@ -99,15 +99,15 @@ export default function TransformerCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The fundamental transformer turns ratio (a) connects primary turns (N_p), secondary turns (N_s), primary voltage (V_p), and secondary voltage (V_s):
           </p>
-          <Formula>{"a = \frac{N_p}{N_s} = \frac{V_p}{V_s} = \frac{I_s}{I_p}"}</Formula>
+          <Formula>{"a = \\frac{N_p}{N_s} = \\frac{V_p}{V_s} = \\frac{I_s}{I_p}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Under non-ideal conditions with transformer efficiency factor (η, expressed as a decimal), primary reflected current (I_p) required to support secondary load (I_s) is:
           </p>
-          <Formula>{"I_p = \frac{V_s \times I_s}{V_p \times \eta} = \frac{S_{out}}{V_p \times \eta}"}</Formula>
+          <Formula>{"I_p = \\frac{V_s \\times I_s}{V_p \\times \\eta} = \\frac{S_{out}}{V_p \\times \\eta}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Impedance transformation (Z_primary) reflected from a secondary load impedance (Z_load) scales with the square of the turns ratio:
           </p>
-          <Formula>{"Z_{primary} = a^2 \times Z_{load} = \left(\frac{N_p}{N_s}\right)^2 \times Z_{load}"}</Formula>
+          <Formula>{"Z_{primary} = a^2 \\times Z_{load} = \\left(\\frac{N_p}{N_s}\\right)^2 \\times Z_{load}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For magnetic core reactance analysis, consult our <Link href="/calculators/electronics/inductor-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">inductor calculator</Link> and calculate circuit loop resistance in our <Link href="/calculators/electronics/ohms-law-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ohms law calculator</Link>.
           </p>

@@ -19,7 +19,7 @@ export default function Page() {
       intro="Calculate your exact self-employment tax liabilities, allowable business write-offs, federal income taxes, and quarterly estimated tax installments for 1099 independent contractors and small business owners."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{SE Tax} = (\text{Net Profit} \times 0.9235) \times 15.3\%"
+      mathExpression="\\text{SE Tax} = (\\text{Net Profit} \\times 0.9235) \\times 15.3\\%"
       article={
         <>
           <h2>Direct Answer: How Self-Employment (1099) Taxes Are Calculated</h2>
@@ -37,17 +37,17 @@ export default function Page() {
             The freelancer tax calculation involves a multi-tier statutory deduction workflow:
           </p>
 
-          <Formula>{"\text{Net Business Profit } (N) = \text{Gross 1099 Revenues} - \text{Allowable Schedule C Expenses}"}</Formula>
-          <Formula>{"\text{Net SE Earnings} = N \times 0.9235"}</Formula>
-          <Formula>{"\text{SE Tax} = \text{Net SE Earnings} \times 15.3\%"}</Formula>
+          <Formula>{"\\text{Net Business Profit } (N) = \\text{Gross 1099 Revenues} - \\text{Allowable Schedule C Expenses}"}</Formula>
+          <Formula>{"\\text{Net SE Earnings} = N \\times 0.9235"}</Formula>
+          <Formula>{"\\text{SE Tax} = \\text{Net SE Earnings} \\times 15.3\\%"}</Formula>
           <p>
             Where 0.9235 reflects the statutory IRS adjustment compensating for the employer-equivalent share.
           </p>
           <p>
             Next, compute Adjusted Gross Income (AGI) by deducting the 50% SE tax allowance:
           </p>
-          <Formula>{"\text{AGI} = N - (0.50 \times \text{SE Tax}) - \text{Other Pre-Tax Deductions}"}</Formula>
-          <Formula>{"\text{QBI Section 199A Deduction} = 0.20 \times \min(N, \text{Taxable Income before QBI})"}</Formula>
+          <Formula>{"\\text{AGI} = N - (0.50 \\times \\text{SE Tax}) - \\text{Other Pre-Tax Deductions}"}</Formula>
+          <Formula>{"\\text{QBI Section 199A Deduction} = 0.20 \\times \\min(N, \\text{Taxable Income before QBI})"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -56,26 +56,26 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Compute Net Schedule C Profit (N).</strong>
-              <Formula>{"N = \$120{,}000 - \$20{,}000 = \$100{,}000.00"}</Formula>
+              <Formula>{"N = \\$120{,}000 - \\$20{,}000 = \\$100{,}000.00"}</Formula>
             </li>
             <li>
               <strong>Step 2: Calculate Self-Employment Tax (SECA).</strong> Apply statutory 92.35% factor:
-              <Formula>{"\text{Net SE Earnings} = \$100{,}000 \times 0.9235 = \$92{,}350.00"}</Formula>
-              <Formula>{"\text{SE Tax} = \$92{,}350 \times 0.153 = \$14{,}129.55"}</Formula>
+              <Formula>{"\\text{Net SE Earnings} = \\$100{,}000 \\times 0.9235 = \\$92{,}350.00"}</Formula>
+              <Formula>{"\\text{SE Tax} = \\$92{,}350 \\times 0.153 = \\$14{,}129.55"}</Formula>
             </li>
             <li>
               <strong>Step 3: Deduct 50% SE Tax to Find AGI.</strong>
-              <Formula>{"\text{SE Deduction} = \$14{,}129.55 \times 0.50 = \$7{,}064.78"}</Formula>
-              <Formula>{"\text{AGI} = \$100{,}000 - \$7{,}064.78 = \$92{,}935.22"}</Formula>
+              <Formula>{"\\text{SE Deduction} = \\$14{,}129.55 \\times 0.50 = \\$7{,}064.78"}</Formula>
+              <Formula>{"\\text{AGI} = \\$100{,}000 - \\$7{,}064.78 = \\$92{,}935.22"}</Formula>
             </li>
             <li>
               <strong>Step 4: Apply 20% Section 199A QBI Deduction &amp; Standard Deduction.</strong>
-              <Formula>{"\text{QBI 20\% Deduction} = \$100{,}000 \times 0.20 = \$20{,}000.00"}</Formula>
-              <Formula>{"\text{Taxable Income} = \$92{,}935.22 - \$20{,}000 - \$14{,}600 = \$58{,}335.22"}</Formula>
+              <Formula>{"\\text{QBI 20\\% Deduction} = \\$100{,}000 \\times 0.20 = \\$20{,}000.00"}</Formula>
+              <Formula>{"\\text{Taxable Income} = \\$92{,}935.22 - \\$20{,}000 - \\$14{,}600 = \\$58{,}335.22"}</Formula>
             </li>
             <li>
-              <strong>Step 5: Compute Federal Income Tax &amp; Quarterly Installments.</strong> Using 2024 brackets, income tax on $58,335 equals <strong>$7,887.00</strong>. Total federal tax liability equals <Formula>{"\$14{,}129.55 \text{ (SE Tax)} + \$7{,}887.00 \text{ (Income Tax)} = \$22{,}016.55"}</Formula>. Required quarterly estimated tax voucher payment:
-              <Formula>{"\text{Quarterly Estimated Payment (1040-ES)} = \frac{\$22{,}016.55}{4} = \$5{,}504.14 \text{ / quarter}"}</Formula>
+              <strong>Step 5: Compute Federal Income Tax &amp; Quarterly Installments.</strong> Using 2024 brackets, income tax on $58,335 equals <strong>$7,887.00</strong>. Total federal tax liability equals <Formula>{"\\$14{,}129.55 \\text{ (SE Tax)} + \\$7{,}887.00 \\text{ (Income Tax)} = \\$22{,}016.55"}</Formula>. Required quarterly estimated tax voucher payment:
+              <Formula>{"\\text{Quarterly Estimated Payment (1040-ES)} = \\frac{\\$22{,}016.55}{4} = \\$5{,}504.14 \\text{ / quarter}"}</Formula>
             </li>
           </ol>
 

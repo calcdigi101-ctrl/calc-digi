@@ -116,7 +116,7 @@ export default function MortgageCalculatorPage() {
       title="Mortgage Calculator"
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="M = P \frac{r(1+r)^n}{(1+r)^n - 1}"
+      mathExpression="M = P \\frac{r(1+r)^n}{(1+r)^n - 1}"
       related={RELATED}
       faq={FAQ_ITEMS}
       article={
@@ -151,27 +151,27 @@ export default function MortgageCalculatorPage() {
           <p>
             The mathematical foundation of a fixed-rate monthly mortgage payment resolves to an ordinary annuity present value formula. Given a borrowed loan principal <em>P</em>, an annual percentage rate (APR), and a total term of <em>Y</em> years:
           </p>
-          <Formula>{"M = P \left[ \frac{r(1+r)^n}{(1+r)^n - 1} \right]"}</Formula>
+          <Formula>{"M = P \\left[ \\frac{r(1+r)^n}{(1+r)^n - 1} \\right]"}</Formula>
           <p>
             Where:
           </p>
           <ul className="list-disc pl-5 space-y-1 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li><strong>M</strong> = Scheduled monthly principal and interest payment</li>
             <li><strong>P</strong> = Net borrowed loan balance (Home Purchase Price minus Down Payment)</li>
-            <li><strong>r</strong> = Periodic monthly interest rate, derived as: <Formula>{"r = \frac{\text{Annual Rate (APR)}}{12 \times 100}"}</Formula></li>
-            <li><strong>n</strong> = Total number of scheduled monthly payment periods: <Formula>{"n = Y \times 12"}</Formula></li>
+            <li><strong>r</strong> = Periodic monthly interest rate, derived as: <Formula>{"r = \\frac{\\text{Annual Rate (APR)}}{12 \\times 100}"}</Formula></li>
+            <li><strong>n</strong> = Total number of scheduled monthly payment periods: <Formula>{"n = Y \\times 12"}</Formula></li>
           </ul>
 
           <p>
             <em>Worked Example:</em> Consider purchasing a $400,000 home with a 20% down payment ($80,000), leaving a net borrowed principal of $320,000 financed over 30 years at 6.50% APR. Computing the periodic variables yields:
           </p>
-          <Formula>{"r = \frac{0.065}{12} = 0.0054167, \quad n = 30 \times 12 = 360"}</Formula>
+          <Formula>{"r = \\frac{0.065}{12} = 0.0054167, \\quad n = 30 \\times 12 = 360"}</Formula>
           <p>
             Evaluating the exponential factor: <Formula>{"(1 + 0.0054167)^{360} = 6.9531"}</Formula>. Substituting these coordinates into the annuity equation:
           </p>
-          <Formula>{"M = 320{,}000 \times \left[ \frac{0.0054167 \times 6.9531}{6.9531 - 1} \right] = 320{,}000 \times 0.0063207 = \$2{,}022.62 \text{ / month}"}</Formula>
+          <Formula>{"M = 320{,}000 \\times \\left[ \\frac{0.0054167 \\times 6.9531}{6.9531 - 1} \\right] = 320{,}000 \\times 0.0063207 = \\$2{,}022.62 \\text{ / month}"}</Formula>
           <p>
-            In month 1, interest charges alone consume <Formula>{"\$320{,}000 \times 0.0054167 = \$1{,}733.33"}</Formula>, leaving only $289.29 directed toward building genuine home equity. As modeled with our <Link href="/calculators/finance/compound-interest-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">compound interest calculator</Link>, compounding interest works against the borrower during early loan years.
+            In month 1, interest charges alone consume <Formula>{"\\$320{,}000 \\times 0.0054167 = \\$1{,}733.33"}</Formula>, leaving only $289.29 directed toward building genuine home equity. As modeled with our <Link href="/calculators/finance/compound-interest-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">compound interest calculator</Link>, compounding interest works against the borrower during early loan years.
           </p>
 
           <h2>Unpacking PITI: The Four Critical Pillars of Monthly Housing Costs</h2>
@@ -224,7 +224,7 @@ export default function MortgageCalculatorPage() {
           <p>
             Under an accelerated bi-weekly mortgage strategy, you divide your monthly P&amp;I payment by two and submit it every 14 days. Because the solar calendar consists of 52 weeks, you make 26 bi-weekly half-payments per year—equaling exactly 13 full payments rather than 12:
           </p>
-          <Formula>{"\text{Annual Payments} = \frac{52 \text{ weeks}}{2} \times \left( \frac{M}{2} \right) = 26 \times \frac{M}{2} = 13 \times M"}</Formula>
+          <Formula>{"\\text{Annual Payments} = \\frac{52 \\text{ weeks}}{2} \\times \\left( \\frac{M}{2} \\right) = 26 \\times \\frac{M}{2} = 13 \\times M"}</Formula>
           <p>
             That single extra payment each calendar year goes 100% toward principal debt elimination without increasing monthly lifestyle strain. On a $320,000 loan at 6.50% APR, this simple strategy shaves 5.2 years off the 30-year term and saves over $58,000 in compounding interest, yielding returns comparable to an aggressive diversified investment modeled in our <Link href="/calculators/business/roi-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">ROI calculator</Link>.
           </p>
@@ -233,7 +233,7 @@ export default function MortgageCalculatorPage() {
           <p>
             While 30-year fixed mortgages provide complete interest rate certainty over decades, Adjustable-Rate Mortgages (ARMs, such as 5/1 ARM or 7/1 ARM) offer lower introductory teaser rates for an initial fixed period. After this initial window expires, the loan interest rate resets periodically based on benchmark financial indices, such as the 30-day Secured Overnight Financing Rate (SOFR) published by the Federal Reserve Bank of New York, plus a predetermined lender margin:
           </p>
-          <Formula>{"\text{Fully Indexed Rate} = \text{SOFR Index Rate} + \text{Lender Margin (e.g. 2.75\%)}"}</Formula>
+          <Formula>{"\\text{Fully Indexed Rate} = \\text{SOFR Index Rate} + \\text{Lender Margin (e.g. 2.75\\%)}"}</Formula>
           <p>
             To protect borrowers against catastrophic interest rate spikes during monetary tightening cycles, ARMs incorporate statutory adjustment caps formatted as 2/2/5:
           </p>

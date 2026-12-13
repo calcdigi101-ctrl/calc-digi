@@ -94,19 +94,19 @@ export default function CgpaCalculatorPage() {
             First-Principles Mathematical Formulations: Credit-Weighted SGPA Integration
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Let <Formula>{"N"}</Formula> represent the total number of completed semesters. For each semester <Formula>{"j"}</Formula>, let <Formula>{"\text{SGPA}_j"}</Formula> represent the semester grade point average and <Formula>{"C_j"}</Formula> denote the credit hours registered for that specific term. The cumulative index is defined as:
+            Let <Formula>{"N"}</Formula> represent the total number of completed semesters. For each semester <Formula>{"j"}</Formula>, let <Formula>{"\\text{SGPA}_j"}</Formula> represent the semester grade point average and <Formula>{"C_j"}</Formula> denote the credit hours registered for that specific term. The cumulative index is defined as:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"\text{CGPA} = \frac{\sum_{j=1}^{N} (\text{SGPA}_j \times C_j)}{\sum_{j=1}^{N} C_j}"}</Formula>
+            <Formula>{"\\text{CGPA} = \\frac{\\sum_{j=1}^{N} (\\text{SGPA}_j \\times C_j)}{\\sum_{j=1}^{N} C_j}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            When projecting future cumulative standing across an upcoming academic year, students combine their existing cumulative metric with upcoming term projections. Let <Formula>{"\text{CGPA}_{\text{prior}}"}</Formula> represent historical performance across <Formula>{"C_{\text{prior}}"}</Formula> completed credits, while <Formula>{"\text{SGPA}_{\text{new}}"}</Formula> and <Formula>{"C_{\text{new}}"}</Formula> denote the upcoming term load. The updated cumulative index is expressed as:
+            When projecting future cumulative standing across an upcoming academic year, students combine their existing cumulative metric with upcoming term projections. Let <Formula>{"\\text{CGPA}_{\\text{prior}}"}</Formula> represent historical performance across <Formula>{"C_{\\text{prior}}"}</Formula> completed credits, while <Formula>{"\\text{SGPA}_{\\text{new}}"}</Formula> and <Formula>{"C_{\\text{new}}"}</Formula> denote the upcoming term load. The updated cumulative index is expressed as:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"\text{CGPA}_{\text{updated}} = \frac{(\text{CGPA}_{\text{prior}} \times C_{\text{prior}}) + (\text{SGPA}_{\text{new}} \times C_{\text{new}})}{C_{\text{prior}} + C_{\text{new}}}"}</Formula>
+            <Formula>{"\\text{CGPA}_{\\text{updated}} = \\frac{(\\text{CGPA}_{\\text{prior}} \\times C_{\\text{prior}}) + (\\text{SGPA}_{\\text{new}} \\times C_{\\text{new}})}{C_{\\text{prior}} + C_{\\text{new}}}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
@@ -114,7 +114,7 @@ export default function CgpaCalculatorPage() {
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"\text{Equivalent Percentage (\%)} = \text{CGPA} \times 9.5"}</Formula>
+            <Formula>{"\\text{Equivalent Percentage (\\%)} = \\text{CGPA} \\times 9.5"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
@@ -151,7 +151,7 @@ export default function CgpaCalculatorPage() {
             A mechanical engineering student completes their third year (6 semesters) having accumulated 120 credit hours with an existing cumulative CGPA of 7.92 on a 10.0 scale. In Semester 7, the student enrolls in 20 credits, undertaking Advanced Thermodynamics, Machine Design, and Robotics Lab, achieving an exceptional term SGPA of 9.20.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            To determine the new CGPA: prior quality points equal <Formula>{"7.92 \times 120 = 950.40"}</Formula>. Semester 7 quality points equal <Formula>{"9.20 \times 20 = 184.00"}</Formula>. Total cumulative quality points reach <Formula>{"950.40 + 184.00 = 1134.40"}</Formula> over 140 credit hours (<Formula>{"120 + 20"}</Formula>). The updated cumulative CGPA is <Formula>{"1134.40 / 140 = 8.103"}</Formula>. Under the AICTE formula, the equivalent percentage increases from <Formula>{"7.92 \times 9.5 = 75.24\%"}</Formula> to <Formula>{"8.103 \times 9.5 = 76.98\%"}</Formula>, crossing the competitive 8.0 threshold required for multinational campus recruitment. Balancing rigorous course loads requires precise scheduling via our <Link href="/calculators/education/study-hours-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">study hours calculator</Link>.
+            To determine the new CGPA: prior quality points equal <Formula>{"7.92 \\times 120 = 950.40"}</Formula>. Semester 7 quality points equal <Formula>{"9.20 \\times 20 = 184.00"}</Formula>. Total cumulative quality points reach <Formula>{"950.40 + 184.00 = 1134.40"}</Formula> over 140 credit hours (<Formula>{"120 + 20"}</Formula>). The updated cumulative CGPA is <Formula>{"1134.40 / 140 = 8.103"}</Formula>. Under the AICTE formula, the equivalent percentage increases from <Formula>{"7.92 \\times 9.5 = 75.24\\%"}</Formula> to <Formula>{"8.103 \\times 9.5 = 76.98\\%"}</Formula>, crossing the competitive 8.0 threshold required for multinational campus recruitment. Balancing rigorous course loads requires precise scheduling via our <Link href="/calculators/education/study-hours-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">study hours calculator</Link>.
           </p>
 
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">
@@ -161,7 +161,7 @@ export default function CgpaCalculatorPage() {
             A commerce student completing a 3-year bachelor&apos;s degree holds 90 credits with an 8.60 CGPA. The student plans an honors thesis semester (15 credits) targeting admission to a competitive European master&apos;s program that requires an equivalent 8.75 CGPA minimum.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Let <Formula>{"S"}</Formula> denote the required term SGPA. To reach 8.75 across 105 credits, total quality points must equal <Formula>{"8.75 \times 105 = 918.75"}</Formula>. Existing quality points equal <Formula>{"8.60 \times 90 = 774.00"}</Formula>. The student must secure <Formula>{"918.75 - 774.00 = 144.75"}</Formula> points in the 15-credit semester, requiring an SGPA of <Formula>{"144.75 / 15 = 9.65"}</Formula>. This high-precision target requires strategic exam planning using our <Link href="/calculators/education/final-grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">final grade calculator</Link> and assessment tracking through our <Link href="/calculators/education/grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">course grade calculator</Link>.
+            Let <Formula>{"S"}</Formula> denote the required term SGPA. To reach 8.75 across 105 credits, total quality points must equal <Formula>{"8.75 \\times 105 = 918.75"}</Formula>. Existing quality points equal <Formula>{"8.60 \\times 90 = 774.00"}</Formula>. The student must secure <Formula>{"918.75 - 774.00 = 144.75"}</Formula> points in the 15-credit semester, requiring an SGPA of <Formula>{"144.75 / 15 = 9.65"}</Formula>. This high-precision target requires strategic exam planning using our <Link href="/calculators/education/final-grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">final grade calculator</Link> and assessment tracking through our <Link href="/calculators/education/grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">course grade calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

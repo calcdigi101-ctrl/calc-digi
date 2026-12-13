@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, useEffect } from "react";
 import { Check, ShieldCheck, Zap, Sparkles, Home, Scale, Calculator as CalcIcon, X } from "lucide-react";
 import { CategoryDirectory } from "./CategoryDirectory";
-import { CATEGORIES } from "@/lib/calculators";
+import { CATEGORIES, TOTAL_CALCULATOR_COUNT } from "@/lib/calculators";
 
 const ALL_HERO_TOOLS = (() => {
   const seen = new Set<string>();
@@ -244,7 +244,7 @@ export function HomeHero() {
             {/* Top Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#e6f7ed] dark:bg-emerald-950/60 border border-[#a7f3d0] dark:border-emerald-800/80 text-[#059669] dark:text-emerald-300">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span className="tracking-wider uppercase font-bold text-[11px]">100% AD-FREE • 341+ TOOLS</span>
+              <span className="tracking-wider uppercase font-bold text-[11px]">100% AD-FREE • {TOTAL_CALCULATOR_COUNT} TOOLS</span>
             </div>
 
             {/* Serif Headline */}
@@ -269,7 +269,7 @@ export function HomeHero() {
                 </div>
                 <input 
                   id="hero-calculator-search"
-                  aria-label="Search 341+ calculators"
+                  aria-label={`Search ${TOTAL_CALCULATOR_COUNT} calculators`}
                   type="text"
                   value={searchQuery}
                   onChange={(e) => {
@@ -277,7 +277,7 @@ export function HomeHero() {
                     setIsDropdownOpen(true);
                   }}
                   onFocus={() => setIsDropdownOpen(true)}
-                  placeholder='Search 341+ calculators (e.g. Mortgage, BMI, Percentage...)'
+                  placeholder={`Search ${TOTAL_CALCULATOR_COUNT} calculators (e.g. Mortgage, BMI, Percentage...)`}
                   className="bg-transparent border-0 outline-none text-slate-800 dark:text-white placeholder-slate-400 text-sm sm:text-[15px] w-full font-medium pr-8"
                 />
                 {searchQuery ? (
@@ -300,7 +300,7 @@ export function HomeHero() {
                 <div className="absolute left-0 right-0 top-full mt-2.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xl z-50 overflow-hidden max-h-[380px] flex flex-col backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between bg-slate-50/60 dark:bg-slate-800/40 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                     <span>{searchQuery.trim() ? `Found ${searchResults.length} calculators` : "⚡ Popular Calculators"}</span>
-                    <span className="text-[10px] text-slate-400 font-normal">341 tools indexed</span>
+                    <span className="text-[10px] text-slate-400 font-normal">{TOTAL_CALCULATOR_COUNT} tools indexed</span>
                   </div>
                   <div className="overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60 p-1.5 focus:outline-none">
                     {searchResults.length === 0 ? (
@@ -310,7 +310,7 @@ export function HomeHero() {
                         <p className="text-xs mt-1 text-slate-400">
                           Try searching for &quot;mortgage&quot;, &quot;percentage&quot;, or{" "}
                           <a href="/calculators" className="text-emerald-600 dark:text-emerald-400 underline font-semibold">
-                            browse all 341 tools &rarr;
+                            browse all {TOTAL_CALCULATOR_COUNT} tools &rarr;
                           </a>
                         </p>
                       </div>

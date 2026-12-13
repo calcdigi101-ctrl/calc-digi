@@ -66,7 +66,7 @@ export default function IntermittentFastingPage() {
       intro="Determine your precise fasting and eating windows for 16:8, 18:6, 20:4 Warrior, and OMAD schedules. Calibrated to cellular autophagy biology, circadian metabolic rhythms, and hepatic glycogen depletion."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="\text{Feeding Window} = [T_{\text{start}},\, T_{\text{start}} + \text{Hours}_{\text{eat}}] \pmod{24}"
+      mathExpression="\\text{Feeding Window} = [T_{\\text{start}},\\, T_{\\text{start}} + \\text{Hours}_{\\text{eat}}] \\pmod{24}"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

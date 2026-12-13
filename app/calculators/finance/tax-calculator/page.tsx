@@ -19,7 +19,7 @@ export default function Page() {
       intro="Calculate your exact federal income tax liability, marginal tax bracket, effective tax rate, and mandatory FICA payroll deductions under current IRS progressive tax schedules."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="T_{\text{fed}} = \sum_{j=1}^{m} \tau_j \times \max\left(0, \; \min(Y_{\text{taxable}}, U_j) - L_j\right)"
+      mathExpression="T_{\\text{fed}} = \\sum_{j=1}^{m} \\tau_j \\times \\max\\left(0, \\; \\min(Y_{\\text{taxable}}, U_j) - L_j\\right)"
       article={
         <>
           <h2>Direct Answer: How the US Progressive Income Tax System Works</h2>
@@ -34,14 +34,14 @@ export default function Page() {
 
           <h2>Actuarial Mathematics of Federal Progressive Tax &amp; FICA Withholdings</h2>
           <p>
-            Federal income tax is calculated on <strong>Taxable Income (<Formula>{"Y_{\text{taxable}}"}</Formula>)</strong>, which equals Gross Income minus either the Standard Deduction or Itemized Deductions (Schedule A) and pre-tax adjustments (401k, HSA, health insurance):
+            Federal income tax is calculated on <strong>Taxable Income (<Formula>{"Y_{\\text{taxable}}"}</Formula>)</strong>, which equals Gross Income minus either the Standard Deduction or Itemized Deductions (Schedule A) and pre-tax adjustments (401k, HSA, health insurance):
           </p>
 
-          <Formula>{"Y_{\text{taxable}} = \max\left(0, \; Y_{\text{gross}} - \text{Pre-Tax Adjustments} - \max(\text{Standard Deduction}, \text{Itemized Deductions})\right)"}</Formula>
+          <Formula>{"Y_{\\text{taxable}} = \\max\\left(0, \\; Y_{\\text{gross}} - \\text{Pre-Tax Adjustments} - \\max(\\text{Standard Deduction}, \\text{Itemized Deductions})\\right)"}</Formula>
           <p>
-            Total federal tax liability <Formula>{"T_{\text{fed}}"}</Formula> across <em>m</em> statutory brackets with lower limits <Formula>{"L_j"}</Formula>, upper limits <Formula>{"U_j"}</Formula>, and marginal rates <Formula>{"\tau_j"}</Formula> is:
+            Total federal tax liability <Formula>{"T_{\\text{fed}}"}</Formula> across <em>m</em> statutory brackets with lower limits <Formula>{"L_j"}</Formula>, upper limits <Formula>{"U_j"}</Formula>, and marginal rates <Formula>{"\\tau_j"}</Formula> is:
           </p>
-          <Formula>{"T_{\text{fed}} = \sum_{j=1}^{m} \tau_j \times \max\left(0, \; \min(Y_{\text{taxable}}, U_j) - L_j\right)"}</Formula>
+          <Formula>{"T_{\\text{fed}} = \\sum_{j=1}^{m} \\tau_j \\times \\max\\left(0, \\; \\min(Y_{\\text{taxable}}, U_j) - L_j\\right)"}</Formula>
           <p>
             In addition to federal income taxes, W-2 employees pay mandatory <strong>FICA payroll taxes</strong>:
             <br />• <strong>Social Security (OASDI):</strong> 6.2% on wages up to the wage base cap ($168,600 in 2024 / $176,100 in 2025)
@@ -55,24 +55,24 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Compute Taxable Income.</strong>
-              <Formula>{"Y_{\text{taxable}} = \$95{,}000 - \$5{,}000 \text{ (401k)} - \$14{,}600 \text{ (Standard Deduction)} = \$75{,}400.00"}</Formula>
+              <Formula>{"Y_{\\text{taxable}} = \\$95{,}000 - \\$5{,}000 \\text{ (401k)} - \\$14{,}600 \\text{ (Standard Deduction)} = \\$75{,}400.00"}</Formula>
             </li>
             <li>
               <strong>Step 2: Calculate Bracket 1 Tax (10% on $0 to $11,600).</strong>
-              <Formula>{"T_1 = \$11{,}600 \times 0.10 = \$1{,}160.00"}</Formula>
+              <Formula>{"T_1 = \\$11{,}600 \\times 0.10 = \\$1{,}160.00"}</Formula>
             </li>
             <li>
               <strong>Step 3: Calculate Bracket 2 Tax (12% on $11,600 to $47,150).</strong>
-              <Formula>{"T_2 = (\$47{,}150 - \$11{,}600) \times 0.12 = \$35{,}550 \times 0.12 = \$4{,}266.00"}</Formula>
+              <Formula>{"T_2 = (\\$47{,}150 - \\$11{,}600) \\times 0.12 = \\$35{,}550 \\times 0.12 = \\$4{,}266.00"}</Formula>
             </li>
             <li>
               <strong>Step 4: Calculate Bracket 3 Tax (22% on remaining $47,150 to $75,400).</strong>
-              <Formula>{"T_3 = (\$75{,}400 - \$47{,}150) \times 0.22 = \$28{,}250 \times 0.22 = \$6{,}215.00"}</Formula>
+              <Formula>{"T_3 = (\\$75{,}400 - \\$47{,}150) \\times 0.22 = \\$28{,}250 \\times 0.22 = \\$6{,}215.00"}</Formula>
             </li>
             <li>
               <strong>Step 5: Sum Federal Tax &amp; Effective Tax Rate.</strong> Total federal income tax is:
-              <Formula>{"T_{\text{fed}} = \$1{,}160 + \$4{,}266 + \$6{,}215 = \$11{,}641.00"}</Formula>
-              While in the 22% marginal bracket, the <strong>Effective Federal Tax Rate is only 12.25%</strong> (<Formula>{"\$11{,}641 / \$95{,}000"}</Formula>). Adding FICA (<Formula>{"\$95{,}000 \times 0.0765 = \$7{,}267.50"}</Formula>) brings total federal withholdings to <strong>$18,908.50</strong>.
+              <Formula>{"T_{\\text{fed}} = \\$1{,}160 + \\$4{,}266 + \\$6{,}215 = \\$11{,}641.00"}</Formula>
+              While in the 22% marginal bracket, the <strong>Effective Federal Tax Rate is only 12.25%</strong> (<Formula>{"\\$11{,}641 / \\$95{,}000"}</Formula>). Adding FICA (<Formula>{"\\$95{,}000 \\times 0.0765 = \\$7{,}267.50"}</Formula>) brings total federal withholdings to <strong>$18,908.50</strong>.
             </li>
           </ol>
 

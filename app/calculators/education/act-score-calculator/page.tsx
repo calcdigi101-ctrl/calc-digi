@@ -94,19 +94,19 @@ export default function ActScoreCalculatorPage() {
             First-Principles Mathematical Formulations: Composite Rounding & Specialized Benchmarks
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Let <Formula>{"E"}</Formula>, <Formula>{"M"}</Formula>, <Formula>{"R"}</Formula>, and <Formula>{"S"}</Formula> represent the scaled section scores earned on the English, Mathematics, Reading, and Science sections respectively, where each score satisfies <Formula>{"1 \le \text{Score} \le 36"}</Formula>. The raw unrounded composite mean <Formula>{"\mu_{\text{ACT}}"}</Formula> is given by:
+            Let <Formula>{"E"}</Formula>, <Formula>{"M"}</Formula>, <Formula>{"R"}</Formula>, and <Formula>{"S"}</Formula> represent the scaled section scores earned on the English, Mathematics, Reading, and Science sections respectively, where each score satisfies <Formula>{"1 \\le \\text{Score} \\le 36"}</Formula>. The raw unrounded composite mean <Formula>{"\\mu_{\\text{ACT}}"}</Formula> is given by:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"\mu_{\text{ACT}} = \frac{E + M + R + S}{4}"}</Formula>
+            <Formula>{"\\mu_{\\text{ACT}} = \\frac{E + M + R + S}{4}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            The official composite score <Formula>{"C_{\text{ACT}}"}</Formula> is determined by standard half-up arithmetic rounding to the nearest whole integer:
+            The official composite score <Formula>{"C_{\\text{ACT}}"}</Formula> is determined by standard half-up arithmetic rounding to the nearest whole integer:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"C_{\text{ACT}} = \left\lfloor \mu_{\text{ACT}} + 0.5 \right\rfloor"}</Formula>
+            <Formula>{"C_{\\text{ACT}} = \\left\\lfloor \\mu_{\\text{ACT}} + 0.5 \\right\\rfloor"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
@@ -117,7 +117,7 @@ export default function ActScoreCalculatorPage() {
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"\text{STEM Score} = \frac{M + S}{2}"}</Formula>
+            <Formula>{"\\text{STEM Score} = \\frac{M + S}{2}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">

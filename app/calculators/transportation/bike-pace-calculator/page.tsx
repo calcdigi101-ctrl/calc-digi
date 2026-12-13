@@ -114,19 +114,19 @@ export default function BikePaceCalculatorPage() {
           </p>
 
           <Formula>
-            {"P_{\text{total}} = P_{\text{aero}} + P_{\text{rolling}} + P_{\text{gravity}} + P_{\text{drivetrain}}"}
+            {"P_{\\text{total}} = P_{\\text{aero}} + P_{\\text{rolling}} + P_{\\text{gravity}} + P_{\\text{drivetrain}}"}
           </Formula>
 
           <Formula>
-            {"P_{\text{aero}} = \frac{1}{2} \rho C_d A \cdot (v + v_{\text{wind}})^2 \cdot v"}
+            {"P_{\\text{aero}} = \\frac{1}{2} \\rho C_d A \\cdot (v + v_{\\text{wind}})^2 \\cdot v"}
           </Formula>
 
           <Formula>
-            {"P_{\text{rolling}} = C_{rr} \cdot m \cdot g \cdot v"}
+            {"P_{\\text{rolling}} = C_{rr} \\cdot m \\cdot g \\cdot v"}
           </Formula>
 
           <Formula>
-            {"P_{\text{gravity}} = m \cdot g \cdot \sin(\theta) \cdot v \approx m \cdot g \cdot s \cdot v"}
+            {"P_{\\text{gravity}} = m \\cdot g \\cdot \\sin(\\theta) \\cdot v \\approx m \\cdot g \\cdot s \\cdot v"}
           </Formula>
 
           <h2>Cycling Velocity, Power Demand & Cadence Benchmark Matrix</h2>
@@ -169,32 +169,32 @@ export default function BikePaceCalculatorPage() {
             <li>
               <strong>Target Elapsed Duration:</strong> The cyclist aims to complete the 40-mile distance in exactly 2 hours and 15 minutes (2.25 hours).
               <Formula>
-                {"\text{Target Velocity} = \frac{40.0\,\text{miles}}{2.25\,\text{hours}} = 17.78\,\text{mph} = 28.61\,\text{km/h} = 7.948\,\text{m/s}"}
+                {"\\text{Target Velocity} = \\frac{40.0\\,\\text{miles}}{2.25\\,\\text{hours}} = 17.78\\,\\text{mph} = 28.61\\,\\text{km/h} = 7.948\\,\\text{m/s}"}
               </Formula>
               Target pace = (2.25 * 60) / 40.0 = 3 minutes and 22 seconds per mile.
             </li>
             <li>
               <strong>Aerodynamic Drag Component:</strong> Assuming a standard road hood posture with an effective frontal area (CdA) of 0.32 m2 and sea-level air density of 1.225 kg/m3:
               <Formula>
-                {"P_{\text{aero}} = 0.5 \times 1.225 \times 0.32 \times (7.948)^3 = 0.196 \times 502.08 = 98.4\,\text{Watts}"}
+                {"P_{\\text{aero}} = 0.5 \\times 1.225 \\times 0.32 \\times (7.948)^3 = 0.196 \\times 502.08 = 98.4\\,\\text{Watts}"}
               </Formula>
             </li>
             <li>
               <strong>Tire Rolling Resistance:</strong> On 28mm clincher road tires (coefficient Crr = 0.0050):
               <Formula>
-                {"P_{\text{rolling}} = 0.0050 \times 80\,\text{kg} \times 9.80665\,\text{m/s}^2 \times 7.948\,\text{m/s} = 31.2\,\text{Watts}"}
+                {"P_{\\text{rolling}} = 0.0050 \\times 80\\,\\text{kg} \\times 9.80665\\,\\text{m/s}^2 \\times 7.948\\,\\text{m/s} = 31.2\\,\\text{Watts}"}
               </Formula>
             </li>
             <li>
               <strong>Gravitational Climbing Component:</strong> Factoring net positive vertical gain over the rolling 1.5% gradient:
               <Formula>
-                {"P_{\text{gravity}} = 80\,\text{kg} \times 9.80665 \times 0.015 \times 7.948 = 93.5\,\text{Watts}"}
+                {"P_{\\text{gravity}} = 80\\,\\text{kg} \\times 9.80665 \\times 0.015 \\times 7.948 = 93.5\\,\\text{Watts}"}
               </Formula>
             </li>
             <li>
               <strong>Total Drivetrain Wattage:</strong> Assuming a clean ceramic-lubricated chain with 97% transmission efficiency:
               <Formula>
-                {"P_{\text{mechanical}} = \frac{98.4 + 31.2 + 93.5}{0.97} = \frac{223.1}{0.97} = 230.0\,\text{Watts} \quad (3.19\,\text{W/kg})"}
+                {"P_{\\text{mechanical}} = \\frac{98.4 + 31.2 + 93.5}{0.97} = \\frac{223.1}{0.97} = 230.0\\,\\text{Watts} \\quad (3.19\\,\\text{W/kg})"}
               </Formula>
             </li>
             <li>

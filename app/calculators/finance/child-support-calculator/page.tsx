@@ -24,7 +24,7 @@ export default function Page() {
       intro="Estimate statutory child support obligations using the Income Shares Model. Calculate proportional parental net income splits, overnight parenting time adjustments, and childcare add-ons."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Parent Obligation} = \text{BCSO} \times \left( \frac{I_1}{I_1 + I_2} \right) \times \left[ 1 - \left( \frac{\text{Overnights}}{365} \right) \right] + \Delta \text{AddOns}"
+      mathExpression="\\text{Parent Obligation} = \\text{BCSO} \\times \\left( \\frac{I_1}{I_1 + I_2} \\right) \\times \\left[ 1 - \\left( \\frac{\\text{Overnights}}{365} \\right) \\right] + \\Delta \\text{AddOns}"
       article={
         <>
           <h2>Direct Answer: How Does the Income Shares Model Determine Child Support?</h2>
@@ -42,23 +42,23 @@ export default function Page() {
             The mathematical formulas governing statutory child support determination:
           </p>
 
-          <Formula>{"\text{Combined Parental Income } (I_{\text{combined}}) = I_{\text{obligor}} + I_{\text{obligee}}"}</Formula>
+          <Formula>{"\\text{Combined Parental Income } (I_{\\text{combined}}) = I_{\\text{obligor}} + I_{\\text{obligee}}"}</Formula>
           <p>
             Each parent&rsquo;s proportional financial responsibility is their <strong>Income Share Ratio (&alpha;)</strong>:
           </p>
-          <Formula>{"\alpha_{\text{obligor}} = \frac{I_{\text{obligor}}}{I_{\text{combined}}} \quad \mid \quad \alpha_{\text{obligee}} = \frac{I_{\text{obligee}}}{I_{\text{combined}}}"}</Formula>
+          <Formula>{"\\alpha_{\\text{obligor}} = \\frac{I_{\\text{obligor}}}{I_{\\text{combined}}} \\quad \\mid \\quad \\alpha_{\\text{obligee}} = \\frac{I_{\\text{obligee}}}{I_{\\text{combined}}}"}</Formula>
           <p>
             The state schedule table determines the <strong>Basic Child Support Obligation (BCSO)</strong> based on combined income and the number of qualifying minor children:
           </p>
-          <Formula>{"\text{Base Parent Share} = \text{BCSO} \times \alpha_{\text{obligor}}"}</Formula>
+          <Formula>{"\\text{Base Parent Share} = \\text{BCSO} \\times \\alpha_{\\text{obligor}}"}</Formula>
           <p>
             Mandatory extraordinary child rearing add-ons (work-related childcare, health insurance premiums, mandatory education fees) are allocated proportionally:
           </p>
-          <Formula>{"\text{Total Obligation} = \text{Base Parent Share} + \left( \text{Total Add-Ons} \times \alpha_{\text{obligor}} \right) - \text{Direct Add-On Paid by Obligor}"}</Formula>
+          <Formula>{"\\text{Total Obligation} = \\text{Base Parent Share} + \\left( \\text{Total Add-Ons} \\times \\alpha_{\\text{obligor}} \\right) - \\text{Direct Add-On Paid by Obligor}"}</Formula>
           <p>
             When the non-custodial parent exercises substantial overnight parenting time (typically exceeding 73 to 110 overnights annually, or 20%&ndash;30%), an <strong>Overnight Parenting Time Adjustment Credit</strong> is applied:
           </p>
-          <Formula>{"\text{Adjusted Transfer Payment} = \text{Total Obligation} \times \left[ 1 - \left( \frac{\text{Obligor Overnights}}{365} \right)^{1.5} \right]"}</Formula>
+          <Formula>{"\\text{Adjusted Transfer Payment} = \\text{Total Obligation} \\times \\left[ 1 - \\left( \\frac{\\text{Obligor Overnights}}{365} \\right)^{1.5} \\right]"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>

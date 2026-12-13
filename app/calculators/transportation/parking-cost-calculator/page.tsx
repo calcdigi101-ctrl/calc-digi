@@ -106,15 +106,15 @@ export default function ParkingCostCalculatorPage() {
           </p>
 
           <Formula>
-            {"C_{monthly\_transient} = \sum_{d=1}^{N_{days}} \min\Big(R_{hourly} \times t_{dwell\_d}, \; R_{daily\_max}\Big) \times (1 - D_{validation}) \times (1 + T_{tax})"}
+            {"C_{monthly\\_transient} = \\sum_{d=1}^{N_{days}} \\min\\Big(R_{hourly} \\times t_{dwell\\_d}, \\; R_{daily\\_max}\\Big) \\times (1 - D_{validation}) \\times (1 + T_{tax})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Where <Formula>{"R_{hourly}"}</Formula> denotes the unvalidated fractional hourly tariff, <Formula>{"t_{dwell}"}</Formula> represents total facility elapsed hours, <Formula>{"R_{daily\_max}"}</Formula> is the 24-hour tariff cap, <Formula>{"D_{validation}"}</Formula> is merchant or employer validation rebate percentage, and <Formula>{"T_{tax}"}</Formula> accounts for statutory municipal parking excise taxes. When evaluating whether to purchase an unreserved or reserved monthly pass <Formula>{"C_{pass}"}</Formula>, the break-even commuter threshold in days per month is governed by:
+            Where <Formula>{"R_{hourly}"}</Formula> denotes the unvalidated fractional hourly tariff, <Formula>{"t_{dwell}"}</Formula> represents total facility elapsed hours, <Formula>{"R_{daily\\_max}"}</Formula> is the 24-hour tariff cap, <Formula>{"D_{validation}"}</Formula> is merchant or employer validation rebate percentage, and <Formula>{"T_{tax}"}</Formula> accounts for statutory municipal parking excise taxes. When evaluating whether to purchase an unreserved or reserved monthly pass <Formula>{"C_{pass}"}</Formula>, the break-even commuter threshold in days per month is governed by:
           </p>
 
           <Formula>
-            {"N_{breakeven} = \frac{C_{pass}}{R_{effective\_daily} \times (1 + T_{tax})}"}
+            {"N_{breakeven} = \\frac{C_{pass}}{R_{effective\\_daily} \\times (1 + T_{tax})}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">

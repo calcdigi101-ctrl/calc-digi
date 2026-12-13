@@ -19,7 +19,7 @@ export default function Page() {
       intro="Determine your target retirement nest egg, required monthly savings, and portfolio drawdown longevity. Model Social Security benefits, pension cash flows, inflation decay, and safe withdrawal rates."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Target Nest Egg} = \frac{\text{Annual Retirement Spending} - \text{Social Security} - \text{Pension}}{\text{Safe Withdrawal Rate (SWR)}}"
+      mathExpression="\\text{Target Nest Egg} = \\frac{\\text{Annual Retirement Spending} - \\text{Social Security} - \\text{Pension}}{\\text{Safe Withdrawal Rate (SWR)}}"
       article={
         <>
           <h2>Direct Answer: How to Calculate Your Target Retirement Nest Egg</h2>
@@ -37,41 +37,41 @@ export default function Page() {
             The retirement financial model resolves through two distinct phases: <strong>wealth accumulation</strong> during working years, followed by <strong>systematic portfolio decumulation</strong> in retirement:
           </p>
 
-          <Formula>{"\text{Target Nest Egg } (PV_{\text{ret}}) = \frac{\text{Annual Living Expenses} - \text{Social Security} - \text{Pensions}}{\text{Safe Withdrawal Rate (SWR)}}"}</Formula>
+          <Formula>{"\\text{Target Nest Egg } (PV_{\\text{ret}}) = \\frac{\\text{Annual Living Expenses} - \\text{Social Security} - \\text{Pensions}}{\\text{Safe Withdrawal Rate (SWR)}}"}</Formula>
           <p>
             Where SWR is expressed as a decimal (e.g. 0.04 for 4.0%, or 0.035 for a conservative 3.5% early retirement rate).
           </p>
           <p>
             To compute the required monthly savings <em>PMT</em> during the accumulation phase of <em>t</em> years starting with current savings <Formula>{"PV_0"}</Formula> at expected return <em>r</em>:
           </p>
-          <Formula>{"PMT = \frac{PV_{\text{ret}} - PV_0(1 + r)^t}{\left[ \frac{(1 + r)^t - 1}{r} \right] \times 12}"}</Formula>
+          <Formula>{"PMT = \\frac{PV_{\\text{ret}} - PV_0(1 + r)^t}{\\left[ \\frac{(1 + r)^t - 1}{r} \\right] \\times 12}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
-            Consider a <strong>35-year-old worker planning to retire at age 65</strong> (<Formula>{"t = 30 \text{ years}"}</Formula>) who anticipates <strong>$80,000 per year in retirement spending</strong>, expects <strong>$25,000 per year from Social Security</strong>, has <strong>$100,000 in starting retirement savings</strong>, and benchmarks a <strong>7.50% annual portfolio growth rate</strong> (<Formula>{"r = 0.075"}</Formula>) and a <strong>4.00% safe withdrawal rate</strong>:
+            Consider a <strong>35-year-old worker planning to retire at age 65</strong> (<Formula>{"t = 30 \\text{ years}"}</Formula>) who anticipates <strong>$80,000 per year in retirement spending</strong>, expects <strong>$25,000 per year from Social Security</strong>, has <strong>$100,000 in starting retirement savings</strong>, and benchmarks a <strong>7.50% annual portfolio growth rate</strong> (<Formula>{"r = 0.075"}</Formula>) and a <strong>4.00% safe withdrawal rate</strong>:
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Calculate annual retirement portfolio deficit.</strong>
-              <Formula>{"\text{Portfolio Funding Need} = \$80{,}000 - \$25{,}000 = \$55{,}000.00 \text{ / year}"}</Formula>
+              <Formula>{"\\text{Portfolio Funding Need} = \\$80{,}000 - \\$25{,}000 = \\$55{,}000.00 \\text{ / year}"}</Formula>
             </li>
             <li>
               <strong>Step 2: Solve for target retirement nest egg at 4% SWR.</strong>
-              <Formula>{"PV_{\text{ret}} = \frac{\$55{,}000}{0.040} = \$1{,}375{,}000.00"}</Formula>
+              <Formula>{"PV_{\\text{ret}} = \\frac{\\$55{,}000}{0.040} = \\$1{,}375{,}000.00"}</Formula>
             </li>
             <li>
               <strong>Step 3: Project growth of existing $100,000 savings over 30 years.</strong>
               <Formula>{"(1 + 0.075)^{30} = 8.754955"}</Formula>
-              <Formula>{"FV_{\text{existing}} = \$100{,}000 \times 8.754955 = \$875{,}495.50"}</Formula>
+              <Formula>{"FV_{\\text{existing}} = \\$100{,}000 \\times 8.754955 = \\$875{,}495.50"}</Formula>
             </li>
             <li>
               <strong>Step 4: Determine net remaining capital shortfall at age 65.</strong>
-              <Formula>{"\text{Remaining Shortfall} = \$1{,}375{,}000.00 - \$875{,}495.50 = \$499{,}504.50"}</Formula>
+              <Formula>{"\\text{Remaining Shortfall} = \\$1{,}375{,}000.00 - \\$875{,}495.50 = \\$499{,}504.50"}</Formula>
             </li>
             <li>
               <strong>Step 5: Solve for required monthly savings contribution (PMT).</strong>
-              <Formula>{"\text{Annuity Factor} = \frac{8.754955 - 1}{0.075} = \frac{7.754955}{0.075} = 103.3994"}</Formula>
-              <Formula>{"\text{Annual Contribution} = \frac{\$499{,}504.50}{103.3994} = \$4{,}830.83 / \text{year} \rightarrow PMT = \frac{\$4{,}830.83}{12} = \$402.57 \text{ / month}"}</Formula>
+              <Formula>{"\\text{Annuity Factor} = \\frac{8.754955 - 1}{0.075} = \\frac{7.754955}{0.075} = 103.3994"}</Formula>
+              <Formula>{"\\text{Annual Contribution} = \\frac{\\$499{,}504.50}{103.3994} = \\$4{,}830.83 / \\text{year} \\rightarrow PMT = \\frac{\\$4{,}830.83}{12} = \\$402.57 \\text{ / month}"}</Formula>
               Contributing <strong>$403 per month</strong> across working years guarantees reaching the full $1,375,000 retirement nest egg.
             </li>
           </ol>

@@ -114,19 +114,19 @@ export default function NutritionCalculatorPage() {
           </p>
 
           <Formula>
-            {"\text{Total Energy (kcal)} = (4 \times \text{Protein (g)}) + (4 \times \text{Carbohydrate (g)}) + (9 \times \text{Fat (g)}) + (7 \times \text{Ethanol (g)})"}
+            {"\\text{Total Energy (kcal)} = (4 \\times \\text{Protein (g)}) + (4 \\times \\text{Carbohydrate (g)}) + (9 \\times \\text{Fat (g)}) + (7 \\times \\text{Ethanol (g)})"}
           </Formula>
 
           <Formula>
-            {"\text{Protein Target (g)} = \frac{\text{Daily Calories (kcal)} \times (\text{Protein \%} / 100)}{4.0\,\text{kcal/g}}"}
+            {"\\text{Protein Target (g)} = \\frac{\\text{Daily Calories (kcal)} \\times (\\text{Protein \\%} / 100)}{4.0\\,\\text{kcal/g}}"}
           </Formula>
 
           <Formula>
-            {"\text{Dietary Fiber Requirement} = \frac{\text{Daily Calories}}{1{,}000\,\text{kcal}} \times 14.0\,\text{grams (USDA Standard)}"}
+            {"\\text{Dietary Fiber Requirement} = \\frac{\\text{Daily Calories}}{1{,}000\\,\\text{kcal}} \\times 14.0\\,\\text{grams (USDA Standard)}"}
           </Formula>
 
           <Formula>
-            {"\text{Per-Meal Allocation} = \frac{\text{Macronutrient Daily Mass}}{\text{Feeding Frequency (Meals per Day)}}"}
+            {"\\text{Per-Meal Allocation} = \\frac{\\text{Macronutrient Daily Mass}}{\\text{Feeding Frequency (Meals per Day)}}"}
           </Formula>
 
           <h2>Dietary Reference Intakes & Macronutrient Target Matrix</h2>
@@ -168,28 +168,28 @@ export default function NutritionCalculatorPage() {
             <li>
               <strong>Protein Allocation (30%):</strong>
               <Formula>
-                {"\text{Protein} = \frac{2{,}400 \times 0.30}{4.0} = \frac{720\,\text{kcal}}{4.0} = 180\,\text{g/day} \quad (2.4\,\text{g/kg body weight})"}
+                {"\\text{Protein} = \\frac{2{,}400 \\times 0.30}{4.0} = \\frac{720\\,\\text{kcal}}{4.0} = 180\\,\\text{g/day} \\quad (2.4\\,\\text{g/kg body weight})"}
               </Formula>
               Per meal = 180g / 4 meals = 45.0 grams protein per meal (sufficient to exceed the 3g leucine MPS threshold).
             </li>
             <li>
               <strong>Carbohydrate Allocation (40%):</strong>
               <Formula>
-                {"\text{Carbohydrate} = \frac{2{,}400 \times 0.40}{4.0} = \frac{960\,\text{kcal}}{4.0} = 240\,\text{g/day}"}
+                {"\\text{Carbohydrate} = \\frac{2{,}400 \\times 0.40}{4.0} = \\frac{960\\,\\text{kcal}}{4.0} = 240\\,\\text{g/day}"}
               </Formula>
               Per meal = 240g / 4 meals = 60.0 grams carbohydrate per meal.
             </li>
             <li>
               <strong>Dietary Fat Allocation (30%):</strong>
               <Formula>
-                {"\text{Lipids} = \frac{2{,}400 \times 0.30}{9.0} = \frac{720\,\text{kcal}}{9.0} = 80\,\text{g/day}"}
+                {"\\text{Lipids} = \\frac{2{,}400 \\times 0.30}{9.0} = \\frac{720\\,\\text{kcal}}{9.0} = 80\\,\\text{g/day}"}
               </Formula>
               Per meal = 80g / 4 meals = 20.0 grams fat per meal.
             </li>
             <li>
               <strong>Mandatory Dietary Fiber Floor:</strong> At 2,400 kcal, USDA guidelines require:
               <Formula>
-                {"\text{Fiber} = \frac{2{,}400}{1{,}000} \times 14 = 33.6\,\text{grams soluble/insoluble fiber}"}
+                {"\\text{Fiber} = \\frac{2{,}400}{1{,}000} \\times 14 = 33.6\\,\\text{grams soluble/insoluble fiber}"}
               </Formula>
             </li>
             <li>

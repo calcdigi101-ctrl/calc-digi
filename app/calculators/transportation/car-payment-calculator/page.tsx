@@ -114,19 +114,19 @@ export default function CarPaymentCalculatorPage() {
           </p>
 
           <Formula>
-            {"M = P \cdot \frac{r(1 + r)^n}{(1 + r)^n - 1}"}
+            {"M = P \\cdot \\frac{r(1 + r)^n}{(1 + r)^n - 1}"}
           </Formula>
 
           <Formula>
-            {"I_k = B_{k-1} \cdot r, \quad \Delta P_k = M - I_k"}
+            {"I_k = B_{k-1} \\cdot r, \\quad \\Delta P_k = M - I_k"}
           </Formula>
 
           <Formula>
-            {"B_k = B_{k-1} - \Delta P_k = P \cdot \frac{(1 + r)^n - (1 + r)^k}{(1 + r)^n - 1}"}
+            {"B_k = B_{k-1} - \\Delta P_k = P \\cdot \\frac{(1 + r)^n - (1 + r)^k}{(1 + r)^n - 1}"}
           </Formula>
 
           <Formula>
-            {"\text{Total Interest Paid} = (M \times n) - P"}
+            {"\\text{Total Interest Paid} = (M \\times n) - P"}
           </Formula>
 
           <h2>Automotive Financing Amortization Matrix: $35,000 Financed at 6.5% APR</h2>
@@ -168,14 +168,14 @@ export default function CarPaymentCalculatorPage() {
             <li>
               <strong>Taxable Amount & Trade-In Credit:</strong> In most states, sales tax applies only to the net difference after trade-in equity:
               <Formula>
-                {"\text{Taxable Basis} = \$40{,}000 - \$3{,}000 = \$37{,}000"}
+                {"\\text{Taxable Basis} = \\$40{,}000 - \\$3{,}000 = \\$37{,}000"}
               </Formula>
               Sales Tax (7.5%) = $37,000 * 0.075 = $2,775.
             </li>
             <li>
               <strong>Total Financed Principal (P):</strong>
               <Formula>
-                {"P = (\$40{,}000 + \$2{,}775) - (\$5{,}000 \text{ Down} + \$3{,}000 \text{ Trade}) = \$34{,}775"}
+                {"P = (\\$40{,}000 + \\$2{,}775) - (\\$5{,}000 \\text{ Down} + \\$3{,}000 \\text{ Trade}) = \\$34{,}775"}
               </Formula>
             </li>
             <li>
@@ -184,7 +184,7 @@ export default function CarPaymentCalculatorPage() {
             <li>
               <strong>Monthly Payment Calculation:</strong>
               <Formula>
-                {"M = \$34{,}775 \times \frac{0.0049167(1 + 0.0049167)^{60}}{(1 + 0.0049167)^{60} - 1} = \$34{,}775 \times 0.019289 = \$670.78\,/\text{month}"}
+                {"M = \\$34{,}775 \\times \\frac{0.0049167(1 + 0.0049167)^{60}}{(1 + 0.0049167)^{60} - 1} = \\$34{,}775 \\times 0.019289 = \\$670.78\\,/\\text{month}"}
               </Formula>
             </li>
             <li>

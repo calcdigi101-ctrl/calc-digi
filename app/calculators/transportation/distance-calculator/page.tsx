@@ -100,19 +100,19 @@ export default function DistanceCalculatorPage() {
           </p>
 
           <Formula>
-            {"T_{\text{total}} = T_{\text{in-motion}} + T_{\text{terminal buffer}} + T_{\text{congestion}} = \left(\frac{D}{v_{\text{cruise}}}\right) + \Delta t_{\text{buffer}}"}
+            {"T_{\\text{total}} = T_{\\text{in-motion}} + T_{\\text{terminal buffer}} + T_{\\text{congestion}} = \\left(\\frac{D}{v_{\\text{cruise}}}\\right) + \\Delta t_{\\text{buffer}}"}
           </Formula>
 
           <Formula>
-            {"v_{\text{effective}} = \frac{\text{Total Geographic Distance } (D)}{T_{\text{total}}}"}
+            {"v_{\\text{effective}} = \\frac{\\text{Total Geographic Distance } (D)}{T_{\\text{total}}}"}
           </Formula>
 
           <Formula>
-            {"\text{CO}_2\text{e Footprint (kg)} = D \times \frac{\text{Emissions Factor (g CO}_2\text{e / passenger-mile)}}{1{,}000}"}
+            {"\\text{CO}_2\\text{e Footprint (kg)} = D \\times \\frac{\\text{Emissions Factor (g CO}_2\\text{e / passenger-mile)}}{1{,}000}"}
           </Formula>
 
           <Formula>
-            {"\text{Distance Conversion: } D_{\text{km}} = D_{\text{miles}} \times 1.609344, \quad D_{\text{nmi}} = D_{\text{miles}} \times 0.868976"}
+            {"\\text{Distance Conversion: } D_{\\text{km}} = D_{\\text{miles}} \\times 1.609344, \\quad D_{\\text{nmi}} = D_{\\text{miles}} \\times 0.868976"}
           </Formula>
 
           <h2>Transportation Modality Velocity, Efficiency & Emissions Matrix</h2>
@@ -157,7 +157,7 @@ export default function DistanceCalculatorPage() {
               <br />
               Cruising speed = 65 mph.
               <Formula>
-                {"T_{\text{driving}} = \frac{350\,\text{miles}}{65\,\text{mph}} + 0.5\,\text{hr (fuel/rest stop)} = 5.38 + 0.5 = 5.88\,\text{hours (5h 53m)}"}
+                {"T_{\\text{driving}} = \\frac{350\\,\\text{miles}}{65\\,\\text{mph}} + 0.5\\,\\text{hr (fuel/rest stop)} = 5.38 + 0.5 = 5.88\\,\\text{hours (5h 53m)}"}
               </Formula>
               Effective velocity = 350 / 5.88 = 59.5 mph. Emissions = 350 * 210g = 73.5 kg CO2e.
             </li>
@@ -168,7 +168,7 @@ export default function DistanceCalculatorPage() {
               <br />
               Terminal overhead: 90 min pre-departure security + 25 min airport taxi-out/in + 30 min baggage claim/egress = 145 minutes (2.42 hours).
               <Formula>
-                {"T_{\text{aviation}} = 0.78 + 2.42 = 3.20\,\text{hours (3h 12m)}"}
+                {"T_{\\text{aviation}} = 0.78 + 2.42 = 3.20\\,\\text{hours (3h 12m)}"}
               </Formula>
               Effective velocity = 350 / 3.20 = 109.4 mph. Emissions = 350 * 220g = 77.0 kg CO2e.
             </li>
@@ -177,7 +177,7 @@ export default function DistanceCalculatorPage() {
               <br />
               Cruising speed = 135 mph average with stops.
               <Formula>
-                {"T_{\text{rail}} = \frac{350\,\text{miles}}{135\,\text{mph}} + 0.33\,\text{hr (station arrival)} = 2.59 + 0.33 = 2.92\,\text{hours (2h 55m)}"}
+                {"T_{\\text{rail}} = \\frac{350\\,\\text{miles}}{135\\,\\text{mph}} + 0.33\\,\\text{hr (station arrival)} = 2.59 + 0.33 = 2.92\\,\\text{hours (2h 55m)}"}
               </Formula>
               Effective velocity = 350 / 2.92 = 119.9 mph. Emissions = 350 * 45g = 15.8 kg CO2e.
             </li>
@@ -196,7 +196,7 @@ export default function DistanceCalculatorPage() {
           </p>
 
           <Formula>
-            {"d = 2r \arcsin\left(\sqrt{\sin^2\left(\frac{\Delta \phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta \lambda}{2}\right)}\right)"}
+            {"d = 2r \\arcsin\\left(\\sqrt{\\sin^2\\left(\\frac{\\Delta \\phi}{2}\\right) + \\cos(\\phi_1)\\cos(\\phi_2)\\sin^2\\left(\\frac{\\Delta \\lambda}{2}\\right)}\\right)"}
           </Formula>
 
           <p>

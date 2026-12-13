@@ -97,19 +97,19 @@ export default function DiscountCalculatorPage() {
             Commercial discounting encompasses simple single-tier markdowns, promotional coupon stacking, and volume-based progressive tiers. For a single promotional markdown (d₁):
           </p>
           <Formula>
-            {"P_{\text{discounted}} = P_0 \cdot (1 - d_1), \quad \text{Savings} = P_0 \cdot d_1"}
+            {"P_{\\text{discounted}} = P_0 \\cdot (1 - d_1), \\quad \\text{Savings} = P_0 \\cdot d_1"}
           </Formula>
           <p>
             When customers combine multiple sequential promotions (such as a 20% seasonal clearance sale combined with a 10% loyalty member coupon), discounts compound multiplicatively rather than additively:
           </p>
           <Formula>
-            {"P_{\text{final}} = P_0 \cdot \prod_{i=1}^{n} (1 - d_i) = P_0 \cdot (1 - d_1) \cdot (1 - d_2) \dots (1 - d_n)"}
+            {"P_{\\text{final}} = P_0 \\cdot \\prod_{i=1}^{n} (1 - d_i) = P_0 \\cdot (1 - d_1) \\cdot (1 - d_2) \\dots (1 - d_n)"}
           </Formula>
           <p>
             The effective blended discount percentage (d_effective) across all sequential tiers is:
           </p>
           <Formula>
-            {"d_{\text{effective}} = 1 - \prod_{i=1}^{n} (1 - d_i) = 1 - \left[ (1 - d_1) \cdot (1 - d_2) \dots (1 - d_n) \right]"}
+            {"d_{\\text{effective}} = 1 - \\prod_{i=1}^{n} (1 - d_i) = 1 - \\left[ (1 - d_1) \\cdot (1 - d_2) \\dots (1 - d_n) \\right]"}
           </Formula>
           <p>
             Retail merchandisers evaluate unit manufacturing floors using the <Link href="/calculators/business/cogs-calculator">COGS calculator</Link>, model e-commerce cart margins with the <Link href="/calculators/business/ecommerce-profit-calculator">e-commerce profit calculator</Link>, and balance volume shifts through the <Link href="/calculators/business/break-even-calculator">break-even point solver</Link>.
@@ -208,7 +208,7 @@ export default function DiscountCalculatorPage() {
             Economists and pricing strategists evaluate discount campaigns using the Price Elasticity of Demand (PED), measuring the responsiveness of sales unit volume to percentage changes in price:
           </p>
           <Formula>
-            {"\text{PED} = \frac{\% \Delta Q}{\% \Delta P} = \frac{(Q_1 - Q_0) / Q_0}{(P_1 - P_0) / P_0}"}
+            {"\\text{PED} = \\frac{\\% \\Delta Q}{\\% \\Delta P} = \\frac{(Q_1 - Q_0) / Q_0}{(P_1 - P_0) / P_0}"}
           </Formula>
           <p>
             If demand is inelastic (|PED| &lt; 1.0), cutting price by 20% increases unit sales by less than 20%, resulting in a net decline in total gross revenue and catastrophic profit loss. Conversely, if demand is highly elastic (|PED| &gt; 2.5), discount promotions generate massive volume surges that expand gross operating profits. Merchandisers integrate elasticity modeling with the <Link href="/calculators/business/wholesale-price-calculator">wholesale pricing calculator</Link>, track customer lifetime value via the <Link href="/calculators/business/ltv-calculator">LTV calculator</Link>, and model total revenue streams with the <Link href="/calculators/business/business-revenue-calculator">business revenue calculator</Link>.

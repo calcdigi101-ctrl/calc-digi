@@ -111,7 +111,8 @@ export function BmiCalculator() {
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
-    mode: "onTouched",
+    mode: "onChange",
+    shouldFocusError: true,
     defaultValues: {
       unit: q.u,
       sex: q.sex,
@@ -123,10 +124,16 @@ export function BmiCalculator() {
       kg: str(q.kg),
     },
   });
-  const { register, handleSubmit, formState, watch, setValue, getValues, reset } = form;
-  const unit = watch("unit");
-  const sex = watch("sex");
+  const { register, handleSubmit, formState, watch, setValue, getValues, setFocus, reset } = form;
+  const watchedAll = watch();
+  const unit = watchedAll.unit;
+  const sex = watchedAll.sex;
   const errors = formState.errors;
+  const liveParsed = schema.safeParse(watchedAll);
+  const liveIssues = liveParsed.success ? [] : liveParsed.error.issues;
+  const hasInvalidInputs = Object.keys(errors).length > 0 || liveIssues.length > 0;
+  const firstInvalidMessage =
+    (Object.values(errors)[0]?.message as string | undefined) || liveIssues[0]?.message;
 
   function commit(v: FormValues) {
     const common = { age: Number(v.age), sex: v.sex };
@@ -177,7 +184,17 @@ export function BmiCalculator() {
   const weightLabel = (kg: number) => (isUs ? `${fmt(kg / LB_TO_KG)} lbs` : `${fmt(kg)} kg`);
 
   const formPanel = (
-    <form onSubmit={handleSubmit((v) => (commit(v), revealResult("bmi-result")))} noValidate className={cn(card, "p-3.5 sm:p-6 w-full max-w-full overflow-hidden")}>
+    <form
+      onSubmit={handleSubmit(
+        (v) => (commit(v), revealResult("bmi-result")),
+        (fieldErrors) => {
+          const firstKey = Object.keys(fieldErrors)[0] as keyof FormValues | undefined;
+          if (firstKey) setFocus(firstKey);
+        }
+      )}
+      noValidate
+      className={cn(card, "p-3.5 sm:p-6 w-full max-w-full overflow-hidden")}
+    >
       <Segmented<Unit>
         label="Unit system"
         value={unit}
@@ -277,7 +294,11 @@ export function BmiCalculator() {
       <h2 id="bmi-result-h" className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
         Your result
       </h2>
-      {result ? (
+      {hasInvalidInputs ? (
+        <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-800 dark:bg-red-950/40 dark:text-red-200">
+          {firstInvalidMessage || "Fix highlighted input errors to calculate BMI."}
+        </p>
+      ) : result ? (
         <div aria-live="polite" aria-atomic="true">
           <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-2">
             <p className="text-5xl font-extrabold tabular-nums tracking-tight text-slate-900 dark:text-white">
@@ -398,7 +419,7 @@ export function BmiCalculator() {
       <div className="fx-web-tool">
         <ToolGrid form={formPanel} result={resultPanel} />
       </div>
-      {result && (
+      {result && !hasInvalidInputs && (
         <CalculationInvoice
           title="Body Mass Index (BMI) Diagnostic Report"
           subtitle="Clinical Anthropometric Assessment & Health Metric Breakdown"

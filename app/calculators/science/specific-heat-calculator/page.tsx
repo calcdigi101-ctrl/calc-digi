@@ -100,19 +100,19 @@ export default function SpecificHeatCalculatorPage() {
             In thermodynamics, specific heat capacity (c) is defined as the amount of thermal energy required to elevate the temperature of one unit mass of a material by one degree Celsius (or one Kelvin). The sensible heat equation is expressed as:
           </p>
           <Formula>
-            {"Q = m \cdot c \cdot \Delta T = m \cdot c \cdot (T_{\text{final}} - T_{\text{initial}})"}
+            {"Q = m \\cdot c \\cdot \\Delta T = m \\cdot c \\cdot (T_{\\text{final}} - T_{\\text{initial}})"}
           </Formula>
           <p>
             When two bodies at different temperatures are placed in an isolated adiabatic calorimeter, the law of conservation of energy dictates that heat lost by the warmer body equals heat absorbed by the cooler body:
           </p>
           <Formula>
-            {"\sum Q = 0 \implies m_1 \cdot c_1 \cdot (T_{\text{final}} - T_1) + m_2 \cdot c_2 \cdot (T_{\text{final}} - T_2) = 0"}
+            {"\\sum Q = 0 \\implies m_1 \\cdot c_1 \\cdot (T_{\\text{final}} - T_1) + m_2 \\cdot c_2 \\cdot (T_{\\text{final}} - T_2) = 0"}
           </Formula>
           <p>
             Solving for final equilibrium temperature (T_final) yields:
           </p>
           <Formula>
-            {"T_{\text{final}} = \frac{m_1 \cdot c_1 \cdot T_1 + m_2 \cdot c_2 \cdot T_2}{m_1 \cdot c_1 + m_2 \cdot c_2}"}
+            {"T_{\\text{final}} = \\frac{m_1 \\cdot c_1 \\cdot T_1 + m_2 \\cdot c_2 \\cdot T_2}{m_1 \\cdot c_1 + m_2 \\cdot c_2}"}
           </Formula>
           <p>
             For gases, specific heat depends heavily on the thermodynamic process: constant pressure specific heat (Cp) exceeds constant volume specific heat (Cv) by the universal gas constant (Cp - Cv = R) due to the boundary work performed during isobaric thermal expansion. Engineers model gas expansion work through the <Link href="/calculators/science/ideal-gas-law-calculator">ideal gas law calculator</Link> and evaluate electrical heating elements using the <Link href="/calculators/electronics/ohms-law-calculator">Ohmic Joule heating tool</Link>.
@@ -214,7 +214,7 @@ export default function SpecificHeatCalculatorPage() {
             In modern materials science and pharmaceutical development, specific heat capacity and phase transition enthalpies are quantified via Differential Scanning Calorimetry (DSC). A DSC instrument maintains a sample pan and an inert reference pan at identical temperatures while heating both at a constant linear scanning rate (β = dT/dt, typically 10 °C/min). The differential heat flow rate (dH/dt) required to maintain isothermal parity is directly proportional to sample specific heat capacity:
           </p>
           <Formula>
-            {"c_p(T) = \frac{1}{m \cdot \beta} \cdot \left( \frac{dH}{dt} \right)_{\text{sample}} - \left( \frac{dH}{dt} \right)_{\text{blank}}"}
+            {"c_p(T) = \\frac{1}{m \\cdot \\beta} \\cdot \\left( \\frac{dH}{dt} \\right)_{\\text{sample}} - \\left( \\frac{dH}{dt} \\right)_{\\text{blank}}"}
           </Formula>
           <p>
             Modulated-temperature DSC (MTDSC) overlays a sinusoidal temperature oscillation on top of the linear temperature ramp. This decouples reversing thermodynamic heat capacity phenomena (such as glass transitions and heat capacity shifts) from non-reversing kinetic events (such as cold crystallization, solvent evaporation, and chemical decomposition). Material scientists evaluate thermal stability alongside <Link href="/calculators/science/boiling-point-calculator">vaporization boiling thresholds</Link> and calculate solution concentrations via the <Link href="/calculators/science/concentration-calculator">solution concentration tool</Link>.

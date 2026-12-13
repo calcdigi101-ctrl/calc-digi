@@ -94,26 +94,26 @@ export default function SatScoreCalculatorPage() {
             First-Principles Mathematical Formulations: Digital SAT Composite Scoring & Scaling
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            The total SAT score <Formula>{"S_{\text{total}}"}</Formula> represents the simple additive combination of the scaled Evidence-Based Reading and Writing score (<Formula>{"S_{\text{EBRW}}"}</Formula>) and the scaled Mathematics score (<Formula>{"S_{\text{Math}}"}</Formula>):
+            The total SAT score <Formula>{"S_{\\text{total}}"}</Formula> represents the simple additive combination of the scaled Evidence-Based Reading and Writing score (<Formula>{"S_{\\text{EBRW}}"}</Formula>) and the scaled Mathematics score (<Formula>{"S_{\\text{Math}}"}</Formula>):
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"S_{\text{total}} = S_{\text{EBRW}} + S_{\text{Math}}"}</Formula>
+            <Formula>{"S_{\\text{total}} = S_{\\text{EBRW}} + S_{\\text{Math}}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Where each section score satisfies <Formula>{"200 \le S \le 800"}</Formula> in standard increments of 10 points. Under the Digital SAT architecture, raw scores are not mapped via simple linear proportions. Instead, the College Board utilizes Item Response Theory (IRT), where each question possesses three mathematical parameters: item difficulty (<Formula>{"b"}</Formula>), discrimination (<Formula>{"a"}</Formula>), and pseudo-guessing (<Formula>{"c"}</Formula>).
+            Where each section score satisfies <Formula>{"200 \\le S \\le 800"}</Formula> in standard increments of 10 points. Under the Digital SAT architecture, raw scores are not mapped via simple linear proportions. Instead, the College Board utilizes Item Response Theory (IRT), where each question possesses three mathematical parameters: item difficulty (<Formula>{"b"}</Formula>), discrimination (<Formula>{"a"}</Formula>), and pseudo-guessing (<Formula>{"c"}</Formula>).
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            The probability <Formula>{"P(\theta)"}</Formula> of a student with latent ability <Formula>{"\theta"}</Formula> answering question <Formula>{"i"}</Formula> correctly is modeled by the three-parameter logistic (3PL) function:
+            The probability <Formula>{"P(\\theta)"}</Formula> of a student with latent ability <Formula>{"\\theta"}</Formula> answering question <Formula>{"i"}</Formula> correctly is modeled by the three-parameter logistic (3PL) function:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"P_i(\theta) = c_i + \frac{1 - c_i}{1 + e^{-a_i(\theta - b_i)}}"}</Formula>
+            <Formula>{"P_i(\\theta) = c_i + \\frac{1 - c_i}{1 + e^{-a_i(\\theta - b_i)}}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Because harder questions award higher discriminative value toward <Formula>{"\theta"}</Formula>, answering complex multi-step math problems correctly yields greater scaled score elevation than answering introductory arithmetic items. Students seeking to evaluate question penalty impacts and raw accuracy rates can model performance through our <Link href="/calculators/education/test-score-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">test score calculator</Link>.
+            Because harder questions award higher discriminative value toward <Formula>{"\\theta"}</Formula>, answering complex multi-step math problems correctly yields greater scaled score elevation than answering introductory arithmetic items. Students seeking to evaluate question penalty impacts and raw accuracy rates can model performance through our <Link href="/calculators/education/test-score-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">test score calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
@@ -193,7 +193,7 @@ export default function SatScoreCalculatorPage() {
             Digital SAT Module Difficulty Routing & Item Response Theory (IRT)
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Under the College Board&apos;s digital adaptive testing architecture, test-takers encounter dynamic branching between Module 1 and Module 2. In Module 1, questions represent an evenly stratified distribution of low, medium, and high difficulty parameters. The test software continuously estimates the student&apos;s latent ability score (<Formula>{"\theta"}</Formula>) using maximum likelihood psychometric functions. If performance surpasses the upper threshold, the student is routed to the advanced Module 2, which presents questions with higher discrimination indices.
+            Under the College Board&apos;s digital adaptive testing architecture, test-takers encounter dynamic branching between Module 1 and Module 2. In Module 1, questions represent an evenly stratified distribution of low, medium, and high difficulty parameters. The test software continuously estimates the student&apos;s latent ability score (<Formula>{"\\theta"}</Formula>) using maximum likelihood psychometric functions. If performance surpasses the upper threshold, the student is routed to the advanced Module 2, which presents questions with higher discrimination indices.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Securing access to the advanced module is essential for achieving competitive scores above 650 points per section. If a candidate is routed to the lower-tier module, the highest mathematically achievable section score is capped at approximately 600, regardless of whether the student achieves 100% accuracy on the second module. Consequently, test-taking coaches emphasize intense concentration during the first 25 minutes of each section, treating Module 1 as a mandatory gateway to upper-percentile admissions tiers.

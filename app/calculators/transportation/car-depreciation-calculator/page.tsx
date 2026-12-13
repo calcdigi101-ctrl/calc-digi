@@ -114,19 +114,19 @@ export default function CarDepreciationCalculatorPage() {
           </p>
 
           <Formula>
-            {"V(t) = P_0 \cdot (1 - d_1) \cdot \prod_{i=2}^{t} (1 - d_i)"}
+            {"V(t) = P_0 \\cdot (1 - d_1) \\cdot \\prod_{i=2}^{t} (1 - d_i)"}
           </Formula>
 
           <Formula>
-            {"\text{Total Depreciation Loss (\$)} = P_0 - V(t)"}
+            {"\\text{Total Depreciation Loss (\\$)} = P_0 - V(t)"}
           </Formula>
 
           <Formula>
-            {"\text{Annualized Depreciation Rate } (d_{\text{effective}}) = 1 - \left(\frac{V(t)}{P_0}\right)^{\frac{1}{t}}"}
+            {"\\text{Annualized Depreciation Rate } (d_{\\text{effective}}) = 1 - \\left(\\frac{V(t)}{P_0}\\right)^{\\frac{1}{t}}"}
           </Formula>
 
           <Formula>
-            {"\text{Monthly Depreciation Burden} = \frac{P_0 - V(t)}{12 \times t}"}
+            {"\\text{Monthly Depreciation Burden} = \\frac{P_0 - V(t)}{12 \\times t}"}
           </Formula>
 
           <h2>Vehicle Segment 10-Year Depreciation & Resale Retention Matrix</h2>
@@ -173,7 +173,7 @@ export default function CarDepreciationCalculatorPage() {
               <br />
               Years 2-5: Compounds at 11% annual loss:
               <Formula>
-                {"V_{\text{SUV}}(5) = \$36{,}900 \times (1 - 0.11)^4 = \$36{,}900 \times 0.6274 = \$23{,}150"}
+                {"V_{\\text{SUV}}(5) = \\$36{,}900 \\times (1 - 0.11)^4 = \\$36{,}900 \\times 0.6274 = \\$23{,}150"}
               </Formula>
               Total 5-Year Equity Loss = $45,000 - $23,150 = $21,850 ($364 per month).
             </li>
@@ -184,7 +184,7 @@ export default function CarDepreciationCalculatorPage() {
               <br />
               Years 2-5: Compounds at 16% annual loss due to battery obsolescence:
               <Formula>
-                {"V_{\text{EV}}(5) = \$32{,}400 \times (1 - 0.16)^4 = \$32{,}400 \times 0.4979 = \$16{,}132"}
+                {"V_{\\text{EV}}(5) = \\$32{,}400 \\times (1 - 0.16)^4 = \\$32{,}400 \\times 0.4979 = \\$16{,}132"}
               </Formula>
               Total 5-Year Equity Loss = $45,000 - $16,132 = $28,868 ($481 per month).
             </li>

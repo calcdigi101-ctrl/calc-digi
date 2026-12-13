@@ -99,12 +99,12 @@ export default function ThreePhasePowerCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In any balanced three-phase electrical circuit, total Apparent Power (S, in kVA) is derived using line-to-line RMS voltage (V_L-L, in Volts) and line current (I_L, in Amperes):
           </p>
-          <Formula>{"S (kVA) = \frac{\sqrt{3} \times V_{L-L} \times I_L}{1,000} \approx \frac{1.73205 \times V_{L-L} \times I_L}{1,000}"}</Formula>
+          <Formula>{"S (kVA) = \\frac{\\sqrt{3} \\times V_{L-L} \\times I_L}{1,000} \\approx \\frac{1.73205 \\times V_{L-L} \\times I_L}{1,000}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Active Real Power (P, in kW) and Reactive Power (Q, in kVAR) are governed by the operating power factor (PF = cos θ):
           </p>
-          <Formula>{"P (kW) = S \times PF = \frac{\sqrt{3} \times V_{L-L} \times I_L \times PF}{1,000}"}</Formula>
-          <Formula>{"Q (kVAR) = \sqrt{S^2 - P^2} = S \times \sin(\theta)"}</Formula>
+          <Formula>{"P (kW) = S \\times PF = \\frac{\\sqrt{3} \\times V_{L-L} \\times I_L \\times PF}{1,000}"}</Formula>
+          <Formula>{"Q (kVAR) = \\sqrt{S^2 - P^2} = S \\times \\sin(\\theta)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             To size industrial branch circuit feeders and check conductor voltage drop, cross-reference our <Link href="/calculators/electronics/wire-gauge-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">wire gauge calculator</Link> and calculate circuit resistance in our <Link href="/calculators/electronics/ohms-law-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ohms law calculator</Link>.
           </p>
@@ -170,7 +170,7 @@ export default function ThreePhasePowerCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In real-world commercial buildings, single-phase lighting and computer loads are rarely distributed with perfect symmetry across the three phases. Voltage unbalance occurs when phase voltages differ, computed according to NEMA MG-1 standards:
           </p>
-          <Formula>{"Voltage Unbalance (\%) = \frac{Maximum Deviation from Average Voltage}{Average Line Voltage} \times 100"}</Formula>
+          <Formula>{"Voltage Unbalance (\\%) = \\frac{Maximum Deviation from Average Voltage}{Average Line Voltage} \\times 100"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Even a seemingly minor 3% voltage unbalance induces massive negative-sequence magnetic fields that rotate in reverse against motor direction. This negative-sequence flux induces large eddy currents in the rotor, resulting in a 20% to 30% temperature spike that can destroy motor winding insulation. Modern electronic motor protection relays continuously monitor current phase balance to trip breakers before thermal damage occurs.
           </p>

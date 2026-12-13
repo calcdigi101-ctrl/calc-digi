@@ -24,7 +24,7 @@ export default function Page() {
       intro="Calculate your exact financial net worth. Inventory liquid investments, retirement accounts, physical real estate, and subtract mortgages, auto loans, and revolving liabilities."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Net Worth} = \sum (\text{Assets}) - \sum (\text{Liabilities})"
+      mathExpression="\\text{Net Worth} = \\sum (\\text{Assets}) - \\sum (\\text{Liabilities})"
       article={
         <>
           <h2>Direct Answer: What Is Net Worth &amp; Why Is It the Ultimate Financial Scorecard?</h2>
@@ -42,7 +42,7 @@ export default function Page() {
             Net worth is derived by categorizing and summing all financial assets and deducting total outstanding liabilities:
           </p>
 
-          <Formula>{"\text{Net Worth } (NW) = \left( A_{\text{liquid}} + A_{\text{invested}} + A_{\text{fixed}} \right) - \left( L_{\text{revolving}} + L_{\text{installment}} + L_{\text{mortgage}} \right)"}</Formula>
+          <Formula>{"\\text{Net Worth } (NW) = \\left( A_{\\text{liquid}} + A_{\\text{invested}} + A_{\\text{fixed}} \\right) - \\left( L_{\\text{revolving}} + L_{\\text{installment}} + L_{\\text{mortgage}} \\right)"}</Formula>
           <p>
             Where:
             <br />&bull; <strong>Liquid Assets:</strong> Cash, checking accounts, high-yield savings (HYSA), money market funds
@@ -53,7 +53,7 @@ export default function Page() {
           <p>
             In their seminal wealth research published in <em>The Millionaire Next Door</em>, Dr. Thomas Stanley and Dr. William Danko established the <strong>Expected Net Worth Benchmark</strong>:
           </p>
-          <Formula>{"\text{Expected Net Worth} = \frac{\text{Current Age} \times \text{Gross Realized Annual Household Income}}{10}"}</Formula>
+          <Formula>{"\\text{Expected Net Worth} = \\frac{\\text{Current Age} \\times \\text{Gross Realized Annual Household Income}}{10}"}</Formula>
           <ul className="list-disc pl-5 space-y-1 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li><strong>PAW (Prodigious Accumulator of Wealth):</strong> Net worth is at least <strong>twice (2.0x)</strong> the expected benchmark.</li>
             <li><strong>AAW (Average Accumulator of Wealth):</strong> Net worth approximately matches (1.0x) the expected benchmark.</li>
@@ -127,7 +127,7 @@ export default function Page() {
           <p>
             Monitoring structural balance sheet leverage prevents catastrophic insolvency. The <strong>Debt-to-Asset (D/A) Ratio</strong> is calculated as:
           </p>
-          <Formula>{"\text{Debt-to-Asset Ratio} = \frac{\text{Total Liabilities}}{\text{Total Assets}} \times 100\%"}</Formula>
+          <Formula>{"\\text{Debt-to-Asset Ratio} = \\frac{\\text{Total Liabilities}}{\\text{Total Assets}} \\times 100\\%"}</Formula>
 
           <DataTable
             head={["Debt-to-Asset Tier", "Ratio Range", "Solvency Risk", "Strategic Balance Sheet Action"]}

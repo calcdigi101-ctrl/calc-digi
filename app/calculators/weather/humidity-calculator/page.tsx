@@ -91,7 +91,7 @@ export default function HumidityCalculatorPage() {
           <PsychrometricSaturationVaporPressureChart />
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-6">
-            The thermodynamic area chart above illustrates the exponential expansion of saturation vapor pressure (<Formula>{"e_s"}</Formula> in hPa) and maximum absolute humidity (<Formula>{"\rho_{v\_max}"}</Formula> in g/m³) across temperatures ranging from sub-freezing -10°C (14°F) up to tropical 40°C (104°F). At -10°C, air is fully saturated with a meager 2.36 grams of water per cubic meter. At 20°C (68°F), saturation capacity surges to 17.31 g/m³. At 40°C, the capacity explodes to 51.19 g/m³—more than twenty-one times the moisture capacity of sub-freezing air. In freezing winter regimes evaluated in our <Link href="/calculators/weather/snowfall-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">snowfall calculator</Link>, this low saturation ceiling explains why severe blizzards rarely produce enormous snowpack depths in extreme Arctic cold.
+            The thermodynamic area chart above illustrates the exponential expansion of saturation vapor pressure (<Formula>{"e_s"}</Formula> in hPa) and maximum absolute humidity (<Formula>{"\\rho_{v\\_max}"}</Formula> in g/m³) across temperatures ranging from sub-freezing -10°C (14°F) up to tropical 40°C (104°F). At -10°C, air is fully saturated with a meager 2.36 grams of water per cubic meter. At 20°C (68°F), saturation capacity surges to 17.31 g/m³. At 40°C, the capacity explodes to 51.19 g/m³—more than twenty-one times the moisture capacity of sub-freezing air. In freezing winter regimes evaluated in our <Link href="/calculators/weather/snowfall-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">snowfall calculator</Link>, this low saturation ceiling explains why severe blizzards rarely produce enormous snowpack depths in extreme Arctic cold.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
@@ -102,7 +102,7 @@ export default function HumidityCalculatorPage() {
           </p>
 
           <Formula>
-            {"e_s(T) = 6.112 \cdot \exp\left( \frac{17.62 \cdot T}{243.12 + T} \right) \quad (\text{hPa})"}
+            {"e_s(T) = 6.112 \\cdot \\exp\\left( \\frac{17.62 \\cdot T}{243.12 + T} \\right) \\quad (\\text{hPa})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -110,23 +110,23 @@ export default function HumidityCalculatorPage() {
           </p>
 
           <Formula>
-            {"e = e_s(T) \times \left( \frac{RH}{100} \right) \quad (\text{hPa})"}
+            {"e = e_s(T) \\times \\left( \\frac{RH}{100} \\right) \\quad (\\text{hPa})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Absolute humidity (<Formula>{"\rho_v"}</Formula>, in <Formula>{"\text{g/m}^3"}</Formula>) represents the physical mass density of water vapor per unit volume of moist air, derived via the ideal gas law:
+            Absolute humidity (<Formula>{"\\rho_v"}</Formula>, in <Formula>{"\\text{g/m}^3"}</Formula>) represents the physical mass density of water vapor per unit volume of moist air, derived via the ideal gas law:
           </p>
 
           <Formula>
-            {"\rho_v = \frac{10^5 \cdot e}{R_v \cdot (T + 273.15)} = \frac{216.7 \cdot e}{T + 273.15} \quad (\text{g/m}^3)"}
+            {"\\rho_v = \\frac{10^5 \\cdot e}{R_v \\cdot (T + 273.15)} = \\frac{216.7 \\cdot e}{T + 273.15} \\quad (\\text{g/m}^3)"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Where <Formula>{"R_v = 461.5\text{ J/(kg}\cdot\text{K)}"}</Formula> is the specific gas constant for water vapor. Specific humidity (<Formula>{"q"}</Formula>, mass of water vapor per mass of moist air in g/kg) and mixing ratio (<Formula>{"w"}</Formula>, mass of water vapor per mass of dry air in g/kg) under atmospheric station pressure <Formula>{"P"}</Formula> follow:
+            Where <Formula>{"R_v = 461.5\\text{ J/(kg}\\cdot\\text{K)}"}</Formula> is the specific gas constant for water vapor. Specific humidity (<Formula>{"q"}</Formula>, mass of water vapor per mass of moist air in g/kg) and mixing ratio (<Formula>{"w"}</Formula>, mass of water vapor per mass of dry air in g/kg) under atmospheric station pressure <Formula>{"P"}</Formula> follow:
           </p>
 
           <Formula>
-            {"w = 622.0 \times \frac{e}{P - e} \quad (\text{g/kg}), \qquad q = 622.0 \times \frac{e}{P - 0.378 \cdot e} \quad (\text{g/kg})"}
+            {"w = 622.0 \\times \\frac{e}{P - e} \\quad (\\text{g/kg}), \\qquad q = 622.0 \\times \\frac{e}{P - 0.378 \\cdot e} \\quad (\\text{g/kg})"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -183,7 +183,7 @@ export default function HumidityCalculatorPage() {
             Vapor Pressure Deficit (VPD) & Controlled Environment Agriculture (CEA)
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            In modern commercial horticulture and controlled-environment greenhouses, agronomists rely on Vapor Pressure Deficit (VPD)—the difference between the saturation vapor pressure inside a plant's leaf stomata and the partial vapor pressure of the surrounding ambient air (<Formula>{"\text{VPD} = e_s(T_{\text{leaf}}) - e_{\text{air}}"}</Formula>). VPD dictates the transpiration rate of crops, driving nutrient uptake from root systems to foliage. A VPD that is too low (&lt; 0.4 kPa) suppresses transpiration, causing calcium deficiencies, mold growth, and tip burn; a VPD that is too high (&gt; 1.6 kPa) causes stomatal closure, leaf wilt, and halted photosynthesis.
+            In modern commercial horticulture and controlled-environment greenhouses, agronomists rely on Vapor Pressure Deficit (VPD)—the difference between the saturation vapor pressure inside a plant's leaf stomata and the partial vapor pressure of the surrounding ambient air (<Formula>{"\\text{VPD} = e_s(T_{\\text{leaf}}) - e_{\\text{air}}"}</Formula>). VPD dictates the transpiration rate of crops, driving nutrient uptake from root systems to foliage. A VPD that is too low (&lt; 0.4 kPa) suppresses transpiration, causing calcium deficiencies, mold growth, and tip burn; a VPD that is too high (&gt; 1.6 kPa) causes stomatal closure, leaf wilt, and halted photosynthesis.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-6">
             Furthermore, building science practitioners analyze psychrometric charts to plot evaporative cooling paths. In arid desert climates where ambient humidity is extremely low, indirect-direct evaporative cooling (swamp coolers) can drop dry-bulb temperatures by 20°F to 30°F using minimal electrical power compared to traditional compressor-based air conditioning, offsetting residential energy consumption tracked alongside solar energy in our <Link href="/calculators/electronics/solar-panel-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">solar panel calculator</Link>.

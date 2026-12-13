@@ -4,12 +4,21 @@ import type { Metadata } from "next";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us – Customer Support & Feedback",
+  title: "Contact Us: Support & Feedback",
   description: "Contact CalcDigi with feedback, bug reports, calculator suggestions or privacy questions. We read every message.",
   openGraph: {
-    title: "Contact Us – Customer Support & Feedback | CalcDigi",
+    title: "Contact Us: Support & Feedback",
     description: "Contact CalcDigi with feedback, bug reports, calculator suggestions or privacy questions. We read every message.",
     type: "website",
+    url: `${SITE_URL}/pages/contact`,
+    siteName: "CalcDigi",
+    images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: "Contact CalcDigi" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us: Support & Feedback",
+    description: "Contact CalcDigi with feedback, bug reports, calculator suggestions or privacy questions. We read every message.",
+    images: [`${SITE_URL}/og-image.png`],
   },
   alternates: { canonical: "/pages/contact" },
 };

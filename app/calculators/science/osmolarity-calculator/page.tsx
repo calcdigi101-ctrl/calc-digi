@@ -100,13 +100,13 @@ export default function OsmolarityCalculatorPage() {
             Colligative properties depend exclusively on the numerical concentration of discrete solute particles rather than their chemical identity. The Van &apos;t Hoff equation describes the ideal osmotic pressure (Π) developed across a semipermeable membrane:
           </p>
           <Formula>
-            {"\Pi = i \cdot C \cdot R \cdot T = \text{Osmolarity} \cdot R \cdot T"}
+            {"\\Pi = i \\cdot C \\cdot R \\cdot T = \\text{Osmolarity} \\cdot R \\cdot T"}
           </Formula>
           <p>
             Where i is the dimensionless Van &apos;t Hoff dissociation factor (reflecting complete ionic dissociation in dilute regimes), C is analytical solute molarity (mol/L), R is the universal gas constant (0.082057 L·atm/(mol·K)), and T is absolute temperature (K). In clinical laboratory diagnostics, serum osmolality is calculated using standard American conventional units:
           </p>
           <Formula>
-            {"\text{Calculated Osmolality (mOsm/kg)} = 2 \cdot [\text{Na}^+] + \frac{[\text{Glucose (mg/dL)}]}{18} + \frac{[\text{BUN (mg/dL)}]}{2.8}"}
+            {"\\text{Calculated Osmolality (mOsm/kg)} = 2 \\cdot [\\text{Na}^+] + \\frac{[\\text{Glucose (mg/dL)}]}{18} + \\frac{[\\text{BUN (mg/dL)}]}{2.8}"}
           </Formula>
           <p>
             The factor of 2 accounts for the stoichiometric counter-anions (primarily chloride and bicarbonate) accompanying positively charged sodium cations. The divisor 18 converts glucose mass concentration (mg/dL) into millimoles per liter (molecular weight = 180.16 g/mol, multiplied by 10 dL/L). Similarly, 2.8 converts blood urea nitrogen mass concentration into millimoles of urea (molecular weight of two nitrogen atoms = 28.01 g/mol). When formulating complex physiological fluids, chemists cross-reference solute fractions using the <Link href="/calculators/science/concentration-calculator">parts-per-million concentration tool</Link> and stabilize active electrolytes through the <Link href="/calculators/science/buffer-calculator">conjugate acid-base buffer calculator</Link>.
@@ -205,7 +205,7 @@ export default function OsmolarityCalculatorPage() {
             In clinical pathology and biopharmaceutical quality control, osmometers quantify solution osmolality through cryoscopic freezing point depression rather than direct membrane osmometry. According to Raoult &apos;s thermodynamic law:
           </p>
           <Formula>
-            {"\Delta T_f = K_f \cdot m \cdot i"}
+            {"\\Delta T_f = K_f \\cdot m \\cdot i"}
           </Formula>
           <p>
             Where the cryoscopic constant for pure water is exactly 1.86 °C·kg/mol. A clinical serum specimen with an osmolality of 290 mOsm/kg H₂O depresses the freezing point of water by exactly: ΔT = 1.86 × 0.290 = 0.5394 °C, causing the specimen to freeze at -0.539 °C. Modern precision instruments supercool the serum aliquot below -7 °C, induce rapid crystallization via mechanical vibrational seed pulses, and monitor latent heat release plateau temperatures with platinum resistance thermistors calibrated against NIST-traceable sodium chloride reference standards. Chemical engineers analyze thermal energy transfers using the <Link href="/calculators/science/specific-heat-calculator">specific heat calorimetry calculator</Link> and balance reaction masses through the <Link href="/calculators/science/percent-yield-calculator">synthetic percent yield calculator</Link>.

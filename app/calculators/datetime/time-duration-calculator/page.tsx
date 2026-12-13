@@ -105,19 +105,19 @@ export default function TimeDurationCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Given a starting timestamp T_start = (H_start, M_start) and an ending timestamp T_end = (H_end, M_end), the timestamps are first converted into scalar minutes of the diurnal cycle:
           </p>
-          <Formula>{"m_{\text{start}} = (H_{\text{start}} \times 60) + M_{\text{start}}, \quad m_{\text{end}} = (H_{\text{end}} \times 60) + M_{\text{end}}"}</Formula>
+          <Formula>{"m_{\\text{start}} = (H_{\\text{start}} \\times 60) + M_{\\text{start}}, \\quad m_{\\text{end}} = (H_{\\text{end}} \\times 60) + M_{\\text{end}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The gross elapsed duration Delta m_gross accounts for overnight midnight rollovers via modulo 1,440 arithmetic:
           </p>
-          <Formula>{"\Delta m_{\text{gross}} = (m_{\text{end}} - m_{\text{start}} + 1440) \pmod{1440}"}</Formula>
+          <Formula>{"\\Delta m_{\\text{gross}} = (m_{\\text{end}} - m_{\\text{start}} + 1440) \\pmod{1440}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Deducting the unpaid break period B_mins yields the net productive duration Delta m_net:
           </p>
-          <Formula>{"\Delta m_{\text{net}} = \max\left( 0, \; \Delta m_{\text{gross}} - B_{\text{mins}} \right)"}</Formula>
+          <Formula>{"\\Delta m_{\\text{net}} = \\max\\left( 0, \\; \\Delta m_{\\text{gross}} - B_{\\text{mins}} \\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Finally, the commercial payroll decimal hours H_decimal is derived by dividing net minutes by 60:
           </p>
-          <Formula>{"H_{\text{decimal}} = \frac{\Delta m_{\text{net}}}{60} = H_{\text{net}} + \frac{M_{\text{net}}}{60}"}</Formula>
+          <Formula>{"H_{\\text{decimal}} = \\frac{\\Delta m_{\\text{net}}}{60} = H_{\\text{net}} + \\frac{M_{\\text{net}}}{60}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             This continuous decimal hour formulation forms the mathematical basis for automated enterprise timesheet software (Kronos, ADP, Workday). To evaluate financial wage ratios and billing margins, explore our <Link href="/calculators/math/ratio-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ratio calculator</Link> and calculate overtime compensation percentages in our <Link href="/calculators/math/percentage-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage calculator</Link>.
           </p>

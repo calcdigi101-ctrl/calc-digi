@@ -24,7 +24,7 @@ export default function Page() {
       intro="Measure how price inflation degrades your fiat purchasing power over time. Project future living costs, compute historical equivalent basket values, and calculate real purchasing power."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="FV = PV \times (1 + i)^n \quad \mid \quad \text{Purchasing Power} = \frac{PV}{(1 + i)^n}"
+      mathExpression="FV = PV \\times (1 + i)^n \\quad \\mid \\quad \\text{Purchasing Power} = \\frac{PV}{(1 + i)^n}"
       article={
         <>
           <h2>Direct Answer: What Is Inflation and How Does It Erode Purchasing Power?</h2>
@@ -42,11 +42,11 @@ export default function Page() {
             Inflation acts as negative compound interest against cash purchasing power. The future dollar cost of an item subject to constant annual inflation is governed by the compound growth equation:
           </p>
 
-          <Formula>{"FV = PV \times (1 + i)^n"}</Formula>
+          <Formula>{"FV = PV \\times (1 + i)^n"}</Formula>
           <p>
             Conversely, the <strong>future purchasing power (PP)</strong> of today&rsquo;s nominal dollars over time is given by:
           </p>
-          <Formula>{"\text{Purchasing Power } (PP) = \frac{PV}{(1 + i)^n} = PV \times (1 + i)^{-n}"}</Formula>
+          <Formula>{"\\text{Purchasing Power } (PP) = \\frac{PV}{(1 + i)^n} = PV \\times (1 + i)^{-n}"}</Formula>
           <p>
             Where:
             <br />&bull; <strong>PV:</strong> Present purchasing value or initial baseline cash amount ($)
@@ -57,11 +57,11 @@ export default function Page() {
           <p>
             In economics, the <strong>Fisher Equation</strong> determines the exact <em>Real Interest Rate</em> earned on capital after discounting for inflation:
           </p>
-          <Formula>{"r_{\text{real}} = \frac{1 + r_{\text{nominal}}}{1 + i} - 1 \approx r_{\text{nominal}} - i"}</Formula>
+          <Formula>{"r_{\\text{real}} = \\frac{1 + r_{\\text{nominal}}}{1 + i} - 1 \\approx r_{\\text{nominal}} - i"}</Formula>
           <p>
             The <strong>Rule of 72</strong> provides a swift mental approximation for purchasing power halving: dividing 72 by the annual inflation rate yields the number of years required for prices to double and purchasing power to be cut in half:
           </p>
-          <Formula>{"\text{Years to Halve Purchasing Power} \approx \frac{72}{100 \times i}"}</Formula>
+          <Formula>{"\\text{Years to Halve Purchasing Power} \\approx \\frac{72}{100 \\times i}"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>

@@ -54,6 +54,23 @@ const jsonLd = {
       name: "All Calculators",
       description: DESCRIPTION,
       url: `${SITE_URL}/calculators`,
+      datePublished: "2026-01-01",
+      dateModified: "2026-11-03",
+      author: {
+        "@type": "Organization",
+        name: "CalcDigi Editorial Team",
+        url: `${SITE_URL}/pages/about`,
+        sameAs: [
+          "https://x.com/CalcDigi",
+          "https://www.linkedin.com/in/calc-digi-b684a6449/"
+        ],
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "CalcDigi",
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/og-image.png`,
+      },
     },
   ],
 };

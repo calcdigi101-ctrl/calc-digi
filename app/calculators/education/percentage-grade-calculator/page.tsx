@@ -94,31 +94,31 @@ export default function PercentageGradeCalculatorPage() {
             First-Principles Mathematical Formulations: Grade Cutoffs & Step-Wise Mapping
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Let <Formula>{"P_{\text{raw}}"}</Formula> denote the raw percentage score earned by a student (<Formula>{"0 \le P_{\text{raw}} \le 100"}</Formula>), and let <Formula>{"C_{\text{curve}}"}</Formula> represent an instructor-granted flat curve offset. The adjusted percentage score <Formula>{"P_{\text{final}}"}</Formula> is defined as:
+            Let <Formula>{"P_{\\text{raw}}"}</Formula> denote the raw percentage score earned by a student (<Formula>{"0 \\le P_{\\text{raw}} \\le 100"}</Formula>), and let <Formula>{"C_{\\text{curve}}"}</Formula> represent an instructor-granted flat curve offset. The adjusted percentage score <Formula>{"P_{\\text{final}}"}</Formula> is defined as:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"P_{\text{final}} = \min(100, P_{\text{raw}} + C_{\text{curve}})"}</Formula>
+            <Formula>{"P_{\\text{final}} = \\min(100, P_{\\text{raw}} + C_{\\text{curve}})"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Under a standardized plus/minus grading schedule, the continuous variable <Formula>{"P_{\text{final}}"}</Formula> is mapped onto a discrete set of letter grades <Formula>{"L"}</Formula> and 4.0 quality points <Formula>{"Q"}</Formula> using a step function:
+            Under a standardized plus/minus grading schedule, the continuous variable <Formula>{"P_{\\text{final}}"}</Formula> is mapped onto a discrete set of letter grades <Formula>{"L"}</Formula> and 4.0 quality points <Formula>{"Q"}</Formula> using a step function:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"Q(P) = \begin{cases} 4.00 & \text{if } P \ge 93.0 \\ 3.70 & \text{if } 90.0 \le P < 93.0 \\ 3.30 & \text{if } 87.0 \le P < 90.0 \\ 3.00 & \text{if } 83.0 \le P < 87.0 \\ 2.70 & \text{if } 80.0 \le P < 83.0 \\ 2.30 & \text{if } 77.0 \le P < 80.0 \\ 2.00 & \text{if } 73.0 \le P < 77.0 \\ 1.70 & \text{if } 70.0 \le P < 73.0 \\ 1.00 & \text{if } 60.0 \le P < 70.0 \\ 0.00 & \text{if } P < 60.0 \end{cases}"}</Formula>
+            <Formula>{"Q(P) = \\begin{cases} 4.00 & \\text{if } P \\ge 93.0 \\ 3.70 & \\text{if } 90.0 \\le P < 93.0 \\ 3.30 & \\text{if } 87.0 \\le P < 90.0 \\ 3.00 & \\text{if } 83.0 \\le P < 87.0 \\ 2.70 & \\text{if } 80.0 \\le P < 83.0 \\ 2.30 & \\text{if } 77.0 \\le P < 80.0 \\ 2.00 & \\text{if } 73.0 \\le P < 77.0 \\ 1.70 & \\text{if } 70.0 \\le P < 73.0 \\ 1.00 & \\text{if } 60.0 \\le P < 70.0 \\ 0.00 & \\text{if } P < 60.0 \\end{cases}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Under a non-linear curving model—such as the square-root curve used in high-difficulty mathematics and engineering exams—the adjusted percentage <Formula>{"P_{\text{curved}}"}</Formula> compresses upper-tier ceiling effects while lifting the bottom quartile:
+            Under a non-linear curving model—such as the square-root curve used in high-difficulty mathematics and engineering exams—the adjusted percentage <Formula>{"P_{\\text{curved}}"}</Formula> compresses upper-tier ceiling effects while lifting the bottom quartile:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"P_{\text{curved}} = 10 \times \sqrt{P_{\text{raw}}}"}</Formula>
+            <Formula>{"P_{\\text{curved}} = 10 \\times \\sqrt{P_{\\text{raw}}}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Under this formula, a raw score of 64% transforms into <Formula>{"10 \times \sqrt{64} = 80\%"}</Formula> (a B- grade), whereas a raw score of 81% transforms into <Formula>{"10 \times \sqrt{81} = 90\%"}</Formula> (an A- grade). Students evaluating target final marks can project needed scores through our <Link href="/calculators/education/final-grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">final grade calculator</Link> and test accuracy distributions with our <Link href="/calculators/education/test-score-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">test score calculator</Link>.
+            Under this formula, a raw score of 64% transforms into <Formula>{"10 \\times \\sqrt{64} = 80\\%"}</Formula> (a B- grade), whereas a raw score of 81% transforms into <Formula>{"10 \\times \\sqrt{81} = 90\\%"}</Formula> (an A- grade). Students evaluating target final marks can project needed scores through our <Link href="/calculators/education/final-grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">final grade calculator</Link> and test accuracy distributions with our <Link href="/calculators/education/test-score-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">test score calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
@@ -156,7 +156,7 @@ export default function PercentageGradeCalculatorPage() {
             A student in College Physics completes all exams, laboratory writeups, and homework sets, securing a raw cumulative weighted average of 89.65%. The university utilizes a standard plus/minus grading framework where an A- cut occurs at 90.00% and a B+ cut occurs at 87.00%.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Under standard mathematical rounding rules, 89.65% rounds to 90.00%, elevating the student into the A- bracket and awarding 3.70 quality points per credit hour. Over a 4-credit physics course, this yields <Formula>{"4 \times 3.70 = 14.80"}</Formula> quality points. If the university enforced strict truncations without rounding, the 89.65% would remain a B+, yielding <Formula>{"4 \times 3.30 = 13.20"}</Formula> quality points. The 1.6 quality point difference meaningfully influences the student&apos;s cumulative index in our <Link href="/calculators/education/cgpa-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">CGPA calculator</Link>.
+            Under standard mathematical rounding rules, 89.65% rounds to 90.00%, elevating the student into the A- bracket and awarding 3.70 quality points per credit hour. Over a 4-credit physics course, this yields <Formula>{"4 \\times 3.70 = 14.80"}</Formula> quality points. If the university enforced strict truncations without rounding, the 89.65% would remain a B+, yielding <Formula>{"4 \\times 3.30 = 13.20"}</Formula> quality points. The 1.6 quality point difference meaningfully influences the student&apos;s cumulative index in our <Link href="/calculators/education/cgpa-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">CGPA calculator</Link>.
           </p>
 
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">
@@ -166,7 +166,7 @@ export default function PercentageGradeCalculatorPage() {
             An entire cohort of 120 students sits for a rigorous mid-semester statistics examination where the class raw mean is 58.0% with a standard deviation of 12.0%. The professor applies a flat curve of +8.0% across all scores to bring the cohort median to 66.0%.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            A student with a raw score of 72.0% sees their grade adjust to <Formula>{"72.0\% + 8.0\% = 80.0\%"}</Formula>. On the plus/minus scale, this moves the student from a C- (1.7 quality points) directly into a B- (2.7 quality points), producing a full 1.0 GPA quality point gain for that assessment component. These score elevations directly enhance class cohort rankings analyzed in our <Link href="/calculators/education/class-rank-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">class rank calculator</Link>.
+            A student with a raw score of 72.0% sees their grade adjust to <Formula>{"72.0\\% + 8.0\\% = 80.0\\%"}</Formula>. On the plus/minus scale, this moves the student from a C- (1.7 quality points) directly into a B- (2.7 quality points), producing a full 1.0 GPA quality point gain for that assessment component. These score elevations directly enhance class cohort rankings analyzed in our <Link href="/calculators/education/class-rank-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">class rank calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

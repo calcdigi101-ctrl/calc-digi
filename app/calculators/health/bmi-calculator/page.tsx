@@ -110,7 +110,7 @@ export default function BmiCalculatorPage() {
       description={DESCRIPTION}
       appCategory="HealthApplication"
       showEmbedBox={true}
-      mathExpression="\text{BMI} = \frac{\text{mass (kg)}}{[\text{height (m)}]^2}"
+      mathExpression="\\text{BMI} = \\frac{\\text{mass (kg)}}{[\\text{height (m)}]^2}"
       related={RELATED}
       faq={FAQ_ITEMS}
       article={
@@ -170,27 +170,27 @@ export default function BmiCalculatorPage() {
           <p>
             In scientific research and international medical practice, BMI is calculated directly by dividing weight in kilograms by height in meters squared:
           </p>
-          <Formula>{"\text{BMI} = \frac{\text{Weight (kg)}}{[\text{Height (m)}]^2}"}</Formula>
+          <Formula>{"\\text{BMI} = \\frac{\\text{Weight (kg)}}{[\\text{Height (m)}]^2}"}</Formula>
           <p>
             <em>Metric Example:</em> An individual weighing 72.0 kilograms with a standing height of 175 centimeters (1.75 meters):
           </p>
-          <Formula>{"\text{BMI} = \frac{72.0}{(1.75)^2} = \frac{72.0}{3.0625} = 23.51 \text{ kg/m}^2 \quad (\text{Normal Weight})"}</Formula>
+          <Formula>{"\\text{BMI} = \\frac{72.0}{(1.75)^2} = \\frac{72.0}{3.0625} = 23.51 \\text{ kg/m}^2 \\quad (\\text{Normal Weight})"}</Formula>
 
           <h3>2. United States Customary System (Imperial Units)</h3>
           <p>
             When height is recorded in inches and weight in pounds, an empirical conversion scalar of <strong>703.0695796</strong> is incorporated to reconcile pound-to-kilogram (0.45359237) and inch-to-meter (0.0254) dimensional units:
           </p>
-          <Formula>{"\text{BMI} = \left( \frac{\text{Weight (lbs)}}{[\text{Height (inches)}]^2} \right) \times 703.07"}</Formula>
+          <Formula>{"\\text{BMI} = \\left( \\frac{\\text{Weight (lbs)}}{[\\text{Height (inches)}]^2} \\right) \\times 703.07"}</Formula>
           <p>
             <em>Imperial Example:</em> An adult weighing 160 pounds standing 5 feet 10 inches tall (70.0 inches):
           </p>
-          <Formula>{"\text{BMI} = \left( \frac{160}{(70)^2} \right) \times 703.07 = \left( \frac{160}{4{,}900} \right) \times 703.07 = 0.032653 \times 703.07 = 22.96 \text{ kg/m}^2"}</Formula>
+          <Formula>{"\\text{BMI} = \\left( \\frac{160}{(70)^2} \\right) \\times 703.07 = \\left( \\frac{160}{4{,}900} \\right) \\times 703.07 = 0.032653 \\times 703.07 = 22.96 \\text{ kg/m}^2"}</Formula>
 
           <h2>The New Oxford University BMI Formula (Trefethen Correction)</h2>
           <p>
             In 2013, Professor Nick Trefethen of Oxford University identified a mathematical limitation in Quetelet&apos;s classical equation: humans are three-dimensional volumetric biological entities, meaning scaling body mass purely against height squared over-penalizes taller adults while flattering shorter individuals. Trefethen proposed the <strong>New BMI Formula</strong>:
           </p>
-          <Formula>{"\text{BMI}_{\text{Oxford}} = \frac{1.3 \times \text{Weight (kg)}}{[\text{Height (m)}]^{2.5}}"}</Formula>
+          <Formula>{"\\text{BMI}_{\\text{Oxford}} = \\frac{1.3 \\times \\text{Weight (kg)}}{[\\text{Height (m)}]^{2.5}}"}</Formula>
           <p>
             The 1.3 scalar aligns the new formula with the classical value for an average human height of 1.69 meters (5 ft 6.5 in). For a 6 ft 4 in (1.93 m) tall individual, the Oxford formula reduces calculated BMI by approximately 1.0 full point, preventing tall individuals from being falsely flagged as overweight when their body frame is naturally elongated.
           </p>
@@ -241,7 +241,7 @@ export default function BmiCalculatorPage() {
           <p>
             For pediatric neonatology and adults possessing extreme stature (under 5 feet or over 6 feet 6 inches), physical anthropologists frequently deploy the <strong>Ponderal Index (Corpulence Index)</strong>. Because biological volume scales as height cubed rather than squared, dividing mass by height to the third power eliminates dimensional distortion:
           </p>
-          <Formula>{"\text{Ponderal Index} = \frac{\text{Weight (kg)}}{[\text{Height (m)}]^3}"}</Formula>
+          <Formula>{"\\text{Ponderal Index} = \\frac{\\text{Weight (kg)}}{[\\text{Height (m)}]^3}"}</Formula>
           <p>
             Normal adult Ponderal Index values typically span between 11.0 and 15.0 kg/m³. In pediatric obstetrics, pediatricians calculate the neonatal ponderal index to differentiate symmetrical fetal growth restriction from asymmetrical intrauterine growth restriction (IUGR), where brain development is preserved relative to fetal liver and abdominal soft tissue.
           </p>

@@ -29,8 +29,13 @@ export interface Calculator {
   icon: string;
   slug: string;
   category: CategoryId;
+  categories?: CategoryId[];
   href: string;
   lastUpdated?: string;
+}
+
+export interface DirectoryCalculator extends Calculator {
+  categories: CategoryId[];
 }
 
 export const DEFAULT_LAST_UPDATED = "2026-11-03";
@@ -525,9 +530,83 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
-export const ALL_CALCULATORS: Calculator[] = CATEGORIES.flatMap((c) => c.calculators);
+function canonicalCategoryFromHref(href: string, validIds: Set<string>): CategoryId | null {
+  const match = href.match(/^\/calculators\/([^/]+)\//);
+  if (!match) return null;
+  const raw = match[1] === "measurements" ? "conversion" : match[1];
+  return validIds.has(raw) ? (raw as CategoryId) : null;
+}
 
-export const TOTAL_CALCULATOR_COUNT = new Set(ALL_CALCULATORS.map((c) => c.href)).size;
+/**
+ * Deduplicate cross-listed calculators by canonical href while preserving every
+ * category membership in `categories: CategoryId[]`.
+ */
+export function buildUniqueCalculators(categories: readonly Category[] = CATEGORIES): DirectoryCalculator[] {
+  const validIds = new Set(categories.map((c) => c.id));
+  const byHref = new Map<string, DirectoryCalculator>();
+
+  for (const cat of categories) {
+    for (const calc of cat.calculators) {
+      const existing = byHref.get(calc.href);
+      const canonicalCat = canonicalCategoryFromHref(calc.href, validIds);
+      const isCanonicalEntry = canonicalCat ? cat.id === canonicalCat : false;
+
+      if (!existing) {
+        byHref.set(calc.href, {
+          ...calc,
+          category: canonicalCat ?? calc.category,
+          categories: [cat.id],
+        });
+        continue;
+      }
+
+      if (!existing.categories.includes(cat.id)) {
+        existing.categories.push(cat.id);
+      }
+      if (isCanonicalEntry) {
+        existing.name = calc.name;
+        existing.slug = calc.slug;
+        existing.icon = calc.icon;
+        existing.category = cat.id;
+        if (calc.lastUpdated) existing.lastUpdated = calc.lastUpdated;
+      }
+    }
+  }
+
+  return Array.from(byHref.values());
+}
+
+export function filterDirectoryCalculators(
+  tools: readonly DirectoryCalculator[],
+  categories: readonly Category[],
+  activeFilter: CategoryId | "all",
+  rawQuery: string
+): DirectoryCalculator[] {
+  const byCategory =
+    activeFilter === "all"
+      ? [...tools]
+      : tools.filter((calc) => calc.categories.includes(activeFilter));
+
+  const query = rawQuery.trim().toLowerCase();
+  if (!query) return byCategory;
+
+  const labelById = new Map(categories.map((c) => [c.id, c.label.toLowerCase()]));
+  return byCategory.filter((calc) => {
+    if (calc.name.toLowerCase().includes(query)) return true;
+    return calc.categories.some((cid) => (labelById.get(cid) ?? "").includes(query));
+  });
+}
+
+export function formatShowingCount(visibleCount: number, totalCount: number): string {
+  if (visibleCount === 1) {
+    return `Showing 1 calculator (of ${totalCount})`;
+  }
+  return `Showing ${visibleCount} of ${totalCount} calculators`;
+}
+
+export const ALL_CALCULATORS: DirectoryCalculator[] = buildUniqueCalculators(CATEGORIES);
+
+export const TOTAL_CALCULATOR_COUNT = ALL_CALCULATORS.length;
 
 /** Category landing page (the "conversion" category lives at /pages/measurements). */
 export function categoryPath(id: CategoryId): string {

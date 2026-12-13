@@ -100,25 +100,25 @@ export default function PhCalculatorPage() {
             Søren Sørensen originally formulated the pH scale in 1909 to characterize enzymatic fermentation equilibria. Rigorously, pH is defined in terms of thermodynamic hydronium ion activity (aH⁺ = γ · [H⁺]):
           </p>
           <Formula>
-            {"\text{pH} = -\log_{10}(a_{\text{H}^+}) \approx -\log_{10}[\text{H}_3\text{O}^+]"}
+            {"\\text{pH} = -\\log_{10}(a_{\\text{H}^+}) \\approx -\\log_{10}[\\text{H}_3\\text{O}^+]"}
           </Formula>
           <p>
             Water undergoes self-ionization (autoprotolysis) according to the equilibrium: 2 H₂O ⇌ H₃O⁺ + OH⁻. The ion product of water (Kw) is temperature-dependent, equalling exactly 1.008 × 10⁻¹⁴ at 25 °C:
           </p>
           <Formula>
-            {"K_w = [\text{H}^+][\text{OH}^-] = 1.0 \times 10^{-14} \implies \text{pH} + \text{pOH} = 14.00"}
+            {"K_w = [\\text{H}^+][\\text{OH}^-] = 1.0 \\times 10^{-14} \\implies \\text{pH} + \\text{pOH} = 14.00"}
           </Formula>
           <p>
             For monoprotic strong acids (such as HCl, HNO₃, HClO₄), complete ionization occurs, so [H⁺] = C_acid. For weak acids (HA ⇌ H⁺ + A⁻) with acid dissociation constant Ka = 10^(-pKa), incomplete dissociation requires solving the exact quadratic equilibrium expression without approximations:
           </p>
           <Formula>
-            {"K_a = \frac{[\text{H}^+][\text{A}^-]}{[\text{HA}]} = \frac{x^2}{C - x} \implies x^2 + K_a \cdot x - K_a \cdot C = 0"}
+            {"K_a = \\frac{[\\text{H}^+][\\text{A}^-]}{[\\text{HA}]} = \\frac{x^2}{C - x} \\implies x^2 + K_a \\cdot x - K_a \\cdot C = 0"}
           </Formula>
           <p>
             Solving via the quadratic formula yields the exact hydronium concentration:
           </p>
           <Formula>
-            {"[\text{H}^+] = \frac{-K_a + \sqrt{K_a^2 + 4 \cdot K_a \cdot C}}{2}"}
+            {"[\\text{H}^+] = \\frac{-K_a + \\sqrt{K_a^2 + 4 \\cdot K_a \\cdot C}}{2}"}
           </Formula>
           <p>
             This quadratic solution remains valid across all concentration regimes, eliminating the classic 5% approximation errors when acid concentration is dilute or Ka is moderately large (&gt; 10⁻³). Chemists pair these acid calculations with <Link href="/calculators/science/concentration-calculator">parts-per-million concentration conversions</Link> and verify fluid density shifts through the <Link href="/calculators/science/density-calculator">aqueous density calculator</Link>.
@@ -225,7 +225,7 @@ export default function PhCalculatorPage() {
             Standard laboratory pH measurements utilize combination glass electrodes that generate an electrical potential proportional to hydronium ion activity. The theoretical cell potential is governed by the Nernst equation:
           </p>
           <Formula>
-            {"E_{\text{cell}} = E^0 - \left( \frac{2.3026 \cdot R \cdot T}{F} \right) \cdot \text{pH} = E^0 - S(T) \cdot \text{pH}"}
+            {"E_{\\text{cell}} = E^0 - \\left( \\frac{2.3026 \\cdot R \\cdot T}{F} \\right) \\cdot \\text{pH} = E^0 - S(T) \\cdot \\text{pH}"}
           </Formula>
           <p>
             Where F is the Faraday constant (96,485 C/mol) and S(T) is the Nernstian electrode slope, equal to 59.16 mV per pH unit at 298.15 K (25 °C). A two-point calibration using certified IUPAC primary buffer standards (typically pH 4.01 phthalate and pH 7.00 phosphate) determines both the electrode zero-point offset (asymmetry potential) and the actual percentage slope (which must remain between 95% and 102% for analytical validity). In biological assays, chemists correlate pH shifts with <Link href="/calculators/science/osmolarity-calculator">solution osmolar tonicity</Link> and calculate thermodynamic sensible heat through the <Link href="/calculators/science/specific-heat-calculator">specific heat calorimetry tool</Link>.

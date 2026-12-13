@@ -19,7 +19,7 @@ export default function Page() {
       intro="Determine the true Annual Percentage Rate (APR) on loans and mortgages by factoring upfront origination points, administration fees, and closing costs alongside nominal contract interest rates."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="P - \text{Prepaid Fees} = \sum_{t=1}^{n} \frac{PMT}{(1 + r_{\text{periodic}})^t}"
+      mathExpression="P - \\text{Prepaid Fees} = \\sum_{t=1}^{n} \\frac{PMT}{(1 + r_{\\text{periodic}})^t}"
       article={
         <>
           <h2>Direct Answer: What Is Annual Percentage Rate (APR) and How Does It Work?</h2>

@@ -120,13 +120,13 @@ export default function StartupValuationCalculatorPage() {
             When investors mandate an unallocated Employee Stock Option Pool (ESOP) sized as a percentage of post-money capitalization but carved out of the pre-money cap table:
           </p>
           <Formula>
-            {"\\text{Retained Founder Ownership (\\%)} = \\left( \\frac{\\text{Pre-Money}}{\\text{Post-Money}} \\right) \\times (1 - \\text{ESOP %}) \\times 100\\%"}
+            {"\\text{Retained Founder Ownership (\\%)} = \\left( \\frac{\\text{Pre-Money}}{\\text{Post-Money}} \\right) \\times (1 - \\text{ESOP \\%}) \\times 100\\%"}
           </Formula>
           <p>
             This mathematical shuffle forces the founders to absorb the entire option pool dilution prior to investment closing, effectively discounting the headline pre-money valuation:
           </p>
           <Formula>
-            {"\\text{Effective Economic Pre-Money} = \\text{Pre-Money} \\times (1 - \\text{ESOP %})"}
+            {"\\text{Effective Economic Pre-Money} = \\text{Pre-Money} \\times (1 - \\text{ESOP \\%})"}
           </Formula>
           <p>
             Founders evaluate acquisition efficiency via the <Link href="/calculators/business/cac-calculator">CAC calculator</Link>, model operational break-even milestones with the <Link href="/calculators/business/break-even-calculator">break-even point solver</Link>, and evaluate capital returns using the <Link href="/calculators/business/roi-calculator">ROI calculator</Link>.

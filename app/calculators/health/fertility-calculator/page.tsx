@@ -61,7 +61,7 @@ export default function FertilityPage() {
       intro="Estimate your monthly conception probabilities and cumulative 12-month pregnancy rates based on maternal age, cycle consistency, and evidence-based reproductive endocrinology standards."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="P_{\text{cumulative}} = 1 - (1 - f)^N \quad (f = \text{Monthly Fecundability Rate})"
+      mathExpression="P_{\\text{cumulative}} = 1 - (1 - f)^N \\quad (f = \\text{Monthly Fecundability Rate})"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

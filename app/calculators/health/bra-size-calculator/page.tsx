@@ -50,7 +50,7 @@ export default function BraSizePage() {
       intro="Accurately determine your true bra size using modern snug-band anthropometry and volumetric sister-sizing principles. Avoid neck and shoulder strain by finding your ideal biomechanical fit."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="\text{Band Size} = \text{RoundEven}(\text{Underbust}), \quad \text{Cup Index} = \text{Bust} - \text{Band Size}"
+      mathExpression="\\text{Band Size} = \\text{RoundEven}(\\text{Underbust}), \\quad \\text{Cup Index} = \\text{Bust} - \\text{Band Size}"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

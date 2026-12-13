@@ -99,15 +99,15 @@ export default function CapacitorCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Fundamental electrostatic capacitance (C, in Farads) relates stored charge (Q, in Coulombs) to applied potential difference (V, in Volts):
           </p>
-          <Formula>{"Q = C \times V \quad \iff \quad C = \frac{Q}{V}"}</Formula>
+          <Formula>{"Q = C \\times V \\quad \\iff \\quad C = \\frac{Q}{V}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In an AC circuit operating at cyclic frequency (f, in Hertz), the capacitive reactance (X_c, in Ohms) is defined as:
           </p>
-          <Formula>{"X_c = \frac{1}{2 \pi f C} = \frac{1}{\omega C}"}</Formula>
+          <Formula>{"X_c = \\frac{1}{2 \\pi f C} = \\frac{1}{\\omega C}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The total potential electrostatic energy (E, in Joules) and peak AC current draw (I_peak, in Amperes) are computed as:
           </p>
-          <Formula>{"E = \frac{1}{2} C V^2, \quad I_{peak} = \frac{V_{peak}}{X_c}"}</Formula>
+          <Formula>{"E = \\frac{1}{2} C V^2, \\quad I_{peak} = \\frac{V_{peak}}{X_c}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For reactive power factor compensation, calculate facility loads in our <Link href="/calculators/electronics/power-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">power calculator</Link> and calculate circuit resistance in our <Link href="/calculators/electronics/ohms-law-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ohms law calculator</Link>.
           </p>

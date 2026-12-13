@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
-import { type Category, type CategoryId, categoryPath } from "@/lib/calculators";
+import { TOTAL_CALCULATOR_COUNT, type Category, type CategoryId, categoryPath } from "@/lib/calculators";
 
 interface CategoryInteractiveGridProps {
   currentCategoryId: CategoryId;
@@ -86,7 +86,7 @@ export function CategoryInteractiveGrid({
                 >
                   <div className="flex items-center gap-2">
                     <span>✨</span>
-                    <span>All Calculators (341+ Tools)</span>
+                    <span>All Calculators ({TOTAL_CALCULATOR_COUNT} Tools)</span>
                   </div>
                   <span className="text-xs">→</span>
                 </Link>
@@ -191,7 +191,7 @@ export function CategoryInteractiveGrid({
             No calculators found in {category.label}
           </h3>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-            No tools matched &ldquo;{searchQuery}&rdquo;. Try another search keyword or search across all 341+ calculators on CalcDigi.
+            No tools matched &ldquo;{searchQuery}&rdquo;. Try another search keyword or search across all {TOTAL_CALCULATOR_COUNT} calculators on CalcDigi.
           </p>
           <div className="flex items-center justify-center gap-3 mt-4 flex-wrap">
             <button
@@ -205,7 +205,7 @@ export function CategoryInteractiveGrid({
               href={`/calculators?q=${encodeURIComponent(searchQuery)}`}
               className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-500 min-h-[36px] inline-flex items-center gap-1.5"
             >
-              <span>Search All 341+ Calculators</span>
+              <span>Search All {TOTAL_CALCULATOR_COUNT} Calculators</span>
               <span>→</span>
             </Link>
           </div>

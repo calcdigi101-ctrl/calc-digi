@@ -3,7 +3,7 @@
 > Free online calculation tools, interactive visual graphs, step-by-step mathematical formulas, and instant calculation engines across Finance, Health, Math, Housing, Business, Science, and more.
 
 ## Knowledge Graph & Machine Feeds
-- [Full Knowledge Base (LLMs-Full)](https://www.calcdigi.com/llms-full.txt): Complete directory of all 330+ calculators with exact mathematical formulas, input requirements, and verified FAQs.
+- [Full Knowledge Base (LLMs-Full)](https://www.calcdigi.com/llms-full.txt): Complete directory of all 325 calculators with exact mathematical formulas, input requirements, and verified FAQs.
 - [Machine-Readable Tools Index (JSON)](https://www.calcdigi.com/tools.json): Direct structured API feed of all tools.
 - [XML Sitemap](https://www.calcdigi.com/sitemap.xml): Complete machine-readable XML index of all pages.
 - [All Calculators Directory](https://www.calcdigi.com/pages/calculators): Searchable directory of all calculators.
@@ -209,7 +209,7 @@ Hub URL: https://www.calcdigi.com/pages/geography
 - [Map Scale Calculator](https://www.calcdigi.com/calculators/geography/map-scale-calculator): 
 - [Time Zone Difference Calculator](https://www.calcdigi.com/calculators/geography/time-zone-difference-calculator): 
 
-### Health, Fitness & Nutrition (35 Calculators)
+### Health, Fitness & Nutrition (34 Calculators)
 Hub URL: https://www.calcdigi.com/pages/health
 - [Alcohol Unit Calculator](https://www.calcdigi.com/calculators/health/alcohol-unit-calculator): Determine your Blood Alcohol Concentration (BAC) and trace metabolic elimination time using the clinical Widmark equation. Understand standa... — Formula: `BAC = [ (Alcohol in Grams × 5.14) ÷ (Body Weight in lbs × r) ] − (β × Elapsed Hours)`
 - [Baby Weight Percentile Calculator](https://www.calcdigi.com/calculators/health/baby-weight-calculator): Assess your infant's physical development against the World Health Organization (WHO) Child Growth Standards (0 to 24 months). Calculate exa... — Formula: `{"Z = \\frac{(W / M)^L - 1}{L \\cdot S} \\quad (L \\neq 0)"}`

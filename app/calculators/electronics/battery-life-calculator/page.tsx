@@ -99,15 +99,15 @@ export default function BatteryLifeCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Theoretical runtime in hours (t_theory) is calculated by dividing nominal capacity (C_nom, in mAh) by device average current draw (I_avg, in mA):
           </p>
-          <Formula>{"t_{theory} = \frac{C_{nom} (mAh)}{I_{avg} (mA)}"}</Formula>
+          <Formula>{"t_{theory} = \\frac{C_{nom} (mAh)}{I_{avg} (mA)}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Effective operating runtime (t_effective) incorporates electrochemical discharge efficiency (η_batt, typically 80% to 90%) and regulator efficiency (η_reg):
           </p>
-          <Formula>{"t_{effective} = \left( \frac{C_{nom}}{I_{avg}} \right) \times \left( \frac{\eta_{batt}}{100} \right) \times \left( \frac{\eta_{reg}}{100} \right)"}</Formula>
+          <Formula>{"t_{effective} = \\left( \\frac{C_{nom}}{I_{avg}} \\right) \\times \\left( \\frac{\\eta_{batt}}{100} \\right) \\times \\left( \\frac{\\eta_{reg}}{100} \\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Total stored electrochemical energy (E, in Watt-hours) is computed using cell nominal voltage (V_nom):
           </p>
-          <Formula>{"E (Wh) = \frac{C_{nom} (mAh) \times V_{nom} (V)}{1,000}"}</Formula>
+          <Formula>{"E (Wh) = \\frac{C_{nom} (mAh) \\times V_{nom} (V)}{1,000}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For continuous DC current calculations, reference our <Link href="/calculators/electronics/ohms-law-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ohms law calculator</Link> and calculate indicator LED power in our <Link href="/calculators/electronics/led-resistor-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">led resistor calculator</Link>.
           </p>

@@ -111,19 +111,19 @@ export default function BakingSubstitutionCalculatorPage() {
           </p>
 
           <Formula>
-            {"\text{NaHCO}_3 + \text{HA (Acid)} \longrightarrow \text{NaA} + \text{H}_2\text{O} + \text{CO}_2\,(\text{gas}) "}
+            {"\\text{NaHCO}_3 + \\text{HA (Acid)} \\longrightarrow \\text{NaA} + \\text{H}_2\\text{O} + \\text{CO}_2\\,(\\text{gas}) "}
           </Formula>
 
           <Formula>
-            {"\text{Hydration Ratio (\%)} = \frac{\text{Total Water Mass (g)}}{\text{Total Flour Weight (g)}} \times 100"}
+            {"\\text{Hydration Ratio (\\%)} = \\frac{\\text{Total Water Mass (g)}}{\\text{Total Flour Weight (g)}} \\times 100"}
           </Formula>
 
           <Formula>
-            {"\text{Butter to Oil Conversion: } \text{Oil Mass} = \text{Butter Mass} \times 0.80, \quad \text{Liquid Compensated} = \text{Butter Mass} \times 0.20"}
+            {"\\text{Butter to Oil Conversion: } \\text{Oil Mass} = \\text{Butter Mass} \\times 0.80, \\quad \\text{Liquid Compensated} = \\text{Butter Mass} \\times 0.20"}
           </Formula>
 
           <Formula>
-            {"\text{Cake Flour Formulation} = 85\,\text{g All-Purpose Flour} + 15\,\text{g Cornstarch per } 100\,\text{g Target}"}
+            {"\\text{Cake Flour Formulation} = 85\\,\\text{g All-Purpose Flour} + 15\\,\\text{g Cornstarch per } 100\\,\\text{g Target}"}
           </Formula>
 
           <h2>Authoritative Baking Substitution Matrix & Hydration Equivalencies</h2>

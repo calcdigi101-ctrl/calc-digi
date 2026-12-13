@@ -6,9 +6,12 @@ export const metadata: Metadata = {
   "title": "Terms of Service",
   "description": "CalcDigi Terms of Service — the rules and conditions for using our free online calculator platform.",
   "openGraph": {
-    "title": "Terms of Service | CalcDigi",
-    "description": "CalcDigi Terms of Service — the rules and conditions for using our free online calculator platform.",
-    "type": "website"
+    "title": "Terms of Service",
+    "description": "CalcDigi Terms of Service — rules and conditions for using our free calculator platform.",
+    "type": "website",
+    "url": `${SITE_URL}/pages/terms-of-service`,
+    "siteName": "CalcDigi",
+    "images": [{ "url": `${SITE_URL}/og-image.png`, "width": 1200, "height": 630, "alt": "CalcDigi Terms of Service" }]
   },
   "alternates": {
     "canonical": "/pages/terms-of-service"

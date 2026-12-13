@@ -89,7 +89,7 @@ export default function SpeedDistanceTimeCalculatorPage() {
             Kinetic Energy Dissipation & Total Vehicle Stopping Distance
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            When operating any motorized transit vehicle, velocity dictates both arrival schedules and safety margins. Total stopping distance consists of two distinct physical phases: perception-reaction distance (the distance traversed at constant speed while the operator identifies a hazard and depresses the brake pedal) and mechanical braking distance (governed by friction work dissipating kinetic energy <Formula>{"E_k = \frac{1}{2}mv^2"}</Formula>). When planning cycling workouts alongside our <Link href="/calculators/transportation/bike-pace-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">bike pace calculator</Link>, identical quadratic braking rules apply to bicycle tires on pavement.
+            When operating any motorized transit vehicle, velocity dictates both arrival schedules and safety margins. Total stopping distance consists of two distinct physical phases: perception-reaction distance (the distance traversed at constant speed while the operator identifies a hazard and depresses the brake pedal) and mechanical braking distance (governed by friction work dissipating kinetic energy <Formula>{"E_k = \\frac{1}{2}mv^2"}</Formula>). When planning cycling workouts alongside our <Link href="/calculators/transportation/bike-pace-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">bike pace calculator</Link>, identical quadratic braking rules apply to bicycle tires on pavement.
           </p>
 
           <KineticVelocityStoppingDistanceChart />
@@ -106,7 +106,7 @@ export default function SpeedDistanceTimeCalculatorPage() {
           </p>
 
           <Formula>
-            {"d = v \times t, \qquad v = \frac{d}{t}, \qquad t = \frac{d}{v}"}
+            {"d = v \\times t, \\qquad v = \\frac{d}{t}, \\qquad t = \\frac{d}{v}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -114,11 +114,11 @@ export default function SpeedDistanceTimeCalculatorPage() {
           </p>
 
           <Formula>
-            {"d_{stop} = d_{reaction} + d_{braking} = \left( v \times t_{reaction} \right) + \left( \frac{v^2}{2 \cdot g \cdot f} \right)"}
+            {"d_{stop} = d_{reaction} + d_{braking} = \\left( v \\times t_{reaction} \\right) + \\left( \\frac{v^2}{2 \\cdot g \\cdot f} \\right)"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Where <Formula>{"v"}</Formula> is instantaneous vehicle speed in feet per second (<Formula>{"1\text{ mph} = 1.4667\text{ ft/s}"}</Formula>), <Formula>{"t_{reaction}"}</Formula> is driver perception-reaction latency (typically 1.0 to 1.5 seconds for unimpaired drivers), <Formula>{"g"}</Formula> is the acceleration of gravity (<Formula>{"32.174\text{ ft/s}^2"}</Formula>), and <Formula>{"f"}</Formula> is the tire-roadway coefficient of friction (typically 0.70 to 0.80 on dry asphalt, dropping to 0.35 on wet pavement and under 0.15 on packed ice).
+            Where <Formula>{"v"}</Formula> is instantaneous vehicle speed in feet per second (<Formula>{"1\\text{ mph} = 1.4667\\text{ ft/s}"}</Formula>), <Formula>{"t_{reaction}"}</Formula> is driver perception-reaction latency (typically 1.0 to 1.5 seconds for unimpaired drivers), <Formula>{"g"}</Formula> is the acceleration of gravity (<Formula>{"32.174\\text{ ft/s}^2"}</Formula>), and <Formula>{"f"}</Formula> is the tire-roadway coefficient of friction (typically 0.70 to 0.80 on dry asphalt, dropping to 0.35 on wet pavement and under 0.15 on packed ice).
           </p>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -156,10 +156,10 @@ export default function SpeedDistanceTimeCalculatorPage() {
 
           <ul className="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-6">
             <li>
-              <strong>Harmonic Mean of Round-Trip Travel:</strong> If you drive to work at 30 mph through morning congestion and return home on an open freeway at 60 mph along the identical distance, your average speed is <em>not</em> 45 mph. The true average speed is the harmonic mean: <Formula>{"v_{avg} = \frac{2 \times 30 \times 60}{30 + 60} = 40\text{ mph}"}</Formula>. Time spent at slower speeds disproportionately degrades overall trip velocity.
+              <strong>Harmonic Mean of Round-Trip Travel:</strong> If you drive to work at 30 mph through morning congestion and return home on an open freeway at 60 mph along the identical distance, your average speed is <em>not</em> 45 mph. The true average speed is the harmonic mean: <Formula>{"v_{avg} = \\frac{2 \\times 30 \\times 60}{30 + 60} = 40\\text{ mph}"}</Formula>. Time spent at slower speeds disproportionately degrades overall trip velocity.
             </li>
             <li>
-              <strong>Pace vs Speed Inversion:</strong> Runners and cyclists measure velocity in inverse terms (minutes per mile or minutes per kilometer). While speed is distance divided by time, pace is time divided by distance: <Formula>{"\text{Pace (min/mi)} = \frac{60}{\text{Speed (mph)}}"}</Formula>.
+              <strong>Pace vs Speed Inversion:</strong> Runners and cyclists measure velocity in inverse terms (minutes per mile or minutes per kilometer). While speed is distance divided by time, pace is time divided by distance: <Formula>{"\\text{Pace (min/mi)} = \\frac{60}{\\text{Speed (mph)}}"}</Formula>.
             </li>
             <li>
               <strong>Aviation & Nautical Knots:</strong> Maritime vessels and commercial aircraft measure velocity in nautical knots (one nautical mile per hour, or 1.15078 statute mph), which directly correlates to one minute of latitude on the Earth's geoid surface.
@@ -174,7 +174,7 @@ export default function SpeedDistanceTimeCalculatorPage() {
             Environmental Drag Gradients & Velocity Impact on Fuel Economy
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            The physics of ground transport dictate that total aerodynamic power demand scales cubically with velocity (<Formula>{"P_{aero} = \frac{1}{2} \rho C_d A v^3"}</Formula>). Consequently, cruising at 80 mph requires approximately 70% more engine power to overcome atmospheric drag than cruising at 60 mph. Motorists evaluating fuel expenditure via our <Link href="/calculators/transportation/fuel-cost-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">fuel cost calculator</Link> and checking vehicle fuel economy using our <Link href="/calculators/transportation/mpg-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">MPG calculator</Link> will discover that excessive highway speeds dramatically increase the frequency and cost of fuel fill-ups.
+            The physics of ground transport dictate that total aerodynamic power demand scales cubically with velocity (<Formula>{"P_{aero} = \\frac{1}{2} \\rho C_d A v^3"}</Formula>). Consequently, cruising at 80 mph requires approximately 70% more engine power to overcome atmospheric drag than cruising at 60 mph. Motorists evaluating fuel expenditure via our <Link href="/calculators/transportation/fuel-cost-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">fuel cost calculator</Link> and checking vehicle fuel economy using our <Link href="/calculators/transportation/mpg-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">MPG calculator</Link> will discover that excessive highway speeds dramatically increase the frequency and cost of fuel fill-ups.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-6">
             In adverse meteorological conditions—such as driving on rain-soaked asphalt or snow-covered mountain passes—the effective roadway friction coefficient drops precipitously from 0.80 to under 0.35. At this reduced traction threshold, kinetic braking distance more than doubles. Commuters monitoring daily travel times through our <Link href="/calculators/transportation/commute-cost-calculator" className="font-semibold text-emerald-600 dark:text-emerald-400 underline">commute cost calculator</Link> should moderate cruise velocities during precipitation to maintain equivalent emergency deceleration buffers.
@@ -185,7 +185,7 @@ export default function SpeedDistanceTimeCalculatorPage() {
             Tire Grip Dynamics & Hydroplaning Critical Velocity Thresholds
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-6">
-            On wet road surfaces covered by standing water, tires face the physical limitation of hydroplaning—where tread grooves can no longer evacuate water fast enough, creating a hydrodynamic water wedge that lifts the tire off the pavement. The critical hydroplaning speed follows NASA's classical formula <Formula>{"v_{hydro} \approx 10.35 \sqrt{P_{tire}}"}</Formula>, where speed is in knots and tire pressure is in PSI. For a typical passenger car with tires inflated to 32 PSI, total loss of directional steering and braking traction can occur at ground speeds as low as 55 to 58 mph during heavy downpours.
+            On wet road surfaces covered by standing water, tires face the physical limitation of hydroplaning—where tread grooves can no longer evacuate water fast enough, creating a hydrodynamic water wedge that lifts the tire off the pavement. The critical hydroplaning speed follows NASA's classical formula <Formula>{"v_{hydro} \\approx 10.35 \\sqrt{P_{tire}}"}</Formula>, where speed is in knots and tire pressure is in PSI. For a typical passenger car with tires inflated to 32 PSI, total loss of directional steering and braking traction can occur at ground speeds as low as 55 to 58 mph during heavy downpours.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
@@ -207,7 +207,7 @@ export default function SpeedDistanceTimeCalculatorPage() {
                 Why does braking distance quadruple when speed doubles?
               </h3>
               <p>
-                Braking distance is governed by kinetic energy, which scales with the square of velocity (<Formula>{"E_k = \frac{1}{2}mv^2"}</Formula>). When vehicle speed increases from 30 mph to 60 mph (a 2x multiplier), kinetic energy increases by <Formula>{"2^2 = 4\text{ times}"}</Formula>. Because vehicle brakes apply a relatively constant frictional deceleration force, the vehicle must travel four times as far to dissipate that energy.
+                Braking distance is governed by kinetic energy, which scales with the square of velocity (<Formula>{"E_k = \\frac{1}{2}mv^2"}</Formula>). When vehicle speed increases from 30 mph to 60 mph (a 2x multiplier), kinetic energy increases by <Formula>{"2^2 = 4\\text{ times}"}</Formula>. Because vehicle brakes apply a relatively constant frictional deceleration force, the vehicle must travel four times as far to dissipate that energy.
               </p>
             </div>
 

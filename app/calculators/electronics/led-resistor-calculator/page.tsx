@@ -99,15 +99,15 @@ export default function LedResistorCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For an array of N identical LEDs connected in a single series string, the total forward voltage drop (V_f,total) is the sum of individual diode voltages:
           </p>
-          <Formula>{"V_{f,total} = N \times V_f"}</Formula>
+          <Formula>{"V_{f,total} = N \\times V_f"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Applying Kirchhoff&apos;s Voltage Law (KVL), the voltage dropped across the current-limiting resistor (V_R) and required series resistance (R) are:
           </p>
-          <Formula>{"V_R = V_s - V_{f,total}, \quad R = \frac{V_R}{I_f} = \frac{V_s - (N \times V_f)}{I_f}"}</Formula>
+          <Formula>{"V_R = V_s - V_{f,total}, \\quad R = \\frac{V_R}{I_f} = \\frac{V_s - (N \\times V_f)}{I_f}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Thermal power dissipation in the series ballast resistor (P_R, in Watts) is calculated as:
           </p>
-          <Formula>{"P_R = V_R \times I_f = I_f^2 \times R"}</Formula>
+          <Formula>{"P_R = V_R \\times I_f = I_f^2 \\times R"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             To evaluate broader circuit current constraints, cross-reference our <Link href="/calculators/electronics/ohms-law-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ohms law calculator</Link> and calculate sensor biasing networks in our <Link href="/calculators/electronics/voltage-divider-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">voltage divider calculator</Link>.
           </p>
@@ -178,7 +178,7 @@ export default function LedResistorCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             When driving multiple LEDs or surface-mount resistors on dense printed circuit boards, thermal coupling between adjacent components must be evaluated. The thermal resistance junction-to-ambient (θ_JA, measured in °C/W) dictates operating temperature rise:
           </p>
-          <Formula>{"\Delta T = P_R \times \theta_{JA}"}</Formula>
+          <Formula>{"\\Delta T = P_R \\times \\theta_{JA}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             A surface-mount 1206 chip resistor dissipating 200 mW on a standard FR-4 PCB with θ_JA = 150^°C/W will experience a localized temperature rise of Δ T = 0.20 × 150 = 30^°C above ambient. Providing dedicated thermal copper flood planes and stitched ground vias prevents localized PCB overheating.
           </p>

@@ -19,7 +19,7 @@ export default function Page() {
       intro="Convert nominal interest rates to true Annual Percentage Yield (APY). Compare daily, monthly, and quarterly compounding schedules to uncover the real return on savings accounts, CDs, and bonds."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{APY} = \left(1 + \frac{r}{n}\right)^n - 1"
+      mathExpression="\\text{APY} = \\left(1 + \\frac{r}{n}\\right)^n - 1"
       article={
         <>
           <h2>Direct Answer: What Is Annual Percentage Yield (APY) &amp; How Does It Differ From APR?</h2>
@@ -37,7 +37,7 @@ export default function Page() {
             To convert a nominal contractual interest rate <em>r</em> with compounding frequency <em>n</em> into its effective Annual Percentage Yield (APY):
           </p>
 
-          <Formula>{"\text{APY} = \left(1 + \frac{r}{n}\right)^n - 1"}</Formula>
+          <Formula>{"\\text{APY} = \\left(1 + \\frac{r}{n}\\right)^n - 1"}</Formula>
           <p>
             Where:
             <br />• <strong>APY</strong> = Effective annualized percentage yield (in decimal format, e.g. 0.0512 for 5.12%)
@@ -45,13 +45,13 @@ export default function Page() {
             <br />• <strong>n</strong> = Number of compounding intervals per calendar year (1 for annual, 4 for quarterly, 12 for monthly, 365 for daily)
           </p>
           <p>
-            In the theoretical limit of continuous compounding (<Formula>{"n \to \infty"}</Formula>), the APY formula converges to Euler&rsquo;s natural exponential:
+            In the theoretical limit of continuous compounding (<Formula>{"n \\to \\infty"}</Formula>), the APY formula converges to Euler&rsquo;s natural exponential:
           </p>
-          <Formula>{"\text{APY}_{\text{continuous}} = e^r - 1"}</Formula>
+          <Formula>{"\\text{APY}_{\\text{continuous}} = e^r - 1"}</Formula>
           <p>
             Conversely, to calculate the required nominal interest rate <em>r</em> necessary to deliver a desired target APY:
           </p>
-          <Formula>{"r = n \times \left[ (1 + \text{APY})^{1/n} - 1 \right]"}</Formula>
+          <Formula>{"r = n \\times \\left[ (1 + \\text{APY})^{1/n} - 1 \\right]"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -60,17 +60,17 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Monthly Compounding (n = 12):</strong>
-              <Formula>{"\text{Periodic Rate} = \frac{0.050}{12} = 0.0041667"}</Formula>
-              <Formula>{"\text{APY} = (1 + 0.0041667)^{12} - 1 = (1.0041667)^{12} - 1 = 1.051162 - 1 = 0.05116 \rightarrow 5.116\% \text{ APY}"}</Formula>
+              <Formula>{"\\text{Periodic Rate} = \\frac{0.050}{12} = 0.0041667"}</Formula>
+              <Formula>{"\\text{APY} = (1 + 0.0041667)^{12} - 1 = (1.0041667)^{12} - 1 = 1.051162 - 1 = 0.05116 \\rightarrow 5.116\\% \\text{ APY}"}</Formula>
             </li>
             <li>
               <strong>Daily Compounding (n = 365):</strong>
-              <Formula>{"\text{Daily Rate} = \frac{0.050}{365} = 0.000136986"}</Formula>
-              <Formula>{"\text{APY} = (1 + 0.000136986)^{365} - 1 = (1.000136986)^{365} - 1 = 1.051267 - 1 = 0.05127 \rightarrow 5.127\% \text{ APY}"}</Formula>
+              <Formula>{"\\text{Daily Rate} = \\frac{0.050}{365} = 0.000136986"}</Formula>
+              <Formula>{"\\text{APY} = (1 + 0.000136986)^{365} - 1 = (1.000136986)^{365} - 1 = 1.051267 - 1 = 0.05127 \\rightarrow 5.127\\% \\text{ APY}"}</Formula>
             </li>
             <li>
               <strong>Continuous Compounding (n → ∞):</strong>
-              <Formula>{"\text{APY} = e^{0.050} - 1 = 2.7182818^{0.050} - 1 = 1.051271 - 1 = 0.05127 \rightarrow 5.127\% \text{ APY}"}</Formula>
+              <Formula>{"\\text{APY} = e^{0.050} - 1 = 2.7182818^{0.050} - 1 = 1.051271 - 1 = 0.05127 \\rightarrow 5.127\\% \\text{ APY}"}</Formula>
             </li>
             <li>
               <strong>Dollar Impact on a $100,000 Deposit:</strong> Annual compounding produces $5,000 in interest. Monthly compounding yields $5,116 (+$116 gain). Daily compounding generates $5,127 (+$127 gain), proving daily compounding maximizes cash yield.

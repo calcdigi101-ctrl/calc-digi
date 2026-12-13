@@ -160,15 +160,15 @@ export default function GpaCalculatorPage() {
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"\text{Semester GPA} = \frac{\sum_{i=1}^{n} (c_i \times g_i)}{\sum_{i=1}^{n} c_i}"}</Formula>
+            <Formula>{"\\text{Semester GPA} = \\frac{\\sum_{i=1}^{n} (c_i \\times g_i)}{\\sum_{i=1}^{n} c_i}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            When projecting future graduation targets, students must compute cumulative grade points by integrating prior completed credit hours with prospective term loads. Let <Formula>{"\text{GPA}_{\text{prior}}"}</Formula> denote the historical cumulative index, <Formula>{"C_{\text{prior}}"}</Formula> represent the total completed credit hours, <Formula>{"\text{QP}_{\text{term}}"}</Formula> denote new quality points earned, and <Formula>{"C_{\text{term}}"}</Formula> signify the term credits. The updated cumulative index is expressed as:
+            When projecting future graduation targets, students must compute cumulative grade points by integrating prior completed credit hours with prospective term loads. Let <Formula>{"\\text{GPA}_{\\text{prior}}"}</Formula> denote the historical cumulative index, <Formula>{"C_{\\text{prior}}"}</Formula> represent the total completed credit hours, <Formula>{"\\text{QP}_{\\text{term}}"}</Formula> denote new quality points earned, and <Formula>{"C_{\\text{term}}"}</Formula> signify the term credits. The updated cumulative index is expressed as:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"\text{GPA}_{\text{cumulative}} = \frac{(\text{GPA}_{\text{prior}} \times C_{\text{prior}}) + \text{QP}_{\text{term}}}{C_{\text{prior}} + C_{\text{term}}}"}</Formula>
+            <Formula>{"\\text{GPA}_{\\text{cumulative}} = \\frac{(\\text{GPA}_{\\text{prior}} \\times C_{\\text{prior}}) + \\text{QP}_{\\text{term}}}{C_{\\text{prior}} + C_{\\text{term}}}"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
@@ -188,7 +188,7 @@ export default function GpaCalculatorPage() {
             A sophomore undergraduate enters the spring term with a cumulative GPA of 3.52 across 48 completed credit hours. During the semester, the student undertakes Organic Chemistry (4 credits, grade A- = 3.7 pts), Cell Biology Laboratory (2 credits, grade A = 4.0 pts), Multivariable Calculus (4 credits, grade B+ = 3.3 pts), and Medical Sociology (3 credits, grade A = 4.0 pts). The student attempts 13 semester credits.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            First, calculate semester quality points: <Formula>{"(4 \times 3.7) + (2 \times 4.0) + (4 \times 3.3) + (3 \times 4.0) = 14.8 + 8.0 + 13.2 + 12.0 = 48.0 \text{ quality points}"}</Formula>. The semester term GPA equals <Formula>{"48.0 / 13 = 3.692"}</Formula>. Next, combine this with prior completed work: historical points equal <Formula>{"3.52 \times 48 = 168.96"}</Formula>. Total cumulative points become <Formula>{"168.96 + 48.0 = 216.96"}</Formula> over 61 total credits (<Formula>{"48 + 13"}</Formula>), yielding an updated cumulative GPA of <Formula>{"216.96 / 61 = 3.557"}</Formula>. Maintaining this trajectory requires rigorous weekly time budgeting via our <Link href="/calculators/education/study-hours-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">study hours calculator</Link>.
+            First, calculate semester quality points: <Formula>{"(4 \\times 3.7) + (2 \\times 4.0) + (4 \\times 3.3) + (3 \\times 4.0) = 14.8 + 8.0 + 13.2 + 12.0 = 48.0 \\text{ quality points}"}</Formula>. The semester term GPA equals <Formula>{"48.0 / 13 = 3.692"}</Formula>. Next, combine this with prior completed work: historical points equal <Formula>{"3.52 \\times 48 = 168.96"}</Formula>. Total cumulative points become <Formula>{"168.96 + 48.0 = 216.96"}</Formula> over 61 total credits (<Formula>{"48 + 13"}</Formula>), yielding an updated cumulative GPA of <Formula>{"216.96 / 61 = 3.557"}</Formula>. Maintaining this trajectory requires rigorous weekly time budgeting via our <Link href="/calculators/education/study-hours-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">study hours calculator</Link>.
           </p>
 
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">
@@ -198,7 +198,7 @@ export default function GpaCalculatorPage() {
             A high school junior holds an unweighted cumulative GPA of 3.82 and a weighted GPA of 4.15 across 40 completed Carnegie units. In the junior year, the student enrolls in AP English Literature (1 credit, grade A = 5.0 weighted), AP Physics C (1 credit, grade B+ = 4.3 weighted), Honors US History (1 credit, grade A = 4.5 weighted), and Varsity Orchestra (1 credit, grade A = 4.0 unweighted).
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            The junior term weighted quality points equal <Formula>{"5.0 + 4.3 + 4.5 + 4.0 = 17.8"}</Formula> points across 4 credits, generating a term weighted GPA of <Formula>{"17.8 / 4 = 4.450"}</Formula>. Prior weighted points equal <Formula>{"4.15 \times 40 = 166.0"}</Formula>. New cumulative weighted points equal <Formula>{"166.0 + 17.8 = 183.8"}</Formula> across 44 units, elevating the student&apos;s cumulative weighted GPA to <Formula>{"183.8 / 44 = 4.177"}</Formula>. This high index significantly strengthens competitive admission profiles for selective state universities and elevates the candidate&apos;s decile standing in the <Link href="/calculators/education/class-rank-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">class rank calculator</Link>.
+            The junior term weighted quality points equal <Formula>{"5.0 + 4.3 + 4.5 + 4.0 = 17.8"}</Formula> points across 4 credits, generating a term weighted GPA of <Formula>{"17.8 / 4 = 4.450"}</Formula>. Prior weighted points equal <Formula>{"4.15 \\times 40 = 166.0"}</Formula>. New cumulative weighted points equal <Formula>{"166.0 + 17.8 = 183.8"}</Formula> across 44 units, elevating the student&apos;s cumulative weighted GPA to <Formula>{"183.8 / 44 = 4.177"}</Formula>. This high index significantly strengthens competitive admission profiles for selective state universities and elevates the candidate&apos;s decile standing in the <Link href="/calculators/education/class-rank-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">class rank calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

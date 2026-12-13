@@ -58,7 +58,7 @@ export default function BodyShapePage() {
       intro="Determine your precise anatomical body shape—Hourglass, Pear, Rectangle, Apple, or Inverted Triangle—using standardized anthropometric ratios and WHO cardiometabolic risk indices."
       description={DESCRIPTION}
       appCategory="HealthApplication"
-      mathExpression="\text{WHR} = \frac{\text{Waist Circumference}}{\text{Hip Circumference}} ; \quad \text{BHR} = \frac{\text{Bust}}{\text{Hip}}"
+      mathExpression="\\text{WHR} = \\frac{\\text{Waist Circumference}}{\\text{Hip Circumference}} ; \\quad \\text{BHR} = \\frac{\\text{Bust}}{\\text{Hip}}"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
         { href: "https://www.calcdigi.com/calculators/health/calorie-calculator", icon: "🥗", name: "Calorie Calculator" },

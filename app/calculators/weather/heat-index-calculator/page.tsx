@@ -102,27 +102,27 @@ export default function HeatIndexCalculatorPage() {
           </p>
 
           <Formula>
-            {"\begin{aligned} HI = &-42.379 + 2.04901523 T + 10.14333127 R - 0.22475541 TR - 0.00683783 T^2 \\ &- 0.05481717 R^2 + 0.00122874 T^2 R + 0.00085282 T R^2 - 0.00000199 T^2 R^2 \end{aligned}"}
+            {"\\begin{aligned} HI = &-42.379 + 2.04901523 T + 10.14333127 R - 0.22475541 TR - 0.00683783 T^2 \\ &- 0.05481717 R^2 + 0.00122874 T^2 R + 0.00085282 T R^2 - 0.00000199 T^2 R^2 \\end{aligned}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Where <Formula>{"T"}</Formula> is ambient dry-bulb temperature in degrees Fahrenheit (<Formula>{"T \ge 80^\circ\text{F}"}</Formula>) and <Formula>{"R"}</Formula> is relative humidity as a percentage (<Formula>{"0 \le R \le 100"}</Formula>). NOAA applies two critical boundary adjustment terms under specific psychrometric extremes:
+            Where <Formula>{"T"}</Formula> is ambient dry-bulb temperature in degrees Fahrenheit (<Formula>{"T \\ge 80^\\circ\\text{F}"}</Formula>) and <Formula>{"R"}</Formula> is relative humidity as a percentage (<Formula>{"0 \\le R \\le 100"}</Formula>). NOAA applies two critical boundary adjustment terms under specific psychrometric extremes:
           </p>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            If <Formula>{"R < 13\%"}</Formula> and <Formula>{"80^\circ\text{F} \le T \le 112^\circ\text{F}"}</Formula>, dry atmospheric conditions enhance evaporative cooling beyond the baseline polynomial, requiring a downward subtraction adjustment:
+            If <Formula>{"R < 13\\%"}</Formula> and <Formula>{"80^\\circ\\text{F} \\le T \\le 112^\\circ\\text{F}"}</Formula>, dry atmospheric conditions enhance evaporative cooling beyond the baseline polynomial, requiring a downward subtraction adjustment:
           </p>
 
           <Formula>
-            {"\text{Adjustment}_{dry} = \left( \frac{13 - R}{4} \right) \sqrt{\frac{17 - |T - 95|}{17}}"}
+            {"\\text{Adjustment}_{dry} = \\left( \\frac{13 - R}{4} \\right) \\sqrt{\\frac{17 - |T - 95|}{17}}"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
-            Conversely, if <Formula>{"R > 85\%"}</Formula> and <Formula>{"80^\circ\text{F} \le T \le 87^\circ\text{F}"}</Formula>, heavy saturation limits cutaneous sweat dispersion, requiring an upward addition adjustment:
+            Conversely, if <Formula>{"R > 85\\%"}</Formula> and <Formula>{"80^\\circ\\text{F} \\le T \\le 87^\\circ\\text{F}"}</Formula>, heavy saturation limits cutaneous sweat dispersion, requiring an upward addition adjustment:
           </p>
 
           <Formula>
-            {"\text{Adjustment}_{humid} = \left( \frac{R - 85}{10} \right) \left( \frac{87 - T}{5} \right)"}
+            {"\\text{Adjustment}_{humid} = \\left( \\frac{R - 85}{10} \\right) \\left( \\frac{87 - T}{5} \\right)"}
           </Formula>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-4">
@@ -162,7 +162,7 @@ export default function HeatIndexCalculatorPage() {
               <strong>Shade Assumption of the Heat Index:</strong> The standard Rothfusz Heat Index calculation assumes an average adult walking in the shade in light wind (approx. 5 mph). Performing strenuous manual labor in direct direct midday sunlight increases the effective apparent temperature by 10°F to 15°F due to shortwave solar radiation absorption.
             </li>
             <li>
-              <strong>Wet-Bulb Globe Temperature (WBGT) Composition:</strong> WBGT integrates natural wet-bulb temperature (<Formula>{"T_{nw}"}</Formula>, 70% weighting), black globe radiant heat temperature (<Formula>{"T_g"}</Formula>, 20% weighting), and ambient dry-bulb temperature (<Formula>{"T_d"}</Formula>, 10% weighting): <Formula>{"\text{WBGT} = 0.7 T_{nw} + 0.2 T_g + 0.1 T_d"}</Formula>. Military 'Black Flag' conditions are declared when WBGT exceeds 90°F (32.2°C).
+              <strong>Wet-Bulb Globe Temperature (WBGT) Composition:</strong> WBGT integrates natural wet-bulb temperature (<Formula>{"T_{nw}"}</Formula>, 70% weighting), black globe radiant heat temperature (<Formula>{"T_g"}</Formula>, 20% weighting), and ambient dry-bulb temperature (<Formula>{"T_d"}</Formula>, 10% weighting): <Formula>{"\\text{WBGT} = 0.7 T_{nw} + 0.2 T_g + 0.1 T_d"}</Formula>. Military 'Black Flag' conditions are declared when WBGT exceeds 90°F (32.2°C).
             </li>
             <li>
               <strong>Cardiovascular Strain & Electrolyte Depletion:</strong> Severe heat strain demands that cardiac output increase by up to 10 liters per minute to pump blood from core viscera to subcutaneous capillary beds. Heavy sweating expels up to 2.0 liters of saline water per hour, depleting sodium, potassium, and magnesium ions and inducing painful peripheral heat cramps.

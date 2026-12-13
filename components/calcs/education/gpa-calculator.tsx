@@ -3,6 +3,7 @@
 import React from "react";
 import { CalcEngine } from "@/components/flagship/engine/CalcEngine";
 import type { CalcConfig } from "@/components/flagship/engine/types";
+import { gpaMaxForWeighting, validateGpaAgainstScale } from "@/lib/validation";
 
 export const gpaConfig: CalcConfig = {
   id: "gpa-calculator",
@@ -98,10 +99,25 @@ export const gpaConfig: CalcConfig = {
     { label: "Honors Track Steady (3.50 Baseline)", values: { currentCumulativeGpa: 3.40, priorCompletedCredits: 30, courseWeighting: "honors", course1Grade: "3.7", course2Grade: "3.3", course3Grade: "3.7", course4Grade: "3.3" } },
     { label: "Freshman Transition (1st Year)", values: { currentCumulativeGpa: 3.20, priorCompletedCredits: 15, courseWeighting: "standard", course1Grade: "3.3", course2Grade: "3.0", course3Grade: "3.7", course4Grade: "3.0" } },
   ],
-  compute: (vals) => {
-    const priorGpa = Number(vals.currentCumulativeGpa) || 3.45;
-    const priorCredits = Number(vals.priorCompletedCredits) || 45;
+  validate: (vals) => {
+    const rawGpa = Number(vals.currentCumulativeGpa);
     const weighting = String(vals.courseWeighting || "standard");
+    const err = validateGpaAgainstScale(rawGpa, weighting);
+    return err ? { currentCumulativeGpa: err } : undefined;
+  },
+  compute: (vals) => {
+    const rawPriorGpa = Number(vals.currentCumulativeGpa);
+    const rawPriorCredits = Number(vals.priorCompletedCredits);
+    const weighting = String(vals.courseWeighting || "standard");
+    const err = validateGpaAgainstScale(rawPriorGpa, weighting);
+    if (err) return { error: err };
+    if (!Number.isFinite(rawPriorCredits) || rawPriorCredits < 0) {
+      return { error: "Prior completed credit hours must be 0 or greater." };
+    }
+
+    const priorGpa = rawPriorGpa;
+    const priorCredits = rawPriorCredits;
+    const maxScale = gpaMaxForWeighting(weighting);
     const weightBoost = weighting === "ap" ? 1.0 : weighting === "honors" ? 0.5 : 0.0;
 
     const c1Pts = (Number(vals.course1Grade) || 4.0) + weightBoost;
@@ -116,8 +132,6 @@ export const gpaConfig: CalcConfig = {
     const priorQualityPts = priorGpa * priorCredits;
     const totalCredits = priorCredits + termCredits;
     const newCumulativeGpa = (priorQualityPts + termQualityPts) / (totalCredits > 0 ? totalCredits : 1);
-
-    const maxScale = 4.0 + weightBoost;
     let standing = "Good Standing";
     let tone: "good" | "warn" | "bad" = "good";
 

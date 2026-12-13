@@ -99,15 +99,15 @@ export default function MonthCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             Given a starting date with year Y_1 and zero-based month M_1 in &#123;0, 1, ..., 11&#125;, adding an integer month offset Delta M requires evaluating both quotient and remainder modulo 12:
           </p>
-          <Formula>{"M_{\text{target}} = (M_1 + \Delta M) \pmod{12}, \quad Y_{\text{target}} = Y_1 + \left\lfloor \frac{M_1 + \Delta M}{12} \right\rfloor"}</Formula>
+          <Formula>{"M_{\\text{target}} = (M_1 + \\Delta M) \\pmod{12}, \\quad Y_{\\text{target}} = Y_1 + \\left\\lfloor \\frac{M_1 + \\Delta M}{12} \\right\\rfloor"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             When computing the target day D_target from initial day D_1, calendar boundary clamping must be enforced against the maximum allowable days L(Y_target, M_target) in the target month:
           </p>
-          <Formula>{"D_{\text{target}} = \min\left( D_1, \; L(Y_{\text{target}}, M_{\text{target}}) \right)"}</Formula>
+          <Formula>{"D_{\\text{target}} = \\min\\left( D_1, \\; L(Y_{\\text{target}}, M_{\\text{target}}) \\right)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For example, adding 1 month to August 31 yields: M_target = (7 + 1) mod 12 = 8 (September). Because September has only 30 days, clamping evaluates min(31, 30) = September 30. Conversely, calculating the gross month delta between two dates (Y_1, M_1) and (Y_2, M_2) follows the continuous affine relation:
           </p>
-          <Formula>{"\Delta M_{\text{gross}} = (Y_2 - Y_1) \times 12 + (M_2 - M_1) - \mathbb{I}(D_2 < D_1)"}</Formula>
+          <Formula>{"\\Delta M_{\\text{gross}} = (Y_2 - Y_1) \\times 12 + (M_2 - M_1) - \\mathbb{I}(D_2 < D_1)"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             This formulation underpins commercial subscription billing cycles, amortizing residential mortgages, and enterprise lease schedules. To verify financial ratios, explore our <Link href="/calculators/math/ratio-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ratio calculator</Link> and calculate compounding investment returns in our <Link href="/calculators/finance/compound-interest-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">compound interest calculator</Link>.
           </p>

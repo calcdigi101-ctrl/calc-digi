@@ -94,19 +94,19 @@ export default function ClassRankCalculatorPage() {
             First-Principles Mathematical Formulations: Percentile Standing & Decile Brackets
           </h2>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Let <Formula>{"R"}</Formula> represent the student&apos;s numerical rank position (<Formula>{"1 \le R \le N"}</Formula>), where Rank 1 represents the valedictorian holding the highest cumulative GPA. Let <Formula>{"N"}</Formula> denote the total number of students in the graduating class cohort. The top-percentage bracket <Formula>{"P_{\text{top}}"}</Formula> (measuring the fraction of the class at or above the student) is formulated as:
+            Let <Formula>{"R"}</Formula> represent the student&apos;s numerical rank position (<Formula>{"1 \\le R \\le N"}</Formula>), where Rank 1 represents the valedictorian holding the highest cumulative GPA. Let <Formula>{"N"}</Formula> denote the total number of students in the graduating class cohort. The top-percentage bracket <Formula>{"P_{\\text{top}}"}</Formula> (measuring the fraction of the class at or above the student) is formulated as:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"P_{\text{top}} = \left( \frac{R}{N} \right) \times 100\%"}</Formula>
+            <Formula>{"P_{\\text{top}} = \\left( \\frac{R}{N} \\right) \\times 100\\%"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            To express standing as a standardized national percentile <Formula>{"P_{\text{standing}}"}</Formula> (representing the percentage of the class outranked by the student), educational statisticians apply continuity corrections:
+            To express standing as a standardized national percentile <Formula>{"P_{\\text{standing}}"}</Formula> (representing the percentage of the class outranked by the student), educational statisticians apply continuity corrections:
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"P_{\text{standing}} = \left( \frac{N - R + 0.5}{N} \right) \times 100\%"}</Formula>
+            <Formula>{"P_{\\text{standing}} = \\left( \\frac{N - R + 0.5}{N} \\right) \\times 100\\%"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
@@ -114,7 +114,7 @@ export default function ClassRankCalculatorPage() {
           </p>
 
           <div className="my-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center font-mono text-sm dark:border-slate-800 dark:bg-slate-900/40">
-            <Formula>{"\text{Decile} = \min\left(10, \left\lceil \frac{P_{\text{top}}}{10} \right\rceil\right)"}</Formula>
+            <Formula>{"\\text{Decile} = \\min\\left(10, \\left\\lceil \\frac{P_{\\text{top}}}{10} \\right\\rceil\\right)"}</Formula>
           </div>
 
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
@@ -151,7 +151,7 @@ export default function ClassRankCalculatorPage() {
             A high school senior ranks 24th out of 480 students in a competitive suburban public school district, holding a weighted GPA of 4.28. The student targets the state flagship university, which enforces automatic undergraduate admission for applicants within the top 5% of their graduating class.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            First, calculate the top percentage: <Formula>{"(24 / 480) \times 100 = 5.00\%"}</Formula>. The student lands exactly on the 5.00% boundary. Calculating the percentile standing gives: <Formula>{"((480 - 24 + 0.5) / 480) \times 100 = (456.5 / 480) \times 100 = 95.10\%"}</Formula> (Decile 1). Because the student satisfies the 5.0% threshold, automatic admission is guaranteed, unlocking substantial institutional merit scholarships modeled in our <Link href="/calculators/education/scholarship-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">scholarship calculator</Link> and reducing net costs projected in our <Link href="/calculators/education/college-cost-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">college cost calculator</Link>.
+            First, calculate the top percentage: <Formula>{"(24 / 480) \\times 100 = 5.00\\%"}</Formula>. The student lands exactly on the 5.00% boundary. Calculating the percentile standing gives: <Formula>{"((480 - 24 + 0.5) / 480) \\times 100 = (456.5 / 480) \\times 100 = 95.10\\%"}</Formula> (Decile 1). Because the student satisfies the 5.0% threshold, automatic admission is guaranteed, unlocking substantial institutional merit scholarships modeled in our <Link href="/calculators/education/scholarship-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">scholarship calculator</Link> and reducing net costs projected in our <Link href="/calculators/education/college-cost-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">college cost calculator</Link>.
           </p>
 
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">
@@ -161,7 +161,7 @@ export default function ClassRankCalculatorPage() {
             A student attends a rigorous independent day school with a small graduating class of only 65 students. The student ranks 8th with an unweighted GPA of 3.88.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            In a small cohort, each individual rank step carries substantial percentage weight: <Formula>{"1 / 65 = 1.54\%"}</Formula>. Ranking 8th places the student in the top <Formula>{"(8 / 65) \times 100 = 12.31\%"}</Formula> (the 88.46th percentile, Decile 2). Because small class sizes amplify rank volatility, selective private universities evaluate school profile context sheets that report median GPA bands rather than strict numerical rank. Students can verify their course grade percentages using our <Link href="/calculators/education/percentage-grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage grade calculator</Link>.
+            In a small cohort, each individual rank step carries substantial percentage weight: <Formula>{"1 / 65 = 1.54\\%"}</Formula>. Ranking 8th places the student in the top <Formula>{"(8 / 65) \\times 100 = 12.31\\%"}</Formula> (the 88.46th percentile, Decile 2). Because small class sizes amplify rank volatility, selective private universities evaluate school profile context sheets that report median GPA bands rather than strict numerical rank. Students can verify their course grade percentages using our <Link href="/calculators/education/percentage-grade-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage grade calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

@@ -246,7 +246,7 @@ export default function Page() {
             derived through harmonic reciprocal kinetics:
           </p>
           <Formula>
-            {"1 / T_{eff} = 1 / T_p + 1 / T_b  &rarr;  T_{eff} = (T_p * T_b) / (T_p + T_b)"}
+            {"1 / T_{eff} = 1 / T_p + 1 / T_b  \\rightarrow  T_{eff} = (T_p * T_b) / (T_p + T_b)"}
           </Formula>
           <p>
             Where physical half-life governs nuclear disintegration rate constants and biological clearance reflects renal,

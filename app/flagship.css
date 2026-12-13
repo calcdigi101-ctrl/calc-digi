@@ -285,3 +285,14 @@ html.is-embedded .fx-embed-trigger {
 html.is-embedded .fx-embed-attribution {
   display: block !important;
 }
+
+.calcdigi-katex .katex-display {
+  margin: 0.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.125rem 0;
+}
+
+.calcdigi-katex .katex {
+  font-size: 1.05em;
+}

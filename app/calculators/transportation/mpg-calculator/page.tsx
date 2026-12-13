@@ -114,19 +114,19 @@ export default function MpgCalculatorPage() {
           </p>
 
           <Formula>
-            {"\text{US MPG} = \frac{\text{Miles Driven}}{\text{US Gallons Pumped}}"}
+            {"\\text{US MPG} = \\frac{\\text{Miles Driven}}{\\text{US Gallons Pumped}}"}
           </Formula>
 
           <Formula>
-            {"\text{Metric Fuel Consumption (L/100km)} = \frac{235.214583}{\text{US MPG}}"}
+            {"\\text{Metric Fuel Consumption (L/100km)} = \\frac{235.214583}{\\text{US MPG}}"}
           </Formula>
 
           <Formula>
-            {"\text{Imperial (UK) MPG} = \text{US MPG} \times 1.20095 = \frac{\text{Miles Driven}}{\text{Imperial Gallons (4.546 L)}}"}
+            {"\\text{Imperial (UK) MPG} = \\text{US MPG} \\times 1.20095 = \\frac{\\text{Miles Driven}}{\\text{Imperial Gallons (4.546 L)}}"}
           </Formula>
 
           <Formula>
-            {"\text{Driving Fuel Cost Per Mile (\$)} = \frac{P_{\text{fuel/gal}}}{\text{US MPG}} = \frac{\text{Total Refill Cost}}{\text{Miles Driven}}"}
+            {"\\text{Driving Fuel Cost Per Mile (\\$)} = \\frac{P_{\\text{fuel/gal}}}{\\text{US MPG}} = \\frac{\\text{Total Refill Cost}}{\\text{Miles Driven}}"}
           </Formula>
 
           <h2>International Fuel Economy Conversion & Metric Equivalence Table</h2>
@@ -169,26 +169,26 @@ export default function MpgCalculatorPage() {
             <li>
               <strong>US Fuel Economy Calculation:</strong>
               <Formula>
-                {"\text{US MPG} = \frac{382.4\,\text{miles}}{12.65\,\text{gallons}} = 30.23\,\text{Miles Per Gallon (MPG)}"}
+                {"\\text{US MPG} = \\frac{382.4\\,\\text{miles}}{12.65\\,\\text{gallons}} = 30.23\\,\\text{Miles Per Gallon (MPG)}"}
               </Formula>
             </li>
             <li>
               <strong>Metric Equivalent Conversion (L/100km):</strong>
               <Formula>
-                {"\text{Liters/100km} = \frac{235.215}{30.229\,\text{MPG}} = 7.78\,\text{L/100km}"}
+                {"\\text{Liters/100km} = \\frac{235.215}{30.229\\,\\text{MPG}} = 7.78\\,\\text{L/100km}"}
               </Formula>
               Metric efficiency = 100 / 7.78 = 12.85 km per liter of fuel.
             </li>
             <li>
               <strong>Imperial (UK) Rating:</strong>
               <Formula>
-                {"\text{Imperial MPG} = 30.229 \times 1.20095 = 36.30\,\text{Imperial MPG}"}
+                {"\\text{Imperial MPG} = 30.229 \\times 1.20095 = 36.30\\,\\text{Imperial MPG}"}
               </Formula>
             </li>
             <li>
               <strong>Driving Cost Per Mile:</strong>
               <Formula>
-                {"\text{Cost/Mile} = \frac{\$46.81\,\text{total refill cost}}{382.4\,\text{miles}} = \$0.1224/\text{mile} \quad (\$12.24/100\,\text{miles})"}
+                {"\\text{Cost/Mile} = \\frac{\\$46.81\\,\\text{total refill cost}}{382.4\\,\\text{miles}} = \\$0.1224/\\text{mile} \\quad (\\$12.24/100\\,\\text{miles})"}
               </Formula>
             </li>
             <li>

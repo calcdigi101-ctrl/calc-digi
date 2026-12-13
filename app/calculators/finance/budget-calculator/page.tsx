@@ -19,7 +19,7 @@ export default function Page() {
       intro="Structure your household cash flow using the 50/30/20 budget rule and zero-based budgeting. Balance essential needs, lifestyle wants, emergency savings, and accelerated debt payoff."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Net Income} = (0.50 \times \text{Needs}) + (0.30 \times \text{Wants}) + (0.20 \times \text{Savings / Debt})"
+      mathExpression="\\text{Net Income} = (0.50 \\times \\text{Needs}) + (0.30 \\times \\text{Wants}) + (0.20 \\times \\text{Savings / Debt})"
       article={
         <>
           <h2>Direct Answer: How the 50/30/20 Budget Rule Organizes Cash Flow</h2>
@@ -34,12 +34,12 @@ export default function Page() {
 
           <h2>Actuarial Mathematics of the 50/30/20 &amp; Zero-Based Budgeting (ZBB) Models</h2>
           <p>
-            Let <Formula>{"I_{\text{net}}"}</Formula> be total monthly net take-home cash income. The statutory category spending caps are:
+            Let <Formula>{"I_{\\text{net}}"}</Formula> be total monthly net take-home cash income. The statutory category spending caps are:
           </p>
 
-          <Formula>{"\text{Essential Needs Cap } (N) \le 0.50 \times I_{\text{net}}"}</Formula>
-          <Formula>{"\text{Lifestyle Wants Cap } (W) \le 0.30 \times I_{\text{net}}"}</Formula>
-          <Formula>{"\text{Savings & Debt Floor } (S) \ge 0.20 \times I_{\text{net}}"}</Formula>
+          <Formula>{"\\text{Essential Needs Cap } (N) \\le 0.50 \\times I_{\\text{net}}"}</Formula>
+          <Formula>{"\\text{Lifestyle Wants Cap } (W) \\le 0.30 \\times I_{\\text{net}}"}</Formula>
+          <Formula>{"\\text{Savings \\& Debt Floor } (S) \\ge 0.20 \\times I_{\\text{net}}"}</Formula>
           <p>
             Where:
             <br />• <strong>Needs (50%):</strong> Non-negotiable survival obligations: rent/mortgage, utilities, essential groceries, healthcare, minimum debt service, and basic transportation
@@ -49,7 +49,7 @@ export default function Page() {
           <p>
             Under <strong>Zero-Based Budgeting (ZBB)</strong>, every single dollar of incoming cash is assigned a specific functional job before the month begins:
           </p>
-          <Formula>{"I_{\text{net}} - \sum_{k=1}^{m} \text{Allocated Category Cash}_k = \$0.00"}</Formula>
+          <Formula>{"I_{\\text{net}} - \\sum_{k=1}^{m} \\text{Allocated Category Cash}_k = \\$0.00"}</Formula>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
           <p>
@@ -58,22 +58,22 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Step 1: Calculate Essential Needs Ceiling (50%).</strong>
-              <Formula>{"\text{Needs Budget} = \$6{,}000 \times 0.50 = \$3{,}000.00 \text{ / month}"}</Formula>
+              <Formula>{"\\text{Needs Budget} = \\$6{,}000 \\times 0.50 = \\$3{,}000.00 \\text{ / month}"}</Formula>
               Allocated as: $1,800 rent/mortgage, $350 utilities, $500 groceries, and $350 health/auto insurance.
             </li>
             <li>
               <strong>Step 2: Calculate Discretionary Lifestyle Wants Ceiling (30%).</strong>
-              <Formula>{"\text{Wants Budget} = \$6{,}000 \times 0.30 = \$1{,}800.00 \text{ / month}"}</Formula>
+              <Formula>{"\\text{Wants Budget} = \\$6{,}000 \\times 0.30 = \\$1{,}800.00 \\text{ / month}"}</Formula>
               Allocated as: $500 dining/takeout, $300 entertainment, $400 travel fund, and $600 hobbies and shopping.
             </li>
             <li>
               <strong>Step 3: Calculate Savings and Debt Payoff Floor (20%).</strong>
-              <Formula>{"\text{Savings & Debt Floor} = \$6{,}000 \times 0.20 = \$1{,}200.00 \text{ / month}"}</Formula>
+              <Formula>{"\\text{Savings \\& Debt Floor} = \\$6{,}000 \\times 0.20 = \\$1{,}200.00 \\text{ / month}"}</Formula>
               Allocated as: $583.33 to max out a Roth IRA ($7,000/yr), $300 to high-yield emergency savings, and $316.67 extra principal toward student loans.
             </li>
             <li>
               <strong>Step 4: Audit Cash Balance Under Zero-Based Principles.</strong>
-              <Formula>{"\$6{,}000 - \$3{,}000 \text{ (Needs)} - \$1{,}800 \text{ (Wants)} - \$1{,}200 \text{ (Savings)} = \$0.00"}</Formula>
+              <Formula>{"\\$6{,}000 - \\$3{,}000 \\text{ (Needs)} - \\$1{,}800 \\text{ (Wants)} - \\$1{,}200 \\text{ (Savings)} = \\$0.00"}</Formula>
               Zero unassigned cash remains, eliminating unintentional lifestyle leakage.
             </li>
           </ol>

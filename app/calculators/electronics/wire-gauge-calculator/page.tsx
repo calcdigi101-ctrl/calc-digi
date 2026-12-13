@@ -99,15 +99,15 @@ export default function WireGaugeCalculatorPage() {
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The diameter (d_n, in millimeters) of an American Wire Gauge conductor of gauge index n is defined by the mathematical logarithmic progression:
           </p>
-          <Formula>{"d_n = 0.127 mm \times 92^{\frac{36 - n}{39}}"}</Formula>
+          <Formula>{"d_n = 0.127 mm \\times 92^{\\frac{36 - n}{39}}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             In single-phase two-wire branch circuits (outbound hot plus return neutral), total circuit loop resistance (R_loop) and voltage drop (Δ V) across length (L, in feet) are:
           </p>
-          <Formula>{"R_{loop} = \frac{2 \times L \times R_{1000}}{1,000}, \quad \Delta V = I \times R_{loop}"}</Formula>
+          <Formula>{"R_{loop} = \\frac{2 \\times L \\times R_{1000}}{1,000}, \\quad \\Delta V = I \\times R_{loop}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             The percentage voltage drop (\%VD) and Joule power dissipation (P_loss, in Watts) within the conductors are:
           </p>
-          <Formula>{"\%VD = \left( \frac{\Delta V}{V_{source}} \right) \times 100, \quad P_{loss} = I^2 \times R_{loop}"}</Formula>
+          <Formula>{"\\%VD = \\left( \\frac{\\Delta V}{V_{source}} \\right) \\times 100, \\quad P_{loss} = I^2 \\times R_{loop}"}</Formula>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
             For three-phase feeder voltage drop calculations, reference our <Link href="/calculators/electronics/three-phase-power-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">three phase power calculator</Link> and calculate solar PV array wiring in our <Link href="/calculators/electronics/solar-panel-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">solar panel calculator</Link>.
           </p>

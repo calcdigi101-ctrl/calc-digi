@@ -19,7 +19,7 @@ export default function Page() {
       intro="Analyze your estimated Social Security retirement benefits across claiming ages 62 to 70. Model lifetime cumulative payouts, delayed retirement credits, and actuarial break-even ages under current Social Security Administration formulas."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      mathExpression="\text{Benefit} = \text{PIA} \times (1 - \text{Reduction}_{<\text{FRA}}) \quad \text{or} \quad \text{Benefit} = \text{PIA} \times (1 + 0.08 \times (\text{Age} - \text{FRA}))"
+      mathExpression="\\text{Benefit} = \\text{PIA} \\times (1 - \\text{Reduction}_{<\\text{FRA}}) \\quad \\text{or} \\quad \\text{Benefit} = \\text{PIA} \\times (1 + 0.08 \\times (\\text{Age} - \\text{FRA}))"
       article={
         <>
           <h2>Direct Answer: How Claiming Age Transforms Social Security Benefits</h2>
@@ -37,18 +37,18 @@ export default function Page() {
             The Social Security Administration (SSA) derives your baseline PIA by indexing your top 35 earning years to wage growth, calculating your <strong>Average Indexed Monthly Earnings (AIME)</strong>, and applying three progressive actuarial &ldquo;bend points&rdquo;:
           </p>
 
-          <Formula>{"\text{PIA} = 0.90 \times \min(\text{AIME}, b_1) + 0.32 \times \max(0, \min(\text{AIME}, b_2) - b_1) + 0.15 \times \max(0, \text{AIME} - b_2)"}</Formula>
+          <Formula>{"\\text{PIA} = 0.90 \\times \\min(\\text{AIME}, b_1) + 0.32 \\times \\max(0, \\min(\\text{AIME}, b_2) - b_1) + 0.15 \\times \\max(0, \\text{AIME} - b_2)"}</Formula>
           <p>
-            For tax year 2024, the statutory bend points are <Formula>{"b_1 = \$1{,}174"}</Formula> and <Formula>{"b_2 = \$7{,}078"}</Formula>.
+            For tax year 2024, the statutory bend points are <Formula>{"b_1 = \\$1{,}174"}</Formula> and <Formula>{"b_2 = \\$7{,}078"}</Formula>.
           </p>
           <p>
             Depending on your elected claiming age relative to Full Retirement Age (FRA = 67), the SSA applies exact actuarial percentage adjustments:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 mb-4">
-            <li><strong>Claiming at Age 62 (Early):</strong> <Formula>{"\text{Benefit} = \text{PIA} \times 0.700 \text{ (30.0\% permanent reduction)}"}</Formula></li>
-            <li><strong>Claiming at Age 65 (Mid-Early):</strong> <Formula>{"\text{Benefit} = \text{PIA} \times 0.867 \text{ (13.3\% permanent reduction)}"}</Formula></li>
-            <li><strong>Claiming at Age 67 (FRA):</strong> <Formula>{"\text{Benefit} = \text{PIA} \times 1.000 \text{ (100.0\% base benefit)}"}</Formula></li>
-            <li><strong>Claiming at Age 70 (Delayed Maximum):</strong> <Formula>{"\text{Benefit} = \text{PIA} \times 1.240 \text{ (24.0\% permanent increase)}"}</Formula></li>
+            <li><strong>Claiming at Age 62 (Early):</strong> <Formula>{"\\text{Benefit} = \\text{PIA} \\times 0.700 \\text{ (30.0\\% permanent reduction)}"}</Formula></li>
+            <li><strong>Claiming at Age 65 (Mid-Early):</strong> <Formula>{"\\text{Benefit} = \\text{PIA} \\times 0.867 \\text{ (13.3\\% permanent reduction)}"}</Formula></li>
+            <li><strong>Claiming at Age 67 (FRA):</strong> <Formula>{"\\text{Benefit} = \\text{PIA} \\times 1.000 \\text{ (100.0\\% base benefit)}"}</Formula></li>
+            <li><strong>Claiming at Age 70 (Delayed Maximum):</strong> <Formula>{"\\text{Benefit} = \\text{PIA} \\times 1.240 \\text{ (24.0\\% permanent increase)}"}</Formula></li>
           </ul>
 
           <h3>Step-by-Step Numerical Calculation Walkthrough</h3>
@@ -58,19 +58,19 @@ export default function Page() {
           <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 mb-4">
             <li>
               <strong>Option A: Claim at Age 62.</strong> Applying the early claiming formula:
-              <Formula>{"\text{Monthly Check} = \$2{,}500 \times 0.70 = \$1{,}750.00 \text{ / month (\$21,000 / year)}"}</Formula>
+              <Formula>{"\\text{Monthly Check} = \\$2{,}500 \\times 0.70 = \\$1{,}750.00 \\text{ / month (\\$21,000 / year)}"}</Formula>
             </li>
             <li>
               <strong>Option B: Claim at FRA (Age 67).</strong> Baseline entitlement:
-              <Formula>{"\text{Monthly Check} = \$2{,}500 \times 1.00 = \$2{,}500.00 \text{ / month (\$30,000 / year)}"}</Formula>
+              <Formula>{"\\text{Monthly Check} = \\$2{,}500 \\times 1.00 = \\$2{,}500.00 \\text{ / month (\\$30,000 / year)}"}</Formula>
             </li>
             <li>
               <strong>Option C: Delay to Age 70.</strong> Applying delayed retirement credits:
-              <Formula>{"\text{Monthly Check} = \$2{,}500 \times 1.24 = \$3{,}100.00 \text{ / month (\$37,200 / year)}"}</Formula>
+              <Formula>{"\\text{Monthly Check} = \\$2{,}500 \\times 1.24 = \\$3{,}100.00 \\text{ / month (\\$37,200 / year)}"}</Formula>
             </li>
             <li>
-              <strong>Step 4: Solve for Actuarial Break-Even Age (62 vs 67).</strong> At age 67, the age 62 claimer has collected 60 checks totaling <Formula>{"\$1{,}750 \times 60 = \$105{,}000"}</Formula>. The age 67 check is $750/month larger. Dividing head start by monthly premium:
-              <Formula>{"\text{Break-Even Months} = \frac{\$105{,}000}{\$750} = 140 \text{ months (11.67 years)} \rightarrow \text{Break-Even Age} = 78.7 \text{ years}"}</Formula>
+              <strong>Step 4: Solve for Actuarial Break-Even Age (62 vs 67).</strong> At age 67, the age 62 claimer has collected 60 checks totaling <Formula>{"\\$1{,}750 \\times 60 = \\$105{,}000"}</Formula>. The age 67 check is $750/month larger. Dividing head start by monthly premium:
+              <Formula>{"\\text{Break-Even Months} = \\frac{\\$105{,}000}{\\$750} = 140 \\text{ months (11.67 years)} \\rightarrow \\text{Break-Even Age} = 78.7 \\text{ years}"}</Formula>
             </li>
             <li>
               <strong>Step 5: Solve for Break-Even Age (62 vs 70).</strong> Between ages 62 and 70, the early claimer collects $168,000. The age 70 check is $1,350/month higher ($3,100 vs $1,750). Break-even occurs in 124.4 months, at <strong>age 80.4</strong>. Living past age 80.4 makes delaying to 70 overwhelmingly more lucrative.
