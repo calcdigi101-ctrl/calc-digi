@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { CalculatorPage, Editorial, Faq, JsonLd, RelatedLinks } from "./shell";
 import { EmbedWidgetBox } from "./EmbedWidgetBox";
+import { FinancePartnerSlot } from "./FinancePartnerSlot";
 import { SITE_URL } from "@/lib/site";
 import { MATH_SOLVERS, type MathSolverConfig } from "@/lib/mathSolvers";
 import { getCompleteCalculatorFaqs } from "@/lib/calcFaqs";
@@ -329,6 +330,9 @@ export function CalcPage({
           {children}
         </Suspense>
         {showEmbedBox ? <EmbedWidgetBox title={breadcrumbLabel || title} slug={path} /> : null}
+        {category.href === "/pages/finance" ? (
+          <FinancePartnerSlot calcPath={path} calcTitle={breadcrumbLabel || title} />
+        ) : null}
         {siblingCalculators.length ? (
           <section className="fx-no-print mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-4 flex items-center justify-between">

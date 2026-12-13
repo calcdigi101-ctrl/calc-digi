@@ -966,7 +966,7 @@ export function PercentageCalculator() {
           ) : (
             <>
           {/* Top Hero Metric and Pill Badge (Exact Reference Style) */}
-          <div>
+          <div aria-live="polite" aria-atomic="true">
             <div className="flex items-center gap-3 flex-wrap">
               <span className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-none">
                 {mode === "part_of_whole" && formatNum(r1)}

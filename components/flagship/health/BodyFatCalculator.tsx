@@ -491,7 +491,7 @@ export function BodyFatCalculator() {
           </div>
 
           {/* Primary Hero Display */}
-          <div className="mb-4">
+          <div className="mb-4" role="status" aria-live="polite" aria-atomic="true">
             <div className="text-xs text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1">
               <Activity className="w-3.5 h-3.5 text-emerald-500" />
               <span>Estimated Body Fat Percentage:</span>

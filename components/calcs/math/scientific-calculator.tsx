@@ -110,6 +110,31 @@ export default function ScientificCalculator() {
   const [showKeyboardHelp, setShowKeyboardHelp] = useState(false);
   const finalVal = evaluatedVal ?? (Number(display) || 0);
 
+  // Sync ?q= and ?angle= URL params cleanly without forcing SSR bailout
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const p = new URLSearchParams(window.location.search);
+    const qParam = p.get("q");
+    const angleParam = p.get("angle");
+    const initialAngle: AngleMode =
+      angleParam === "rad" || angleParam === "grad" || angleParam === "deg" ? angleParam : angleMode;
+    if (angleParam === "rad" || angleParam === "grad" || angleParam === "deg") {
+      setAngleMode(angleParam);
+    }
+    if (qParam && qParam.trim()) {
+      const sanitized = qParam.trim();
+      setExpr(sanitized);
+      try {
+        const res = evaluate(sanitized, { angle: initialAngle, ans: 0, mem: 0 });
+        setEvaluatedVal(res);
+        setDisplay(formatResult(res));
+        setLastAns(res);
+      } catch {
+        setDisplay(sanitized);
+      }
+    }
+  }, []);
+
   // Sound generator
   const playClick = () => {
     if (!soundEnabled || typeof window === "undefined") return;
@@ -208,6 +233,12 @@ export default function ScientificCalculator() {
         { expr: sanitized, result: formatted, val: res, time: timeStr },
         ...prev.slice(0, 24)
       ]);
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("q", sanitized);
+        url.searchParams.set("angle", angleMode);
+        window.history.replaceState({}, "", url.toString());
+      }
     } catch (err) {
       if (err instanceof CalcError) {
         setDisplay(err.message.includes("Cannot divide") || err.message.includes("Domain") ? "Math ERROR" : "Syntax ERROR");
@@ -472,7 +503,12 @@ export default function ScientificCalculator() {
               </div>
 
               {/* Line 2: Large Right-Aligned Result Line */}
-              <div className="text-right text-3xl sm:text-5xl font-black text-white tracking-tight overflow-x-auto no-scrollbar py-1">
+              <div
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                className="text-right text-3xl sm:text-5xl font-black text-white tracking-tight overflow-x-auto no-scrollbar py-1"
+              >
                 {display}
               </div>
             </div>

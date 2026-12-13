@@ -78,6 +78,10 @@ select::-ms-expand {
 :where(.fx) :where(table) {
   border-collapse: collapse;
 }
+:where(.fx) :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
 
 /* Legacy article HTML rendered inside <Editorial> */
 .fx-prose table {
@@ -176,16 +180,20 @@ select::-ms-expand {
   [id*="ai-panel"],
   [role="dialog"],
   nav[aria-label="Breadcrumb"],
-  h1:not(.fx-invoice-document h1),
-  p.max-w-3xl,
-  article,
-  .fx-editorial,
-  .fx-prose,
-  section[aria-labelledby*="faq"],
   .fx-related-links,
   .fx-print-invoice-header,
-  .fx-print-invoice-footer,
-  .fx-web-tool {
+  .fx-print-invoice-footer {
+    display: none !important;
+  }
+
+  /* When a calculator page includes an official invoice document, print the crisp invoice only */
+  body:has(.fx-invoice-document) h1:not(.fx-invoice-document h1),
+  body:has(.fx-invoice-document) p.max-w-3xl,
+  body:has(.fx-invoice-document) article,
+  body:has(.fx-invoice-document) .fx-editorial,
+  body:has(.fx-invoice-document) .fx-prose,
+  body:has(.fx-invoice-document) section[aria-labelledby*="faq"],
+  body:has(.fx-invoice-document) .fx-web-tool {
     display: none !important;
   }
 
