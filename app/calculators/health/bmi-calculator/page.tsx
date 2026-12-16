@@ -8,13 +8,13 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { WHO_CLASSES } from "@/lib/bmi";
 
 const PATH = "/calculators/health/bmi-calculator";
-const TITLE = "BMI Calculator: Adult Index & Chart";
-const FULL_TITLE = "BMI Calculator: Adult Index & Chart | CalcDigi";
+const TITLE = "BMI Calculator: Are You Overweight? Check Free, No Ads";
+const FULL_TITLE = TITLE;
 const DESCRIPTION =
-  "Calculate your Body Mass Index (BMI) instantly using US or metric units. Includes official WHO healthy weight ranges and category chart.";
+  "Free BMI calculator with no ads. Enter height and weight to see your BMI and category in seconds, with a clear guide to what the number means.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {

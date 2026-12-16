@@ -377,10 +377,15 @@ export function CalcPage({
   );
 }
 
-export function calcMetadata(path: string, title: string, description: string): Metadata {
+export function calcMetadata(
+  path: string,
+  title: string,
+  description: string,
+  options?: { absoluteTitle?: boolean }
+): Metadata {
   const ogImage = getCalcOgUrl(path);
   return {
-    title,
+    title: options?.absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

@@ -6,11 +6,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { GeometryShapeVisualizerChart } from "@/components/flagship/math/editorial-charts/GeometryShapeVisualizerChart";
 
 const PATH = "/calculators/math/volume-calculator";
-const TITLE = "Volume Calculator";
+const TITLE = "Volume Calculator: Cube, Sphere, Cylinder and More";
 const DESCRIPTION =
-  "Free online volume calculator. Calculate 3D capacity and liquid volume for cubes, rectangular tanks, cylinders, spheres, cones, capsules, and pyramids.";
+  "Free volume calculator with no ads. Work out the volume of cubes, spheres, cylinders and cones instantly, with formulas and examples.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const FAQ_ITEMS = [
   {
