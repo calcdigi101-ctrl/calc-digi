@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { IdealWeightFormulaChart } from "@/components/flagship/health/editorial-charts";
 
 const PATH = "/calculators/health/ideal-weight-calculator";
-const TITLE = "Ideal Weight Calculator";
+const TITLE = "Ideal Weight Calculator: What Should You Weigh?";
 const DESCRIPTION =
-  "Free ideal weight calculator: determine your optimal body weight across Devine, Robinson, Miller, and Hamwi clinical equations with WHO healthy BMI boundaries.";
+  "Free ideal weight calculator, no ads. See your healthy weight range by height, age and gender, with the formulas explained in plain words.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (

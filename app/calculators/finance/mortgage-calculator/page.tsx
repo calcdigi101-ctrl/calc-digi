@@ -7,12 +7,12 @@ import { CalcPage } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 
 const PATH = "/calculators/finance/mortgage-calculator";
-const TITLE = "Mortgage Calculator: Monthly Payment, Taxes & PMI";
+const TITLE = "Mortgage Calculator: Monthly Payment, Taxes, Insurance";
 const DESCRIPTION =
-  "Free mortgage calculator. Calculate exact monthly payments with principal, interest, property taxes, home insurance, and PMI. Compare 15 vs 30-year loans.";
+  "Free mortgage calculator with no ads. Estimate your monthly payment with taxes, insurance and interest, and see the full repayment breakdown.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {

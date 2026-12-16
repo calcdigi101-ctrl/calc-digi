@@ -6,13 +6,13 @@ import { CalcPage } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 
 const PATH = "/calculators/math/percentage-calculator";
-const TITLE = "Percentage Calculator: Percent & Change";
-const FULL_TITLE = "Percentage Calculator: Percent & Change | CalcDigi";
+const TITLE = "Percentage Calculator: % of a Number, Change, Discount";
+const FULL_TITLE = TITLE;
 const DESCRIPTION =
-  "Free online percentage calculator. Instantly find percent of a number, percentage increase or decrease, and reverse discounts with steps.";
+  "Free percentage calculator with no ads. Find percent of a number, percentage change and discounts instantly, with worked examples. No sign up needed.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {

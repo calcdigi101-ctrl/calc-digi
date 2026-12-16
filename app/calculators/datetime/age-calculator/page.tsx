@@ -6,12 +6,12 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { LifeStageChronologicalDistributionChart } from "@/components/flagship/datetime/editorial-charts";
 
 const PATH = "/calculators/datetime/age-calculator";
-const TITLE = "Age Calculator: Exact Years, Months, Days, and Hours";
+const TITLE = "Age Calculator: Exact Age in Years, Months and Days";
 const DESCRIPTION =
-  "Calculate your exact age in years, months, weeks, days, and minutes from your date of birth. Includes upcoming birthday countdown.";
+  "Free age calculator, no ads. Find your exact age in years, months and days from your date of birth, plus days until your next birthday.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {

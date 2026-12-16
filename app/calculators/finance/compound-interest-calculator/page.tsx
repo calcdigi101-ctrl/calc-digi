@@ -5,12 +5,12 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { CompoundInterestGrowthTrajectoryChart } from "@/components/flagship/finance/editorial-charts";
 
 const PATH = "/calculators/finance/compound-interest-calculator";
-const TITLE = "Compound Interest Calculator: APY & Growth";
+const TITLE = "Compound Interest Calculator: Watch Your Money Grow";
 const DESCRIPTION =
-  "Free compound interest calculator. Calculate investment growth with regular deposits, compounding frequency, and inflation-adjusted total returns.";
+  "Free compound interest calculator, no ads. See how savings grow with monthly deposits and interest, with a year by year breakdown.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {

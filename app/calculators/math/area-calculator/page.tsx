@@ -6,11 +6,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { GeometryShapeVisualizerChart } from "@/components/flagship/math/editorial-charts/GeometryShapeVisualizerChart";
 
 const PATH = "/calculators/math/area-calculator";
-const TITLE = "Area Calculator";
+const TITLE = "Area Calculator: Square, Circle, Triangle and More";
 const DESCRIPTION =
-  "Free online area calculator. Calculate area of rectangles, squares, triangles, circles, trapezoids, parallelograms, ellipses, and irregular polygons.";
+  "Free area calculator with no ads. Find the area of squares, circles, triangles and more, with formulas and worked examples shown step by step.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const FAQ_ITEMS = [
   {

@@ -13,13 +13,13 @@ import "katex/dist/katex.min.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.calcdigi.com"),
   title: {
-    default: `Calc Digi: Free Online Calculator & ${TOTAL_CALCULATOR_COUNT} Tools | CalcDigi`,
+    default: `Free Online Calculators: ${TOTAL_CALCULATOR_COUNT} Tools, No Ads | CalcDigi`,
     template: "%s | CalcDigi",
   },
-  description: `Calc Digi (CalcDigi) offers a free online calculator and ${TOTAL_CALCULATOR_COUNT} tools for finance, math, study hours, and health. Instant answers, zero ads.`,
+  description: `${TOTAL_CALCULATOR_COUNT} free calculators for health, finance, math and daily life. No ads, no sign up, instant results in your browser. Check your numbers on CalcDigi.`,
   openGraph: {
-    title: `Calc Digi: Free Online Calculator & ${TOTAL_CALCULATOR_COUNT} Tools | CalcDigi`,
-    description: `Calc Digi (CalcDigi) offers a free online calculator and ${TOTAL_CALCULATOR_COUNT} tools for finance, math, study hours, and health. Instant answers, zero ads.`,
+    title: `Free Online Calculators: ${TOTAL_CALCULATOR_COUNT} Tools, No Ads | CalcDigi`,
+    description: `${TOTAL_CALCULATOR_COUNT} free calculators for health, finance, math and daily life. No ads, no sign up, instant results in your browser. Check your numbers on CalcDigi.`,
     type: "website",
     url: "https://www.calcdigi.com",
     siteName: "CalcDigi",
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Calc Digi: Free Online Calculator & ${TOTAL_CALCULATOR_COUNT} Tools | CalcDigi`,
-    description: `Calc Digi (CalcDigi) offers a free online calculator and ${TOTAL_CALCULATOR_COUNT} tools for finance, math, study hours, and health. Instant answers, zero ads.`,
+    title: `Free Online Calculators: ${TOTAL_CALCULATOR_COUNT} Tools, No Ads | CalcDigi`,
+    description: `${TOTAL_CALCULATOR_COUNT} free calculators for health, finance, math and daily life. No ads, no sign up, instant results in your browser. Check your numbers on CalcDigi.`,
     images: ["/og-image.png"],
   },
   verification: {

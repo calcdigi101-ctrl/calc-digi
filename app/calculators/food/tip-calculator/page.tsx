@@ -6,12 +6,12 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { HospitalityTipPercentageBenchmarkChart } from "@/components/flagship/food/editorial-charts";
 
 const PATH = "/calculators/food/tip-calculator";
-const TITLE = "Tip Calculator: Fast Bill Split & Pre-Tax Gratuity";
+const TITLE = "Tip Calculator: How Much to Tip? Split the Bill Free";
 const DESCRIPTION =
-  "Free restaurant tip calculator. Instantly calculate pre-tax gratuity, split the bill evenly between friends, and add local sales tax with zero math errors.";
+  "Free tip calculator, no ads. Work out the tip and split the bill between friends in seconds, with a quick guide on tipping percentages.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
