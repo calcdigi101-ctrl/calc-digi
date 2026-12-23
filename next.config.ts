@@ -104,6 +104,7 @@ const nextConfig: NextConfig = {
       { source: "/calculators/everyday/pace-calculator", destination: "/calculators/health/pace-calculator", permanent: true },
       { source: "/calculators/time/exact-age-calculator", destination: "/calculators/datetime/age-calculator", permanent: true },
       { source: "/calculators/engineering/heat-loss-calculator", destination: "/calculators/engineering/heat-transfer-calculator", permanent: true },
+      { source: "/calculators/sales-tax-calculator", destination: "/calculators/business/sales-tax-calculator", permanent: true },
     ];
   },
 };

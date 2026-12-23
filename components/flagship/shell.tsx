@@ -12,6 +12,7 @@ export function CalculatorPage({
   crumbs,
   title,
   intro,
+  callout,
   canonicalUrl,
   author,
   lastUpdated,
@@ -21,6 +22,7 @@ export function CalculatorPage({
   crumbs: { href?: string; label: string }[];
   title: string;
   intro: ReactNode;
+  callout?: string;
   canonicalUrl?: string;
   author?: { name: string; url?: string };
   lastUpdated?: string;
@@ -74,6 +76,11 @@ export function CalculatorPage({
             {title}
           </h1>
           <p className="mt-2 max-w-3xl text-sm sm:text-base text-slate-600 dark:text-slate-400">{intro}</p>
+          {callout ? (
+            <p className="mt-2.5 max-w-3xl rounded-lg border border-emerald-200/80 bg-emerald-50/70 px-3.5 py-2 text-xs sm:text-sm font-medium text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200">
+              {callout}
+            </p>
+          ) : null}
           {/* E-E-A-T Freshness & Authorship Trust Line */}
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
             <span className="inline-flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">

@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { SleepArchitectureCyclesChart } from "@/components/flagship/health/editorial-charts/SleepArchitectureCyclesChart";
 
 const PATH = "/calculators/health/sleep-calculator";
-const TITLE = "Sleep Calculator";
+const TITLE = "Sleep Calculator: Best Bedtime by 90 Minute Cycles";
 const DESCRIPTION =
-  "Find the optimal bedtime and wake-up times based on natural 90-minute ultradian sleep cycles. Prevent sleep inertia grogginess and wake up alert and fully.";
+  "Enter your wake up time to get bedtimes by 90 minute sleep cycles, so you wake clear, not groggy. Free sleep calculator, no ads, no sign up.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const SLEEP_STAGES_TABLE = [
   {
@@ -54,8 +54,27 @@ export default function SleepPage() {
       category={{ href: "/pages/health", label: "Health & Fitness" }}
       title="Sleep Calculator"
       intro="Optimize your bedtime and wake times using the neurobiology of 90-minute ultradian sleep cycles. Align your alarm with light sleep or REM boundaries to eliminate morning sleep inertia."
+      callout="A search answer can say sleep 8 hours. Here you can enter your exact wake up time and get bedtimes that end a full cycle."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-23"
+      exactFaq={true}
+      faq={[
+        {
+          q: "What time should I sleep if I wake at 7 AM?",
+          a: "Counting back 90 minute cycles plus about 15 minutes to fall asleep gives 11:15 PM for 5 cycles or 9:45 PM for 6 cycles. Enter your wake time here for yours.",
+        },
+        {
+          q: "Why do I feel groggy after 8 hours of sleep?",
+          a: "Waking mid cycle often causes grogginess. Aligning wake up with the end of a 90 minute cycle usually feels clearer.",
+        },
+        {
+          q: "How many sleep cycles do I need?",
+          a: "Most adults do well on 5 or 6 cycles, about 7.5 to 9 hours. Try both bedtimes here and keep the one that leaves you alert.",
+        },
+      ]}
       mathExpression="\\text{Target Wake Time} = \\text{Bedtime} + \\text{Latency (15 min)} + N \\cdot 90 \\text{ min}"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
@@ -228,7 +247,7 @@ export default function SleepPage() {
         <section className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
           <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Related Clinical &amp; Metabolic Companion Tools</h3>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Restorative sleep is fundamental for autonomic recovery, metabolic regulation, and vascular control. Track resting cardiovascular strain with our <a href="/calculators/health/blood-pressure-calculator">Blood Pressure Calculator</a>, balance resting metabolic burn with the <a href="/calculators/health/bmr-calculator">BMR Calculator</a>, coordinate eating windows with the <a href="/calculators/health/intermittent-fasting-calculator">Intermittent Fasting Calculator</a>, and monitor autonomic recovery using the <a href="/calculators/health/heart-rate-zone-calculator">Heart Rate Zone Calculator</a>.
+            Restorative sleep is fundamental for autonomic recovery, metabolic regulation, and vascular control. Track resting cardiovascular strain with our <a href="/calculators/health/blood-pressure-calculator">Blood Pressure Calculator</a>, balance resting metabolic burn with the <a href="/calculators/health/bmr-calculator">BMR Calculator</a>, plan nutrition targets with our <a href="/calculators/health/calorie-calculator">daily calorie calculator</a>, check body composition with the <a href="/calculators/health/bmi-calculator">BMI calculator</a>, coordinate eating windows with the <a href="/calculators/health/intermittent-fasting-calculator">Intermittent Fasting Calculator</a>, and monitor autonomic recovery using the <a href="/calculators/health/heart-rate-zone-calculator">Heart Rate Zone Calculator</a>.
           </p>
         </section>
               </>

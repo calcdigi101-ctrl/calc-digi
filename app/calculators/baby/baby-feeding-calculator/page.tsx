@@ -1,43 +1,16 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import BabyFeedingCalculator from "@/components/calcs/baby/baby-feeding-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { InfantFeedingVolumeTimelineChart } from "@/components/flagship/baby/editorial-charts";
 
 const PATH = "/calculators/baby/baby-feeding-calculator";
-const TITLE = "Baby Feeding Calculator";
+const TITLE = "Baby Feeding Calculator: Oz by Age and Weight | CalcDigi";
 const DESCRIPTION =
-  "Calculate daily formula and breast milk volume by baby weight and age using the American Academy of Pediatrics (AAP) 2. 5 oz/lb clinical rule.";
+  "Enter age and weight to get daily milk ounces and a feeding schedule for your newborn. Based on AAP guidance, free with no ads and no sign up.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/og-image.png"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/baby/due-date-calculator", icon: "👶", name: "Pregnancy Due Date Calculator" },
@@ -48,28 +21,16 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "How much formula or expressed breast milk does a baby need daily?",
-    a: "The American Academy of Pediatrics (AAP) standard clinical guideline recommends 2.5 ounces (approx. 74 ml) of formula or breast milk per pound of infant body weight per day (equivalent to 150 to 160 ml per kilogram). For example, a 10-pound baby typically needs around 25 ounces daily, divided across 6 to 8 feedings depending on their age.",
+    q: "How many ounces should a 1 month old eat?",
+    a: "Around 3 to 4 ounces per feed, 6 to 8 times a day, but weight matters more than age. Enter both for a personal amount.",
   },
   {
-    q: "Can an infant drink too much formula or breast milk?",
-    a: "While breastfed infants self-regulate intake at the breast, bottle-fed infants can be inadvertently overfed due to rapid flow nipples or pressure to finish bottles. Most pediatricians recommend a maximum ceiling of 32 ounces (960 ml) of formula in 24 hours. If an infant demands more than 32 ounces, consult your pediatrician, as it may signal a growth spurt or readiness for complementary solid foods.",
+    q: "How often should a newborn feed?",
+    a: "Every 2 to 3 hours, about 8 to 12 times in 24 hours in the first weeks.",
   },
   {
-    q: "How do I know my newborn is getting enough milk?",
-    a: "Objective clinical signs of adequate hydration and caloric intake include: 6 or more wet diapers with pale urine per 24 hours after day 5; steady weight gain of 20 to 30 grams daily after the initial postpartum weight drop; alert and content behavior between feeds; and audible swallowing during feeding.",
-  },
-  {
-    q: "What causes cluster feeding and how should parents handle it?",
-    a: "Cluster feeding occurs when an infant demands feeds every 30 to 60 minutes over a concentrated few hours (frequently during evening witching hours). This normal developmental behavior stimulates maternal prolactin production, increases breast milk supply, and coincides with rapid brain and physical growth spurts at 2 to 3 weeks, 6 weeks, and 3 months.",
-  },
-  {
-    q: "When and how should complementary solid foods be introduced?",
-    a: "Both the AAP and World Health Organization (WHO) recommend starting solid foods around 6 months of age when the infant demonstrates developmental readiness: sitting with minimal support, holding the head steady, and losing the tongue-thrust reflex. Breast milk or infant formula remains the primary caloric foundation through 12 months.",
-  },
-  {
-    q: "How long can prepared infant formula safely stay at room temperature?",
-    a: "According to the CDC, freshly prepared powdered formula is safe at room temperature for up to 2 hours. If the baby's mouth touches the bottle nipple, bacteria from infant saliva enter the milk; the unfinished bottle must be discarded within 1 hour. Unused bottles stored in the refrigerator must be consumed within 24 hours.",
+    q: "Does formula amount differ from breast milk?",
+    a: "Daily totals are similar. The calculator gives ounces per day and per feed for either.",
   },
 ];
 
@@ -82,6 +43,9 @@ export default function BabyFeedingPage() {
       intro="Determine optimal daily milk volume and per-feed bottle sizes tailored to your infant's weight and developmental age. Built upon AAP pediatric nutritional guidelines and anatomical stomach capacity progression."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-23"
+      exactFaq={true}
       faq={FAQ_ITEMS}
       related={RELATED_CALCULATORS}
       article={
@@ -203,7 +167,7 @@ export default function BabyFeedingPage() {
 
           <h2>Complementary Foods Introduction (The 6-Month Mark)</h2>
           <p>
-            Around 6 months of age, maternal iron stores accumulated during gestation begin depleting. The introduction of complementary foods at this milestone provides critical bioavailable iron and zinc. Single-ingredient iron-fortified baby cereals, pureed meats, mashed avocados, and steamed root vegetables are ideal initial choices. When preparing for daycare enrollment, coordinate your child&apos;s bottle schedule with center staff using our <a href="/calculators/baby/childcare-cost-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">childcare cost calculator</a> and factor recurring monthly formula purchases into your <a href="/calculators/finance/budget-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">family household budget calculator</a>.
+            Around 6 months of age, maternal iron stores accumulated during gestation begin depleting. The introduction of complementary foods at this milestone provides critical bioavailable iron and zinc. Single-ingredient iron-fortified baby cereals, pureed meats, mashed avocados, and steamed root vegetables are ideal initial choices. When preparing for daycare enrollment, coordinate your child&apos;s bottle schedule with center staff using our <a href="/calculators/baby/childcare-cost-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">childcare cost calculator</a>, factor recurring monthly formula purchases into your <a href="/calculators/finance/budget-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">family household budget calculator</a>, or browse <a href="/pages/baby" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">all baby calculators</a>.
           </p>
         </>
       }

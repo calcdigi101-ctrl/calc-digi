@@ -1,43 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CollegeCostCalculatorComponent from "@/components/calcs/education/college-cost-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { CollegeCostOfAttendanceBreakdownChart } from "@/components/flagship/education/editorial-charts";
 
 const PATH = "/calculators/education/college-cost-calculator";
-const TITLE = "College Cost Calculator";
+const TITLE = "College Cost Calculator: 4 Year Net Price After Aid";
 const DESCRIPTION =
-  "Calculate full college Cost of Attendance (COA), direct vs indirect expenses, net price after scholarships, and 4-year cumulative tuition projections.";
+  "Enter tuition, housing and aid to see your real 4 year net price, not the sticker price. Free college cost calculator, no ads, no sign up.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/og-image.png"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/education/gpa-calculator", icon: "🎓", name: "GPA Calculator (4.0 Scale)" },
@@ -48,20 +21,16 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "What is the difference between Sticker Price and Net Price in higher education?",
-    a: "Sticker Price is the published total Cost of Attendance (COA) set by the university, encompassing tuition, mandatory fees, on-campus housing, and meal plans. In contrast, Net Price is the actual out-of-pocket amount a family pays after deducting non-repayable gift aid (federal Pell grants, state grants, and institutional merit scholarships). Most undergraduate families pay significantly less than the sticker price.",
+    q: "How much will college really cost me over 4 years?",
+    a: "Add tuition, housing, food and books for one year, subtract grants and scholarships, then multiply by 4. Enter your numbers here for your net price.",
   },
   {
-    q: "What components constitute the official Cost of Attendance (COA)?",
-    a: "Under the Higher Education Act, federal Cost of Attendance (COA) includes Direct Costs billed directly by the institution (tuition, fees, room, and board) plus Indirect Costs managed by the student (textbooks, course supplies, personal hygiene, health insurance, and local/regional transportation).",
+    q: "What is net price versus sticker price?",
+    a: "Sticker price is the published cost. Net price is what remains after aid you do not repay. This calculator shows both side by side.",
   },
   {
-    q: "How fast is college tuition inflating compared to standard consumer prices?",
-    a: "Historically, higher education tuition inflation has averaged between 3.5% and 5.0% annually, routinely outpacing standard Consumer Price Index (CPI) inflation by 1.5% to 2.0%. Over a 4-year degree program, compounding tuition increases can add $4,000 to $18,000 in additional cumulative educational expenses.",
-  },
-  {
-    q: "How does the Student Aid Index (SAI) affect financial aid packages?",
-    a: "The Student Aid Index (SAI), which replaced the Expected Family Contribution (EFC) on the modernized FAFSA, is an eligibility index number calculated from family adjusted gross income, taxed assets, and household size. Financial need is determined by subtracting your SAI from the college's published COA (Financial Need = COA - SAI).",
+    q: "How much should I save each month for college?",
+    a: "Divide the amount you still need by the months left. Enter your target and timeline here to get a monthly savings number.",
   },
 ];
 
@@ -70,15 +39,22 @@ export default function CollegeCostCalculatorPage() {
     <CalcPage
       path={PATH}
       intro={DESCRIPTION}
+      callout="A search answer can quote average tuition. Here you can enter your college costs and scholarships to see what you will actually pay over 4 years."
       category={{ href: "/pages/education", label: "Education & School" }}
-      title={TITLE}
+      title="College Cost Calculator"
+      schemaName="College Cost Calculator"
       description={DESCRIPTION}
+      appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-23"
+      exactFaq={true}
       related={RELATED_CALCULATORS}
       faq={FAQ_ITEMS}
       article={
         <>
           <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/40 dark:bg-amber-950/20 text-sm leading-relaxed mb-6">
-            <strong>Quick Academic Guidance:</strong> Planning undergraduate higher education financing requires calculating the comprehensive Cost of Attendance (COA), which encompasses direct billed expenses (tuition, fees, room, board) alongside indirect living expenses (books, transportation, personal items). Subtracting non-repayable gift aid reveals your true net price and borrowing requirements. Evaluate institutional merit aid using our <Link href="/calculators/education/scholarship-calculator" className="font-semibold text-amber-900 dark:text-amber-200 underline">scholarship calculator</Link> and project monthly repayment obligations with our <Link href="/calculators/education/student-loan-calculator" className="font-semibold text-amber-900 dark:text-amber-200 underline">student loan calculator</Link>.
+            <strong>Quick Academic Guidance:</strong> Planning undergraduate higher education financing requires calculating the comprehensive Cost of Attendance (COA), which encompasses direct billed expenses (tuition, fees, room, board) alongside indirect living expenses (books, transportation, personal items). Subtracting non-repayable gift aid reveals your true net price and borrowing requirements. Evaluate institutional merit aid using our <Link href="/calculators/education/scholarship-calculator" className="font-semibold text-amber-900 dark:text-amber-200 underline">scholarship calculator</Link>, project borrowing with our <Link href="/calculators/education/student-loan-calculator" className="font-semibold text-amber-900 dark:text-amber-200 underline">student loan repayment calculator</Link>, and plan monthly contributions in our <Link href="/calculators/finance/savings-calculator" className="font-semibold text-amber-900 dark:text-amber-200 underline">college savings calculator</Link>.
           </div>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

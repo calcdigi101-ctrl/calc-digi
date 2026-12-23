@@ -41,14 +41,25 @@ function copy(id: CategoryId) {
   return { cat, count, description, title };
 }
 
-export function categoryMetadata(id: CategoryId): Metadata {
-  const { title, description } = copy(id);
+export function categoryMetadata(
+  id: CategoryId,
+  overrides?: {
+    title?: string;
+    description?: string;
+    ogTitle?: string;
+    absoluteTitle?: boolean;
+  }
+): Metadata {
+  const { title: defaultTitle, description: defaultDescription } = copy(id);
   const path = categoryPath(id);
+  const title = overrides?.title ?? defaultTitle;
+  const description = overrides?.description ?? defaultDescription;
+  const ogTitle = overrides?.ogTitle ?? (overrides?.absoluteTitle ? title : `${title} | CalcDigi`);
   return {
-    title,
+    title: overrides?.absoluteTitle ? { absolute: title } : title,
     description,
     openGraph: {
-      title: `${title} | CalcDigi`,
+      title: ogTitle,
       description,
       type: "website",
       url: path,
@@ -64,7 +75,7 @@ export function categoryMetadata(id: CategoryId): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | CalcDigi`,
+      title: ogTitle,
       description,
       images: ["https://www.calcdigi.com/og-image.png"],
       creator: "@CalcDigi",
@@ -75,9 +86,24 @@ export function categoryMetadata(id: CategoryId): Metadata {
 }
 
 /** Landing page for one calculator category, generated from the calculator data. */
-export function CategoryLanding({ id, children }: { id: CategoryId; children?: ReactNode }) {
+export function CategoryLanding({
+  id,
+  collectionNameOverride,
+  overrideFaqs,
+  dateModifiedOverride,
+  children,
+}: {
+  id: CategoryId;
+  collectionNameOverride?: string;
+  overrideFaqs?: { q: string; a: string }[];
+  dateModifiedOverride?: string;
+  children?: ReactNode;
+}) {
   const { cat, count, description } = copy(id);
   const content = CATEGORY_CONTENT[id];
+  const resolvedFaqs = overrideFaqs ?? content?.faqs ?? [];
+  const resolvedCollectionName = collectionNameOverride || `${cat.label} Calculators`;
+  const resolvedDateModified = dateModifiedOverride || "2026-11-03";
   const [first, ...rest] = cat.label.split(" ");
   const url = `${SITE_URL}${categoryPath(id)}`;
 
@@ -91,11 +117,12 @@ export function CategoryLanding({ id, children }: { id: CategoryId; children?: R
     },
     {
       "@type": "CollectionPage",
-      name: `${cat.label} Calculators`,
+      name: resolvedCollectionName,
       description,
       url,
+      isPartOf: { "@type": "WebSite", name: "CalcDigi", url: `${SITE_URL}/` },
       datePublished: "2026-01-01",
-      dateModified: "2026-11-03",
+      dateModified: resolvedDateModified,
       author: {
         "@type": "Organization",
         name: "CalcDigi Editorial Team",
@@ -115,18 +142,18 @@ export function CategoryLanding({ id, children }: { id: CategoryId; children?: R
     },
   ];
 
-  if (content?.faqs?.length) {
+  if (resolvedFaqs.length) {
     graph.push({
       "@type": "FAQPage",
       "@id": `${url}#faq`,
       inLanguage: "en-US",
-      dateModified: "2026-11-03",
+      dateModified: resolvedDateModified,
       publisher: {
         "@type": "Organization",
         name: "CalcDigi",
         url: `${SITE_URL}/`,
       },
-      mainEntity: content.faqs.map((f) => ({
+      mainEntity: resolvedFaqs.map((f) => ({
         "@type": "Question",
         name: f.q,
         acceptedAnswer: {
@@ -234,7 +261,7 @@ export function CategoryLanding({ id, children }: { id: CategoryId; children?: R
                 </div>
               </div>
 
-              {content.faqs.length ? (
+              {resolvedFaqs.length ? (
                 <div className="mt-10 pt-8 border-t border-slate-100 dark:border-slate-800">
                   <div className="mb-6">
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -245,7 +272,7 @@ export function CategoryLanding({ id, children }: { id: CategoryId; children?: R
                     </p>
                   </div>
                   <div className="space-y-3">
-                    {content.faqs.map((faq, i) => (
+                    {resolvedFaqs.map((faq, i) => (
                       <details
                         key={i}
                         className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 transition-all [&_summary::-webkit-details-marker]:hidden"

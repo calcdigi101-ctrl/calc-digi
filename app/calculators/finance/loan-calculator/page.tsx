@@ -6,39 +6,11 @@ import { LoanAmortizationScheduleChart } from "@/components/flagship/finance/edi
 import { CommonLoanPaymentMatrix } from "@/components/calcs/finance/CommonLoanPaymentMatrix";
 
 const PATH = "/calculators/finance/loan-calculator";
-const CANONICAL_URL = "https://www.calcdigi.com/calculators/finance/loan-calculator";
-const TITLE = "Loan Payment Calculator: Monthly Pay and Amortization Schedule";
+const TITLE = "Loan Calculator: Monthly Payment and Total Interest";
 const DESCRIPTION =
-  "Calculate monthly loan payments, total interest costs, and view full amortization payoff schedules for personal, auto, and student loans.";
+  "Enter amount, rate and term to see monthly payment, total interest and payoff date, extra payments included. Free loan calculator, no ads.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: CANONICAL_URL },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: CANONICAL_URL,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=loan-calculator",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=loan-calculator"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -46,9 +18,16 @@ export default function Page() {
       path={PATH}
       category={{ href: "/pages/finance", label: "Finance" }}
       title="Loan Payment Calculator"
+      schemaName="Loan Calculator"
+      breadcrumbLabel="Loan Calculator"
       intro="Calculate exact monthly payments, total lifetime interest, and year-by-year amortization schedules for fixed-rate installment loans. Model accelerated payoffs with custom extra monthly principal contributions."
+      callout="A search answer can quote a sample payment. Here you can enter your rate and extra monthly payment to see how much interest you actually save."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-23"
+      exactFaq={true}
       showEmbedBox={true}
       mathExpression="M = P \\times \\left[ \\frac{r(1 + r)^n}{(1 + r)^n - 1} \\right]"
             article={
@@ -205,51 +184,23 @@ export default function Page() {
           <div className="space-y-3 pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
             <h3>Related Debt and Financing Solvers</h3>
             <p>
-              Compare financing options across our specialized debt architecture. Uncover vehicle depreciation with the <a href="/calculators/finance/auto-loan-calculator">Auto Loan Calculator</a>, evaluate real borrowing costs via the <a href="/calculators/finance/apr-calculator">APR Calculator</a>, model residential debt with the <a href="/calculators/finance/mortgage-calculator">Mortgage Calculator</a>, and eliminate multiple revolving balances with the <a href="/calculators/finance/debt-payoff-calculator">Debt Payoff Calculator</a>.
+              Compare financing options across our specialized debt architecture. Uncover vehicle depreciation with the <a href="/calculators/finance/auto-loan-calculator">Auto Loan Calculator</a>, evaluate real borrowing costs via the <a href="/calculators/finance/apr-calculator">APR Calculator</a>, model residential debt with the <a href="/calculators/finance/mortgage-calculator">mortgage calculator</a>, compare long-term savings growth in our <a href="/calculators/finance/compound-interest-calculator">compound interest calculator</a>, and eliminate multiple revolving balances with the <a href="/calculators/finance/debt-payoff-calculator">Debt Payoff Calculator</a>.
             </p>
           </div>
         </>
       }
-            faq={[
+      faq={[
         {
-          q: "How much is a monthly payment on a $50,000 loan for 5 years?",
-          a: "At a standard 7% interest rate, a $50,000 loan paid over 5 years (60 months) costs **$990.06 per month**. The total interest paid over the life of the loan is **$9,403.60**, making the total repayment amount **$59,403.60**.",
+          q: "What is the monthly payment on a $20,000 loan?",
+          a: "At 8% over 5 years it is about $406 a month. Enter your amount, rate and term here for your exact payment.",
         },
         {
-          q: "How do you calculate monthly loan payments manually?",
-          a: "Divide your annual interest rate by 12 to get the monthly rate (r). Multiply your loan term in years by 12 for total payments (n). Then use the amortization formula: M = P * [r(1+r)^n] / [(1+r)^n - 1].",
+          q: "How much interest will I pay in total?",
+          a: "Total interest is all payments minus the amount borrowed. This calculator shows it year by year so there are no surprises.",
         },
         {
-          q: "What is the difference between APR and Interest Rate on a loan?",
-          a: "The interest rate is the base cost of borrowing the principal balance annually, whereas the Annual Percentage Rate (APR) includes both the interest rate plus lender origination fees, closing costs, and administrative charges.",
-        },
-        {
-          q: "How does making extra payments accelerate loan payoff?",
-          a: "Because regular payments are structured to pay accrued interest first, additional principal payments directly shrink the underlying balance. Since subsequent interest is assessed on a smaller balance, future monthly payments allocate more dollars toward principal, creating a compounding debt-reduction flywheel.",
-        },
-        {
-          q: "Are personal loans simple interest or precomputed interest?",
-          a: "Virtually all reputable consumer personal loans utilize simple daily interest, where interest accrues daily based strictly on the remaining principal balance. Always verify with your lender that the loan does not use precomputed interest or the Rule of 78s.",
-        },
-        {
-          q: "Can I pay off my personal loan early without penalties?",
-          a: "Most modern personal loan lenders do not charge prepayment penalties. However, always review your loan agreement's promissory note to ensure there are no prepayment penalty clauses or minimum interest clauses before accelerating payments.",
-        },
-        {
-          q: "How does my credit score affect personal loan interest rates?",
-          a: "Credit scores are the primary determinant of personal loan APRs. Borrowers with excellent credit (750+) typically qualify for APRs between 7% and 10%, while fair or subprime scores (below 650) often incur rates of 18% to 32% or require collateral.",
-        },
-        {
-          q: "What is an origination fee and how is it paid?",
-          a: "An origination fee is an upfront processing charge (ranging from 1% to 8% of the loan amount) assessed by lenders. It is typically deducted directly from your loan payout: if you borrow $10,000 with a 5% ($500) origination fee, you receive $9,500 in cash but repay $10,000.",
-        },
-        {
-          q: "What is the difference between fixed-rate and variable-rate loans?",
-          a: "Fixed-rate loans guarantee identical monthly payments and interest rates for the entire duration of the loan. Variable-rate loans fluctuate with benchmark interest rates (like the SOFR or Prime Rate), meaning monthly payments can rise or fall over time.",
-        },
-        {
-          q: "How does a debt consolidation personal loan save money?",
-          a: "Consolidation replaces multiple high-interest revolving credit cards (averaging 24% APR) with a single personal installment loan at a lower fixed APR (e.g. 10% to 12%). This reduces monthly interest, simplifies budgeting, and locks in a guaranteed payoff date.",
+          q: "How much does an extra $100 a month save?",
+          a: "It depends on rate and term, often thousands in interest and months off the loan. Add your extra payment here to see your saving and new payoff date.",
         },
       ]}
       related={[

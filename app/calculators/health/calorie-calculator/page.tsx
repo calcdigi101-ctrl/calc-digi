@@ -3,75 +3,28 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CalorieCalculator } from "@/components/flagship/health/CalorieCalculator";
 import { CalorieMacroDeficitTrajectoryChart } from "@/components/flagship/health/editorial-charts/CalorieMacroDeficitTrajectoryChart";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 
 const PATH = "/calculators/health/calorie-calculator";
-const TITLE = "Calorie Calculator: Daily Fat Loss & TDEE";
-const FULL_TITLE = "Calorie Calculator: Daily Fat Loss & TDEE | CalcDigi";
+const TITLE = "Calorie Calculator: How Many Calories a Day? Free";
 const DESCRIPTION =
-  "Calculate daily maintenance, fat loss, and muscle gain calories using clinically validated Mifflin-St Jeor and TDEE formulas.";
+  "Enter age, weight and activity to get calories to maintain, lose or gain, with a clear daily target. Free calorie calculator, no ads, no sign up.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: FULL_TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=calorie-calculator",
-        width: 1200, height: 630,
-        alt: "Calorie Calculator - CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=calorie-calculator"],
-    title: FULL_TITLE,
-    description: DESCRIPTION,
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const FAQ_ITEMS = [
   {
-    q: "How many calories should an average adult consume per day?",
-    a: "Daily calorie requirements vary according to biological sex, age, height, total body mass, and occupational physical activity. Sedentary adult women generally need between 1,600 and 2,000 calories per day to maintain baseline weight, while sedentary adult men require 2,000 to 2,400 calories. Active individuals engaging in regular sports, heavy lifting, or manual labor often require 2,600 to 3,200 calories per day to preserve physiological homeostasis.",
+    q: "How many calories should I eat to lose weight?",
+    a: "Eat about 300 to 500 calories below maintenance for steady loss. Enter your details here to get maintenance first, then your deficit target.",
   },
   {
-    q: "How many calories do I need to burn or cut to lose 1 pound of fat?",
-    a: "One pound of human adipose tissue stores approximately 3,500 kilocalories of metabolic chemical energy. Establishing a cumulative 500-calorie daily deficit below your Total Daily Energy Expenditure (TDEE) produces a theoretical deficit of 3,500 calories over seven days, translating to approximately 1 pound (0.45 kg) of fat loss per week. For faster weight loss of 2 pounds per week, a 1,000-calorie daily deficit is required, though medical supervision is advised.",
+    q: "How fast will I lose weight on a 500 calorie deficit?",
+    a: "Roughly 0.45 kg, about 1 pound, per week on average, though early weeks vary. Check your target here and adjust as your weight changes.",
   },
   {
-    q: "What is the key biological difference between BMR and TDEE?",
-    a: "Basal Metabolic Rate (BMR) measures the minimal thermodynamic energy required to sustain vital cellular functions—such as pulmonary respiration, cardiac blood circulation, neural processing, cellular ion transport, and renal filtration—at complete physiological and thermal rest. In contrast, Total Daily Energy Expenditure (TDEE) encompasses BMR plus the Thermic Effect of Food (TEF), Non-Exercise Activity Thermogenesis (NEAT), and planned physical exercise.",
-  },
-  {
-    q: "Why is the Mifflin-St Jeor formula preferred over the older Harris-Benedict formula?",
-    a: "The Mifflin-St Jeor equation, introduced in 1990, was validated on contemporary populations with varying body compositions. Systematic reviews by the Academy of Nutrition and Dietetics determined that Mifflin-St Jeor predicts resting metabolic rate within 10% of indirect calorimetry in over 82% of non-obese and obese adults, whereas the original 1919 Harris-Benedict equation systematically overestimates human caloric needs by 5% to 15%.",
-  },
-  {
-    q: "What is the absolute lowest daily caloric intake safe for adults?",
-    a: "Clinical endocrinology guidelines set safe unmonitored floors at 1,200 calories per day for adult women and 1,500 calories per day for adult men. Restricting intake below these thresholds without strict medical supervision precipitates acute micronutrient deficiencies, biliary gallstone formation, skeletal muscle catabolism, thyroid hormone suppression (low free T3), and adaptive metabolic slowdown.",
-  },
-  {
-    q: "How should I structure my macronutrient split for fat loss versus muscle hypertrophy?",
-    a: "For fat loss while preserving lean skeletal mass, clinical sports nutrition recommends 1.6 to 2.2 grams of protein per kilogram of body weight (roughly 30% to 35% of total calories), 20% to 25% dietary fats for endocrine health, and remaining calories from unrefined complex carbohydrates. For muscular hypertrophy, carbohydrates should increase to 45% to 55% of caloric intake to fuel high-intensity glycogen demands and optimize insulin-mediated amino acid uptake.",
-  },
-  {
-    q: "What is metabolic adaptation, and why do fat loss plateaus occur?",
-    a: "Metabolic adaptation (adaptive thermogenesis) is an evolutionary defense against starvation. As body mass declines and caloric restriction persists, circulating leptin, thyroid hormones (T3), and sympathetic nervous activity decrease, while ghrelin and cortisol rise. This neuroendocrine shift reduces non-exercise activity (NEAT) and resting energy expenditure by 10% to 15% beyond weight loss alone, necessitating structured refeeds or diet breaks.",
-  },
-  {
-    q: "Can I gain muscle and lose body fat simultaneously (body recomposition)?",
-    a: "Yes. Body recomposition occurs most reliably in resistance-training novices, individuals returning from training layoffs, and individuals with elevated body fat percentages. It requires maintaining a slight calorie deficit (200 to 300 kcal/day) or eating at exact maintenance, consuming high dietary protein (2.0 to 2.4 g/kg), and applying progressive overload in resistance training to stimulate muscle protein synthesis.",
+    q: "What is the difference between BMR and TDEE?",
+    a: "BMR is calories at complete rest. TDEE adds daily activity and exercise. This calculator shows both so your target uses the right one.",
   },
 ];
 
@@ -109,10 +62,15 @@ export default function CalorieCalculatorPage() {
     <CalcPage
       path={PATH}
       intro={DESCRIPTION}
+      callout="A search answer can quote 2,000 calories. Here you can enter your body and activity to get your own maintenance and fat loss target."
       category={{ href: "/pages/health", label: "Health" }}
       title="Calorie Calculator"
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-23"
+      exactFaq={true}
       mathExpression="\\text{BMR} = 10m + 6.25h - 5a + s"
       related={RELATED}
       faq={FAQ_ITEMS}
@@ -133,10 +91,10 @@ export default function CalorieCalculatorPage() {
           </div>
           <h2>How Many Daily Calories Do You Need? (Quick Answer)</h2>
           <p>
-            Your exact daily calorie requirement is your <strong>Total Daily Energy Expenditure (TDEE)</strong>. It is calculated by determining your <Link href="/calculators/health/bmr-calculator">Basal Metabolic Rate (BMR)</Link>—the baseline energy expended to sustain life at complete physical rest—and multiplying it by a physical activity level factor between 1.20 and 1.90 using our <Link href="/calculators/health/tdee-calculator">TDEE Calculator</Link>.
+            Your exact daily calorie requirement is your <strong>Total Daily Energy Expenditure (TDEE)</strong>. It is calculated by determining your <Link href="/calculators/health/bmr-calculator">Basal Metabolic Rate (BMR)</Link>, the baseline energy expended to sustain life at complete physical rest, and multiplying it by a physical activity level factor between 1.20 and 1.90 using our <Link href="/calculators/health/tdee-calculator">TDEE calculator</Link>.
           </p>
           <p>
-            To maintain your current weight, consume calories equal to your TDEE. To lose 1 pound of adipose tissue per week, establish a consistent 500-calorie daily deficit using our <Link href="/calculators/health/weight-loss-calculator">Weight Loss Calculator</Link>. Conversely, to build lean muscle mass while minimizing adipose gain, consume a modest 250 to 500-calorie daily surplus paired with structured resistance training, monitoring macronutrient ratios through our <Link href="/calculators/health/macro-calculator">Macro Calculator</Link>.
+            To maintain your current weight, consume calories equal to your TDEE. To lose 1 pound of adipose tissue per week, establish a consistent 500-calorie daily deficit using our <Link href="/calculators/health/weight-loss-calculator">Weight Loss Calculator</Link>. Conversely, to build lean muscle mass while minimizing adipose gain, consume a modest 250 to 500-calorie daily surplus paired with structured resistance training, monitoring macronutrient ratios through our <Link href="/calculators/health/macro-calculator">macro calculator for protein, carbs and fat</Link>.
           </p>
 
           <div className="not-prose my-8">
