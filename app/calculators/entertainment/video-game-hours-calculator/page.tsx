@@ -1,46 +1,17 @@
 import type { Metadata } from "next";
 import VideoGameHoursCalculator from "@/components/calcs/entertainment/video-game-hours-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { VideoGameCostPerHourValueChart } from "@/components/flagship/entertainment/editorial-charts";
 
 const PATH = "/calculators/entertainment/video-game-hours-calculator";
-const CANONICAL_URL = "https://www.calcdigi.com/calculators/entertainment/video-game-hours-calculator";
-const TITLE = "Video Game Backlog Hours Calculator";
-const FULL_TITLE = "Video Game Backlog Hours Calculator | CalcDigi";
+const TITLE = "Video Game Hours Calculator: How Long to Beat Your Backlog?";
 const DESCRIPTION =
-  "Calculate how many days and hours it takes to finish your video game backlog based on daily playtime, story length, and completionist goals.";
+  "Enter your backlog hours and daily play time to see the exact date you finish, by play style. Free, no ads, with cost per hour of play.";
 const INTRO =
   "Calculate how long it takes to clear your video game backlog queue and determine the cost per hour of entertainment value across Main Story, Side Quests, and 100% Completionist playthroughs.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: CANONICAL_URL },
-  openGraph: {
-    title: FULL_TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: CANONICAL_URL,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/og/video-game-hours-calculator.png",
-        width: 1200,
-        height: 630,
-        alt: "Video Game Hours and Backlog Calculator by CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: FULL_TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/og/video-game-hours-calculator.png"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/entertainment/movie-ticket-price-calculator", icon: "🎬", name: "Movie Ticket Price Calculator" },
@@ -51,28 +22,16 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "How do you calculate cost per hour for video games?",
-    a: "Divide the total purchase price of the game by the total hours spent playing: Cost Per Hour = Game Price ÷ Total Hours Played. For example, a $70 game played for 100 hours costs just $0.70 per hour.",
+    q: "How long will my game backlog take to finish?",
+    a: "Add up the hours for each game and divide by how long you play each day. Enter both numbers here to get weeks, months and a finish date.",
   },
   {
-    q: "What is the difference between Main Story and 100% Completionist playtime?",
-    a: "Main Story (1.0× baseline) covers only the mandatory critical narrative path. Main + Extras (1.3× to 1.6×) includes side quests and exploration. 100% Completionist (2.0× to 3.0×) requires unlocking every achievement, secret, and collectible.",
+    q: "How many hours a day do I need to finish in 3 months?",
+    a: "Divide your total backlog hours by 90 days. For a 300 hour backlog that is about 3.3 hours a day. Adjust the target here to see your number.",
   },
   {
-    q: "How many hours of video games does the average person play per week?",
-    a: "According to the Entertainment Software Association (ESA), the average adult gamer plays approximately 8 to 12 hours per week (~1.2 to 1.7 hours daily). Core gamers frequently log 15 to 25 hours weekly.",
-  },
-  {
-    q: "How can I realistically clear a backlog of 20+ unplayed games?",
-    a: "Follow the 'One-In, Two-Out' rule: don't buy a new game until completing two backlog titles. Avoid forcing 100% completion on every game, and abandon titles that fail to engage you after 2-3 hours without guilt.",
-  },
-  {
-    q: "Are subscription services like Xbox Game Pass or PlayStation Plus worth it?",
-    a: "Yes, if you play at least 3 new $70 releases per year. At $15-$20 per month, playing 3 - 4 full games annually fully covers the subscription while giving access to hundreds of catalog titles.",
-  },
-  {
-    q: "How long does it take to beat the average video game?",
-    a: "The average narrative video game takes 15 to 30 hours for the main story. Large open-world RPGs (such as Skyrim or Baldur's Gate 3) average 60 to 120 hours.",
+    q: "What is my cost per hour of play?",
+    a: "Divide what you paid by hours played. A $60 game played for 30 hours costs $2 per hour. Enter price and hours to check yours.",
   },
 ];
 
@@ -81,10 +40,15 @@ export default function VideoGameHoursPage() {
     <CalcPage
       path={PATH}
       category={{ href: "/pages/entertainment", label: "Entertainment" }}
-      title={TITLE}
+      title="Video Game Backlog Hours Calculator"
+      schemaName="Video Game Hours Calculator"
+      breadcrumbLabel="Video Game Hours Calculator"
       intro={INTRO}
+      callout="A search answer can quote an average game length. Here you can stack your whole backlog, set your hours per day, and get your finish date."
       description={DESCRIPTION}
-      appCategory="UtilitiesApplication"
+      appCategory="GameApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
       faq={FAQ_ITEMS}
       exactFaq={true}
       howToNameOverride="How to Calculate Video Game Backlog & Hours"
@@ -94,7 +58,7 @@ export default function VideoGameHoursPage() {
         url: "https://www.calcdigi.com/pages/about",
       }}
       datePublishedOverride="2026-10-25"
-      dateModifiedOverride="2026-11-17"
+      dateModifiedOverride="2026-12-23"
       hideEmbedAttribution={true}
       related={RELATED_CALCULATORS}
       article={
@@ -417,6 +381,13 @@ export default function VideoGameHoursPage() {
               <strong>Celebrate the Roll of the Credits:</strong> Acknowledge and savor the satisfaction of reaching game endings. Take a two-day break between major story campaigns to reflect on the experience before initiating your next backlog adventure.
             </li>
           </ol>
+          <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
+            Balancing gaming sessions with coursework? You can{" "}
+            <a href="/calculators/education/study-hours-calculator">plan study time around gaming</a>{" "}
+            or{" "}
+            <a href="/calculators/math/percentage-calculator">work out completion percentage</a>{" "}
+            across your library.
+          </p>
         </>
       }
     >

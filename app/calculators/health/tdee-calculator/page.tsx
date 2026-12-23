@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { TdeeActivitySpectrumChart } from "@/components/flagship/health/editorial-charts";
 
 const PATH = "/calculators/health/tdee-calculator";
-const TITLE = "TDEE Calculator";
+const TITLE = "TDEE Calculator: Calories You Burn Each Day, Free";
 const DESCRIPTION =
-  "Free TDEE calculator: estimate Total Daily Energy Expenditure, maintenance calories, and target caloric deficits for sustainable fat loss and muscle.";
+  "Enter age, weight, height and activity to get calories you burn daily, plus fat loss and muscle gain targets. Free TDEE calculator, no ads.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,8 +17,27 @@ export default function Page() {
       category={{ href: "/pages/health", label: "Health & Fitness" }}
       title="TDEE Calculator"
       intro="Accurately determine your Total Daily Energy Expenditure (TDEE)—the exact number of calories you burn each day across resting metabolism, daily steps, digestion, and physical training."
+      callout="A search answer can quote an average burn. Here you can enter your activity level to see maintenance, deficit and surplus numbers for your body."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-23"
+      exactFaq={true}
+      faq={[
+        {
+          q: "What is my TDEE if I exercise 3 times a week?",
+          a: "It depends on age, weight, height and daily movement, not workouts alone. Enter your details and pick moderate activity here for your number.",
+        },
+        {
+          q: "How many calories do I burn while sleeping?",
+          a: "Roughly your BMR divided by 3 for 8 hours. For a BMR of 1,783 that is about 594 calories. Enter your details here to see your estimate.",
+        },
+        {
+          q: "Should I eat at TDEE to maintain weight?",
+          a: "Yes, eating near TDEE holds weight steady. Eat below it to lose, above it to gain. This calculator gives all three targets.",
+        },
+      ]}
       mathExpression="TDEE = BMR * PAL (Physical Activity Level)"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
@@ -72,7 +91,7 @@ export default function Page() {
             <li>
               <strong>Exercise Activity Thermogenesis (EAT, ~5% – 15% of TDEE):</strong> The energy expended during deliberate,
               structured cardiovascular or resistance workouts. For non-professional athletes, EAT represents a surprisingly small
-              portion of total 24-hour calorie burn. For targeted intake adjustments, explore our <a href="/calculators/health/calorie-calculator">Calorie Calculator</a>.
+              portion of total 24-hour calorie burn. For targeted intake adjustments, explore our <a href="/calculators/health/calorie-calculator">calorie calculator</a> and set lean mass recovery targets with our <a href="/calculators/health/protein-intake-calculator">daily protein intake calculator</a>.
             </li>
           </ol>
 

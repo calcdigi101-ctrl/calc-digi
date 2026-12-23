@@ -16,7 +16,7 @@ const PACK: Array<{
     file: "public/landing.html",
     title: "Free Online Calculators: 325 Tools, No Ads | CalcDigi",
     description:
-      "325 free calculators for health, finance, math and daily life. No ads, no sign up, instant results in your browser. Check your numbers on CalcDigi.",
+      "325 free calculators for health, finance, math and everyday numbers. Enter your numbers, get an instant worked answer. No ads and no sign up.",
     isHtml: true,
   },
   {

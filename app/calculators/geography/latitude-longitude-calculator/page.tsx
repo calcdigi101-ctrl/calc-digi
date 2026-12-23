@@ -1,42 +1,15 @@
 import type { Metadata } from "next";
 import LatitudeLongitudeCalculator from "@/components/calcs/geography/latitude-longitude-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { LatitudeLongitudeConvergenceChart } from "@/components/flagship/geography/editorial-charts";
 
 const PATH = "/calculators/geography/latitude-longitude-calculator";
-const TITLE = "Latitude and Longitude Calculator";
+const TITLE = "Latitude Longitude Calculator: Decimal to DMS, Free";
 const DESCRIPTION =
-  "Convert coordinates between Decimal Degrees (DD) and Degrees-Minutes-Seconds (DMS). Calculate longitudinal meridian convergence, distance to the Equator.";
+  "Paste your coordinates to convert decimal degrees to DMS and back, and find the exact opposite point on Earth. Free, no ads, instant result.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/og-image.png"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/geography/distance-between-cities-calculator", icon: "🌐", name: "Distance Between Cities Calculator" },
@@ -47,28 +20,16 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "How do you convert Decimal Degrees (DD) into Degrees-Minutes-Seconds (DMS)?",
-    a: "To convert Decimal Degrees to DMS: 1) The integer part is the Degrees (°). 2) Multiply the remaining decimal fraction by 60; the integer part of that result is the Minutes ('). 3) Multiply the remaining decimal fraction by 60; that result is the Seconds (\"). For example, 40.7128°N: Degrees = 40°. 0.7128 × 60 = 42.768' (Minutes = 42'). 0.768 × 60 = 46.08\" (Seconds = 46.08\"). Output: 40° 42' 46.08\" N.",
+    q: "How do I convert decimal degrees to DMS?",
+    a: "Take the whole number as degrees, multiply the decimal part by 60 for minutes, then repeat for seconds. Paste your coordinate here to get it instantly.",
   },
   {
-    q: "How many kilometers or miles does 1 degree of latitude span?",
-    a: "One degree of latitude spans approximately 111.13 kilometers (69.05 statute miles or 60.0 nautical miles) everywhere on Earth. Because latitude lines are concentric parallel rings spaced evenly between the Equator and the poles, this spacing remains virtually constant, varying by less than 1% from 110.57 km at the Equator to 111.69 km at the poles due to slight polar flattening.",
+    q: "What is the antipode of my location?",
+    a: "Flip the latitude sign and add or subtract 180 from longitude. Enter your point here to see the exact opposite side of Earth.",
   },
   {
-    q: "Why does the physical distance of 1 degree of longitude shrink toward the poles?",
-    a: "Lines of longitude (meridians) are not parallel; they converge toward the North and South Geographic Poles. At the Equator (0° latitude), 1 degree of longitude spans 111.32 km (69.17 miles). At 45° latitude (Minneapolis or Milan), 1 degree of longitude narrows by the cosine of the latitude: 111.32 × cos(45°) ≈ 78.85 km. At 60° latitude, it shrinks by exactly 50% to 55.80 km, and at 90° (the poles), all meridians converge to a singular point of 0 km.",
-  },
-  {
-    q: "What is an antipodal coordinate point and how is it calculated?",
-    a: "An antipodal point is the exact geographic point on the diametrically opposite side of Earth. To calculate an antipode: invert the latitude sign (e.g., 40.71°N becomes 40.71°S) and adjust the longitude by 180 degrees (if longitude is positive, subtract 180°; if negative, add 180°). For example, the antipode of New York City (40.71°N, 74.01°W) is in the southern Indian Ocean off the coast of southwest Australia (40.71°S, 105.99°E).",
-  },
-  {
-    q: "What is the physical ground accuracy of GPS decimal precision?",
-    a: "In Decimal Degrees (DD): 1 decimal place (0.1°) represents ~11.1 km (city-wide scale); 2 decimal places (0.01°) represents ~1.11 km (neighborhood scale); 3 decimal places (0.001°) represents ~111 meters (large building or parcel); 4 decimal places (0.0001°) represents ~11.1 meters (typical consumer smartphone GPS accuracy); 5 decimal places (0.00001°) represents ~1.11 meters (individual tree or driveway); 6 decimal places (0.000001°) represents ~11.1 cm (survey-grade RTK precision).",
-  },
-  {
-    q: "What is WGS84 and why is it used as the universal global standard?",
-    a: "WGS84 (World Geodetic System 1984) is the standardized ellipsoidal reference model of Earth established by the US National Geospatial-Intelligence Agency. It defines Earth's semi-major equatorial radius as 6,378,137.0 meters with a flattening ratio of 1/298.257223563. WGS84 serves as the native coordinate reference frame for GPS satellites, Google Maps, aviation nav systems, and web mapping.",
+    q: "How precise are 6 decimal places?",
+    a: "Six decimal places is about 0.1 metres on the ground. Enter your coordinates here to see them at the precision you need.",
   },
 ];
 
@@ -78,9 +39,15 @@ export default function LatitudeLongitudePage() {
       path={PATH}
       category={{ href: "/pages/geography", label: "Geography" }}
       title="Latitude and Longitude Calculator"
+      schemaName="Latitude Longitude Calculator"
       intro="Convert geographical coordinates between Decimal Degrees (DD) and Degrees-Minutes-Seconds (DMS), evaluate longitudinal meridian convergence, and determine exact antipodal coordinates."
+      callout="A search answer can explain the format. Here you can paste your exact coordinates, flip between decimal and DMS, and copy the result."
       description={DESCRIPTION}
       appCategory="UtilitiesApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-23"
+      exactFaq={true}
       faq={FAQ_ITEMS}
       related={RELATED_CALCULATORS}
       article={
@@ -192,6 +159,17 @@ export default function LatitudeLongitudePage() {
             <li><strong>Minutes &amp; Seconds Range:</strong> In DMS notation, minutes must range strictly from 0 to 59, and seconds from 0.00 to 59.99. A value of <code>40° 65&apos;</code> is invalid and indicates a decimal degree formatting error.</li>
             <li><strong>Verify Datum Standard:</strong> Modern GPS uses WGS84. Older topographical maps may use local historical datums (such as NAD27 in the US or OSGB36 in the UK), which can induce horizontal datum shifts of 100 to 300 meters if not reprojected.</li>
           </ul>
+          <p>
+            Planning travel using your coordinates? Measure the{" "}
+            <a href="/calculators/geography/distance-between-cities-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">
+              distance between two cities
+            </a>{" "}
+            or{" "}
+            <a href="/calculators/datetime/time-zone-converter" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">
+              convert time between zones
+            </a>
+            .
+          </p>
         </>
       }
     >

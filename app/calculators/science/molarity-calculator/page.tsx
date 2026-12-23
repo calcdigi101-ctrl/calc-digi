@@ -1,43 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MolarityCalculatorComponent from "@/components/calcs/science/molarity-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { MolarityDilutionCascadeChart } from "@/components/flagship/science/editorial-charts";
 
 const PATH = "/calculators/science/molarity-calculator";
-const TITLE = "Molarity Calculator";
+const TITLE = "Molarity Calculator: M1V1 = M2V2 Dilution, Free";
 const DESCRIPTION =
-  "Calculate molarity, required dry solute mass, and liquid stock dilutions using the fundamental dilution equation M1V1 = M2V2 with automated volumetric unit.";
+  "Enter concentration and volume to get molarity, grams to weigh, and dilution volumes step by step. Free molarity calculator, no ads, no sign up.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/og-image.png"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/science/molecular-weight-calculator", icon: "🧬", name: "Molecular Weight Calculator" },
@@ -48,28 +21,16 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "What is the exact physical definition of molarity (M)?",
-    a: "Molarity (M), or molar concentration, is defined as the amount of chemical substance (in moles) dissolved per liter of total solution volume: M = n / V. In the International System of Units (SI), molar concentration is expressed in moles per cubic meter (mol/m³), though chemical and biological laboratories universally report concentrations in moles per liter (mol/L or M) or millimoles per liter (mM).",
+    q: "How do I make a 0.5 M solution in 250 mL?",
+    a: "Moles needed equals 0.5 times 0.25, which is 0.125 mol. Multiply by molar mass for grams to weigh, or enter your values here for the exact mass.",
   },
   {
-    q: "How does the dilution equation M1V1 = M2V2 operate mathematically?",
-    a: "The dilution equation M₁ &middot; V₁ = M₂ &middot; V₂ is derived directly from the law of conservation of mass. Because adding pure solvent (diluent) does not alter the absolute number of solute moles present in the aliquot (n = M &middot; V), initial moles in stock solution (n₁ = M₁ &middot; V₁) must identically match final moles in diluted solution (n₂ = M₂ &middot; V₂). Rearranging for required stock aliquot gives: V₁ = (M₂ &middot; V₂) / M₁.",
+    q: "How does M1V1 = M2V2 dilution work?",
+    a: "Stock concentration times stock volume equals final concentration times final volume. Enter any three values here to solve the fourth.",
   },
   {
-    q: "Why is water added to concentrated acid rather than acid to water a dangerous laboratory error?",
-    a: "Diluting concentrated strong acids (like concentrated sulfuric acid, 18 M H₂SO₄) is a violently exothermic hydration reaction (&Delta;H_hydration << 0). Because concentrated acid is significantly denser than water (density 1.84 g/mL vs 1.00 g/mL), pouring water into acid causes the lighter water to sit on the surface, rapidly boiling and causing explosive splashing of corrosive acid. Laboratory protocol mandates always adding acid slowly to water (&ldquo;AAA: Always Add Acid&rdquo;).",
-  },
-  {
-    q: "How do you calculate molarity from mass percentage (% w/w) and solution density?",
-    a: "To convert commercial concentrated reagents (such as 37% HCl with density 1.19 g/mL) to molarity, multiply density (in g/L) by mass percent and divide by molar mass: M = (Density_g_mL &times; 1000 &times; %_mass) / Molar Mass. For 37% HCl (MW 36.46 g/mol): M = (1.19 &times; 1000 &times; 0.37) / 36.46 = 12.08 M.",
-  },
-  {
-    q: "What is the critical distinction between molarity (M) and normality (N)?",
-    a: "Molarity (M) measures moles of solute per liter of solution. Normality (N) measures reactive chemical equivalents per liter: N = M &middot; n_equivalents, where n represents reactive protons (H⁺) in acid-base reactions or electrons transferred in redox reactions. For monoprotic hydrochloric acid (HCl), 1.0 M = 1.0 N. For diprotic sulfuric acid (H₂SO₄), a 1.0 M solution is 2.0 N because each mole donates two protons.",
-  },
-  {
-    q: "Why does volumetric solution preparation require dissolving solute before bringing to final volume?",
-    a: "Solute dissolution is accompanied by volumetric expansion or contraction due to molecular interstitial packing and solute-solvent intermolecular bonding. If one adds 1.00 Liter of water directly to 58.44 grams of dry salt, final volume will exceed 1.00 Liter, reducing true molarity below 1.00 M. Accurate preparation requires dissolving solute in partial volume (~80% target), equilibrating to 20 &deg;C, and diluting to the volumetric mark.",
+    q: "How many grams do I weigh for my solution?",
+    a: "Grams equals molarity times volume in litres times molar mass. Enter your compound values here to get the mass step by step.",
   },
 ];
 
@@ -79,9 +40,16 @@ export default function Page() {
       path={PATH}
       category={{ href: "/pages/science", label: "Science & Chemistry" }}
       title="Molarity & Solution Dilution (M₁V₁ = M₂V₂) Calculator"
+      schemaName="Molarity Calculator"
+      breadcrumbLabel="Molarity Calculator"
       intro="Calculate molar concentration, required dry solute mass for solution preparation, and liquid stock dilution volumes using the fundamental conservation formula M₁V₁ = M₂V₂."
+      callout="A search answer can state the formula. Here you can enter your stock concentration and target volume to get the exact millilitres to pipette."
       description={DESCRIPTION}
-      appCategory="UtilitiesApplication"
+      appCategory="EducationalApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-23"
+      exactFaq={true}
       faq={FAQ_ITEMS}
       related={RELATED_CALCULATORS}
       article={
@@ -282,6 +250,12 @@ export default function Page() {
               <strong>United States Pharmacopeia (USP &lt;31&gt;):</strong> Volumetric Apparatus and Volumetric Solutions specifications.
             </li>
           </ul>
+          <p>
+            Need supporting lab arithmetic? Try our{" "}
+            <Link href="/calculators/math/percentage-calculator">percentage concentration calculator</Link>{" "}
+            or compute the{" "}
+            <Link href="/calculators/math/average-calculator">average of repeated measurements</Link>.
+          </p>
         </>
       }
     >

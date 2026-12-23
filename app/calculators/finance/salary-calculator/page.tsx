@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { SalaryPaycheckFrequencyBreakdownChart } from "@/components/flagship/finance/editorial-charts";
 
 const PATH = "/calculators/finance/salary-calculator";
-const TITLE = "Salary Calculator";
+const TITLE = "Salary Calculator: Hourly, Monthly and Yearly Pay | CalcDigi";
 const DESCRIPTION =
-  "Free salary calculator: convert annual salary to hourly, weekly, bi-weekly, semi-monthly, and monthly pay rates. Calculate unadjusted gross earnings.";
+  "Convert salary between hourly, weekly, monthly and yearly, and see gross to net pay with tax. Instant breakdown, free with no ads and no sign up.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,8 +17,12 @@ export default function Page() {
       category={{ href: "/pages/finance", label: "Finance" }}
       title="Salary Calculator"
       intro="Convert annual salary to hourly, weekly, bi-weekly, semi-monthly, and monthly paychecks. Model standard work weeks, paid time off, and payroll distribution frequencies."
+      callout="A search answer can quote an average. Here you can switch hourly to monthly to yearly and see your own gross to net breakdown."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-23"
+      exactFaq={true}
       mathExpression="\\text{Hourly} = \\frac{\\text{Annual Salary}}{2{,}080}, \\quad \\text{Bi-Weekly} = \\frac{\\text{Annual Salary}}{26}"
       article={
         <>
@@ -149,36 +153,16 @@ export default function Page() {
       }
       faq={[
         {
-          q: "What is the standard number of working hours in a year?",
-          a: "The standard full-time work year is 2,080 hours, derived by multiplying 40 hours per week by 52 calendar weeks. For leap years or exact calendar day computations, work hours range between 2,088 and 2,096 hours.",
+          q: "How do I convert hourly pay to yearly salary?",
+          a: "Multiply hourly rate by hours per week, then by 52. The calculator also shows monthly and weekly equivalents.",
         },
         {
-          q: "What is the difference between bi-weekly and semi-monthly pay?",
-          a: "Bi-weekly pay occurs every two weeks on a specific weekday (26 paychecks per year). Semi-monthly pay occurs twice per month on specific dates, such as the 1st and 15th (24 paychecks per year). Bi-weekly paychecks are slightly smaller but include two 'extra' checks each year.",
+          q: "What is gross to net pay?",
+          a: "Gross is pay before tax and deductions. Net is what reaches your bank. Enter your numbers to see both.",
         },
         {
-          q: "How do I calculate my hourly rate from my annual salary?",
-          a: "Divide your annual salary by 2,080 hours (assuming a 40-hour work week). For example, a $75,000 salary divided by 2,080 equals $36.06 per hour.",
-        },
-        {
-          q: "Does a salaried employee get paid for overtime?",
-          a: "Only if the employee is classified as non-exempt under the Fair Labor Standards Act (FLSA). Employees who are classified as exempt (meeting duties and salary tests) receive their fixed salary regardless of how many hours they work.",
-        },
-        {
-          q: "How do paid time off (PTO) and holidays affect salary calculations?",
-          a: "For salaried employees, paid time off, sick leave, and federal holidays are included in your base annual salary, meaning your paycheck remains identical whether you take approved PTO or work the full week.",
-        },
-        {
-          q: "How much does a $1 per hour raise equal per year?",
-          a: "A $1.00 per hour raise for a standard 40-hour full-time worker equals exactly $2,080 in additional gross pre-tax income per year ($1.00 × 40 hours × 52 weeks).",
-        },
-        {
-          q: "What percentage of gross salary is taken out for taxes?",
-          a: "Total deductions typically consume 20% to 35% of gross salary, combining 7.65% mandatory FICA payroll taxes, 10% to 22% federal income tax, and 0% to 9% state income tax, plus health insurance and 401(k) contributions.",
-        },
-        {
-          q: "How should I budget for a bi-weekly paycheck schedule?",
-          a: "Base your monthly spending and recurring bill budget strictly on two paychecks per month (24 checks per year). Treat the two 'three-paycheck months' as unallocated surplus bonuses to direct 100% toward savings, emergency funds, or debt elimination.",
+          q: "How much is $25 an hour per month?",
+          a: "At 40 hours a week, about $4,333 gross per month before tax. Adjust hours in the calculator for your schedule.",
         },
       ]}
       related={[

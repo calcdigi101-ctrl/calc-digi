@@ -1,37 +1,15 @@
 import type { Metadata } from "next";
 import SalesTaxCalculatorComponent from "@/components/calcs/business/sales-tax-calculator";
 import { LiveTaxComparisonGraph } from "@/components/calcs/business/LiveTaxComparisonGraph";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable } from "@/components/flagship/shell";
 
 const PATH = "/calculators/business/sales-tax-calculator";
-const TITLE = "Sales Tax Calculator: 2026 US Rates & Reverse";
-const FULL_TITLE = "Sales Tax Calculator: 2026 US Rates & Reverse | CalcDigi";
+const TITLE = "Sales Tax Calculator: Add or Reverse Tax by State | CalcDigi";
 const DESCRIPTION =
-  "Calculate US state sales tax, final checkout totals, or reverse pre-tax price from receipts using 2026 state and local tax rates.";
+  "Enter price and state rate to add sales tax, or work backwards from the total you paid. Instant breakdown for every US state, free with no ads.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: {
-    canonical: "https://www.calcdigi.com/calculators/business/sales-tax-calculator",
-  },
-  openGraph: {
-    title: FULL_TITLE,
-    description: DESCRIPTION,
-    url: "https://www.calcdigi.com/calculators/business/sales-tax-calculator",
-    type: "website",
-    images: [{ url: "https://www.calcdigi.com/api/og?type=calc&slug=sales-tax-calculator", width: 1200, height: 630, alt: "CalcDigi sales-tax-calculator card" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=sales-tax-calculator"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/business/invoice-calculator", icon: "🧾", name: "Invoice Calculator" },
@@ -42,91 +20,40 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "What is the difference between sales tax and use tax?",
-    a: "Sales tax is collected directly by licensed retail sellers at the point of sale within their home jurisdiction. Consumer use tax applies when taxable items are purchased from out-of-state or untaxed vendors without local sales tax being charged. In that situation, the purchaser owes use tax directly to their state revenue agency.",
+    q: "How do I reverse sales tax from a total?",
+    a: "Divide the total by 1 plus the tax rate. For example, $108 at 8% tax means $100 before tax. Use reverse mode in the calculator for your receipt.",
   },
   {
-    q: "How do I reverse calculate the pre-tax price from a total receipt?",
-    a: "To extract the original price from a receipt total, divide the gross total charge by 1 plus the tax rate as a decimal. For instance, if you paid $107.00 in an area with a 7% sales tax rate, divide $107.00 by 1.07 to reveal the pre-tax item cost of $100.00, with $7.00 representing the exact sales tax paid.",
+    q: "Is tax charged before or after a discount?",
+    a: "In most states, tax applies to the discounted price. Enter discount and rate in the calculator to see the order applied.",
   },
   {
-    q: "Why does my receipt display a higher percentage than the published state tax rate?",
-    a: "Most US states permit counties, cities, school districts, and municipal transportation authorities to levy local surcharges on top of the statewide baseline tax rate. The percentage printed on your customer receipt represents the combined aggregate of all applicable state and local taxing authorities.",
-  },
-  {
-    q: "What US states have zero statewide sales tax?",
-    a: "Five US states enforce zero statewide general sales tax: Alaska, Delaware, Montana, New Hampshire, and Oregon. Alaska allows municipal boroughs to assess local taxes, while Delaware, Montana, New Hampshire, and Oregon maintain zero general sales tax across both state and local levels.",
-  },
-  {
-    q: "Are food and grocery purchases subject to sales tax?",
-    a: "Most US states exempt essential, unprepared groceries from sales tax to reduce costs on household living staples. However, prepared hot meals, restaurant dining, candy, and carbonated beverages are classified as taxable luxury consumption across almost all jurisdictions.",
-  },
-  {
-    q: "How do store coupons affect sales tax calculations?",
-    a: "Retailer store coupons and promotional markdowns lower the taxable base price, meaning tax is assessed only on the net amount paid by the customer. In contrast, manufacturer coupons do not lower the tax base in most states because the manufacturer reimburses the retailer for the face value of the coupon.",
-  },
-  {
-    q: "Is sales tax charged on shipping and handling fees?",
-    a: "Shipping taxability depends on individual state statutes and whether delivery fees are separated on the customer invoice. In states like California, delivery by common carrier is generally non-taxable if stated separately, whereas states like New York consider shipping and handling taxable whenever the underlying product being shipped is taxable.",
-  },
-  {
-    q: "What is economic nexus and how does it affect small online businesses?",
-    a: "Following the 2018 Wayfair Supreme Court decision, out-of-state merchants must collect and remit sales tax once their sales into a state exceed statutory economic thresholds, typically $100,000 in gross sales or 200 individual shipments annually.",
+    q: "What is the sales tax rate in my state?",
+    a: "Rates vary by state and city. Pick your state in the calculator to use the combined rate.",
   },
 ];
 
 export default function SalesTaxCalculatorPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "SoftwareApplication",
-              "name": "Sales Tax Calculator",
-              "applicationCategory": "BusinessApplication",
-              "operatingSystem": "All",
-              "url": "https://www.calcdigi.com/calculators/business/sales-tax-calculator",
-              "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-              },
-              "description": "Calculate forward sales tax totals, state surcharge rates, and reverse pre-tax costs instantly.",
-              "dateModified": "2026-11-25",
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": FAQ_ITEMS.map((item) => ({
-                "@type": "Question",
-                "name": item.q,
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": item.a,
-                },
-              })),
-            },
-          ]),
-        }}
-      />
-      <CalcPage
-        path={PATH}
-        category={{ href: "/pages/business", label: "Business and Entrepreneurship" }}
-        title="Online Sales Tax Calculator (Add or Reverse Tax)"
-        breadcrumbLabel="Sales Tax Calculator"
-        intro={DESCRIPTION}
-        description={DESCRIPTION}
-        appCategory="BusinessApplication"
-        dateModifiedOverride="2026-11-25"
-        showEmbedBox={true}
-        exactFaq={true}
-        faqTitle="Frequently Asked Questions About Sales Tax Calculations"
-        faq={FAQ_ITEMS}
-        related={RELATED_CALCULATORS}
-        article={
+    <CalcPage
+      path={PATH}
+      category={{ href: "/pages/business", label: "Business and Entrepreneurship" }}
+      title="Online Sales Tax Calculator (Add or Reverse Tax)"
+      schemaName="Sales Tax Calculator"
+      breadcrumbLabel="Sales Tax Calculator"
+      intro={DESCRIPTION}
+      callout="A search answer can quote a rate. Here you can reverse the tax from a receipt total, apply a discount before tax, and copy the full breakdown."
+      description={DESCRIPTION}
+      appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-23"
+      showEmbedBox={true}
+      exactFaq={true}
+      faqTitle="Frequently Asked Questions About Sales Tax Calculations"
+      faq={FAQ_ITEMS}
+      related={RELATED_CALCULATORS}
+      article={
           <>
             <h2>Understanding How Sales Tax Works: Retail, Online, and Business Transactions</h2>
             <p>
@@ -333,11 +260,16 @@ export default function SalesTaxCalculatorPage() {
                 <strong>Use Tax:</strong> Owed by the purchaser when taxable goods are acquired from an out-of-state vendor without paying local sales tax (such as ordering merchandise from an untaxed overseas website or across state lines). The consumer is legally obligated to report and remit use tax on their annual state personal income tax filing.
               </li>
             </ul>
+
+            <p>
+              Planning take-home pay alongside purchase taxes? Compare paycheck deductions with our{" "}
+              <a href="/calculators/finance/salary-calculator">salary calculator</a> or calculate markdown savings before tax with our{" "}
+              <a href="/calculators/business/discount-calculator">discount calculator</a>.
+            </p>
           </>
         }
       >
         <SalesTaxCalculatorComponent />
       </CalcPage>
-    </>
   );
 }

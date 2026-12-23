@@ -1,46 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import StudyHoursCalculatorComponent from "@/components/calcs/education/study-hours-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { CarnegieStudyHoursAllocationChart } from "@/components/flagship/education/editorial-charts";
 
 const PATH = "/calculators/education/study-hours-calculator";
-const CANONICAL_URL = "https://www.calcdigi.com/calculators/education/study-hours-calculator";
-const TITLE = "Study Hours Calculator: Carnegie 2:1 Rule";
-const FULL_TITLE = "Study Hours Calculator: Carnegie 2:1 Rule | CalcDigi";
+const TITLE = "Study Hours Calculator: How Much for 15 Credits?";
 const H1_TITLE = "Study Hours Calculator: Carnegie 2:1 Rule and Weekly Schedule";
 const DESCRIPTION =
-  "Calculate weekly college study hours with the Carnegie 2:1 rule. Includes 12, 15, and 18 credit hour workload tables and difficulty planning.";
+  "Enter your credits and subjects to get weekly study hours by the Carnegie rule, STEM included. Free study hours calculator, no ads, no sign up.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: CANONICAL_URL },
-  openGraph: {
-    title: FULL_TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: CANONICAL_URL,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/og/study-hours-calculator.png",
-        width: 1200,
-        height: 630,
-        alt: "Study Hours Calculator by CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: FULL_TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/og/study-hours-calculator.png"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/education/gpa-calculator", icon: "🎓", name: "GPA Calculator (4.0 Scale)" },
@@ -51,54 +22,33 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "How many hours should I study for a 3-credit college class?",
-    a: "According to the Carnegie 2:1 rule, plan for 6 hours of independent study each week outside of class, bringing total weekly time to 9 hours.",
+    q: "How many hours should I study for 15 credits?",
+    a: "The Carnegie rule suggests 2 hours outside class per credit hour, so about 30 hours a week for 15 credits. Enter your load here to adjust by subject.",
   },
   {
-    q: "How many study hours are required for 15 credits?",
-    a: "For a standard 15-credit full-time schedule, expect 15 hours in lecture plus 30 hours of independent study, totaling 45 hours per week.",
+    q: "Do STEM subjects need more study time?",
+    a: "Usually yes. Many students plan 3 hours per credit for maths and science. Mark your STEM credits here to see the higher total.",
   },
   {
-    q: "Does the 2:1 study rule apply to STEM and lab courses?",
-    a: "STEM courses with extensive labs, problem sets, and programming assignments typically demand a 3:1 ratio, or 9 hours of study per 3-credit course.",
-  },
-  {
-    q: "How accurate is this study hours calculator?",
-    a: "The baseline calculation is based on the federally recognized Carnegie 2:1 rule (2 outside study hours per 1 classroom credit hour). Rigor and grade multipliers provide tailored estimates based on course difficulty.",
-  },
-  {
-    q: "How many hours should I study per credit hour?",
-    a: "The Carnegie rule recommends budgeting 2 to 3 hours of outside study for every 1 credit hour. For a typical 15-credit semester, this equates to roughly 30 hours of weekly study time outside of class lectures.",
-  },
-  {
-    q: "If I take 15 credit hours in a 16-week semester, how much weekly study time should I plan?",
-    a: "For 15 credits, plan for 30 hours of independent studying, reading, and assignments per week. Combined with 15 hours spent in lectures, your total academic commitment is approximately 45 hours per week (equivalent to a full-time job).",
+    q: "How do I fit study hours into a busy week?",
+    a: "Split the weekly total across your free days. Enter your available days here to get a daily target you can actually keep.",
   },
 ];
-
-const SOFTWARE_APPLICATION_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Study Hours Calculator",
-  applicationCategory: "EducationalApplication",
-  operatingSystem: "All",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-};
 
 export default function StudyHoursCalculatorPage() {
   return (
     <CalcPage
       path={PATH}
       intro={DESCRIPTION}
+      callout="A search answer can quote the 2 to 1 rule. Here you can enter your exact credits and subject mix to get a weekly plan that fits your timetable."
       category={{ href: "/pages/education", label: "Education and School" }}
       title={H1_TITLE}
+      schemaName="Study Hours Calculator"
       breadcrumbLabel="Study Hours Calculator"
       description={DESCRIPTION}
       appCategory="EducationalApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
       related={RELATED_CALCULATORS}
       faq={FAQ_ITEMS}
       exactFaq={true}
@@ -110,16 +60,11 @@ export default function StudyHoursCalculatorPage() {
         url: "https://www.calcdigi.com/pages/about",
       }}
       datePublishedOverride="2026-11-01"
-      dateModifiedOverride="2026-11-15"
+      dateModifiedOverride="2026-12-23"
       article={
         <>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(SOFTWARE_APPLICATION_JSON_LD) }}
-          />
-
           <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/40 dark:bg-amber-950/20 text-sm leading-relaxed mb-6">
-            <strong>Quick Academic Guidance:</strong> Time management in higher education is governed by the federal Carnegie Unit standard, which establishes expected independent study workloads based on enrolled semester credit hours. By multiplying your credit load by discipline-specific rigor multipliers (1.5x for general education, 2.0x for standard courses, and 3.0x for intensive STEM), this tool constructs a weekly study budget across the 168 hours of your week. Optimize your exam performance using our <Link href="/calculators/education/final-grade-calculator" className="font-semibold text-amber-900 dark:text-amber-200 underline">final grade calculator</Link> and track cumulative scholastic records via our <Link href="/calculators/education/gpa-calculator" className="font-semibold text-amber-900 dark:text-amber-200 underline">GPA calculator</Link>.
+            <strong>Quick Academic Guidance:</strong> Time management in higher education is governed by the federal Carnegie Unit standard, which establishes expected independent study workloads based on enrolled semester credit hours. By multiplying your credit load by discipline-specific rigor multipliers (1.5x for general education, 2.0x for standard courses, and 3.0x for intensive STEM), this tool constructs a weekly study budget across the 168 hours of your week. Optimize your exam performance using our <Link href="/calculators/education/final-grade-calculator" className="font-semibold text-amber-900 dark:text-amber-200 underline">final grade calculator</Link>, track cumulative records via our <Link href="/calculators/education/gpa-calculator" className="font-semibold text-amber-900 dark:text-amber-200 underline">GPA calculator</Link>, and estimate 4-year tuition with our <Link href="/calculators/education/college-cost-calculator" className="font-semibold text-amber-900 dark:text-amber-200 underline">full college cost calculator</Link>.
           </div>
 
           {/* Featured Snippet Quick Answer Box */}

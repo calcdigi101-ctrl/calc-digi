@@ -48,10 +48,14 @@ export function CalcPage({
   path,
   category,
   title,
+  schemaName,
   breadcrumbLabel,
   intro,
+  callout,
   description,
   appCategory = "UtilityApplication",
+  preserveAppCategory = false,
+  operatingSystemOverride,
   article,
   html,
   faq = [],
@@ -71,10 +75,14 @@ export function CalcPage({
   path: string;
   category: { href: string; label: string };
   title: string;
+  schemaName?: string;
   breadcrumbLabel?: string;
   intro: string;
+  callout?: string;
   description: string;
   appCategory?: string;
+  preserveAppCategory?: boolean;
+  operatingSystemOverride?: string;
   /** Hand-written article, rendered below the tool. */
   article?: ReactNode;
   /** Article body (sanitized legacy content), rendered below the tool. */
@@ -155,6 +163,7 @@ export function CalcPage({
   const allFaqs = exactFaq ? faq : getCompleteCalculatorFaqs(title, category.label, faq);
 
   const resolvedAppCategory = (() => {
+    if (preserveAppCategory && appCategory) return appCategory;
     let cat = appCategory;
     if (cat === "UtilitiesApplication") cat = "UtilityApplication";
     if (cat && cat !== "UtilityApplication") return cat;
@@ -193,11 +202,11 @@ export function CalcPage({
     },
     {
       "@type": "WebApplication",
-      name: title,
+      name: schemaName || title,
       url: `${SITE_URL}${path}`,
       description,
       applicationCategory: resolvedAppCategory,
-      operatingSystem: "All",
+      operatingSystem: operatingSystemOverride || "All",
       browserRequirements: "Requires JavaScript",
       inLanguage: "en-US",
       isAccessibleForFree: true,
@@ -206,6 +215,7 @@ export function CalcPage({
       dateModified,
       author,
       publisher,
+      isPartOf: { "@type": "WebSite", name: "CalcDigi", url: `${SITE_URL}/` },
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
     {
@@ -317,6 +327,7 @@ export function CalcPage({
         crumbs={[{ href: "/", label: "Home" }, category, { label: breadcrumbLabel || title }]}
         title={title}
         intro={intro}
+        callout={callout}
         canonicalUrl={`${SITE_URL}${path}`}
         author={
           authorOverride
