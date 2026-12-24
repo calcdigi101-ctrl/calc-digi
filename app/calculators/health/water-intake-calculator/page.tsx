@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { HydrationElectrolyteCurveChart } from "@/components/flagship/health/editorial-charts";
 
 const PATH = "/calculators/health/water-intake-calculator";
-const TITLE = "Water Intake Calculator";
+const TITLE = "Water Intake Calculator: How Much Water a Day?";
 const DESCRIPTION =
-  "Free water intake calculator: determine your optimal daily hydration in liters and ounces based on body weight, workout sweat loss, ambient climate.";
+  "Enter weight, workout and climate to see how much water to drink daily in liters and ounces. Free water intake calculator, no ads.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,8 +17,27 @@ export default function Page() {
       category={{ href: "/pages/health", label: "Health & Fitness" }}
       title="Water Intake Calculator"
       intro="Calculate your personalized daily fluid intake requirement based on body weight, exercise sweat loss, ambient climate, and metabolic hydration needs according to National Academies of Sciences standards."
+      callout="A search answer can say 8 glasses. Here you can enter your weight and workout sweat loss to get your own liters and ounces."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-24"
+      exactFaq={true}
+      faq={[
+        {
+          q: "How much water should I drink a day?",
+          a: "A common starting point is about 30 to 35 ml per kg of body weight, more with heat and exercise. Enter your weight here for your target.",
+        },
+        {
+          q: "Does exercise change how much water I need?",
+          a: "Yes. Sweat loss during workouts adds to daily need. Add your workout time here to include it.",
+        },
+        {
+          q: "Is 3 liters of water a day too much?",
+          a: "For many active adults it is fine, spread across the day. Needs vary with size, climate and health conditions, so check your personal target here.",
+        },
+      ]}
       mathExpression="Daily Water (oz) = (Weight_lbs * 0.55) + (Workout_min / 30 * 12) * Climate_factor"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
@@ -197,7 +216,7 @@ export default function Page() {
             A persistent myth in recreational wellness is that caffeinated coffee and tea do not contribute toward daily hydration due to diuretic properties. Controlled crossover trials confirm that in habitual consumers, moderate caffeine doses (&le;400 mg/day) produce negligible acute diuretic effects. The fluid volume consumed in brewed coffee and tea contributes effectively to 24-hour total body water balance.
           </p>
           <p>
-            Assess your daily hydration by checking morning urine color against the validated Armstrong 8-level visual chart: levels 1 to 3 indicate healthy euhydration, while levels 4 through 8 warrant immediate fluid consumption.
+            Assess your daily hydration by checking morning urine color against the validated Armstrong 8-level visual chart: levels 1 to 3 indicate healthy euhydration, while levels 4 through 8 warrant immediate fluid consumption. Pair your fluid plan with body size tracking in our <a href="/calculators/health/bmi-calculator">BMI calculator</a> and daily energy needs in the <a href="/calculators/health/calorie-calculator">calorie calculator</a>.
           </p>
 
         </>

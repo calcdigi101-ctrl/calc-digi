@@ -1,41 +1,15 @@
 import type { Metadata } from "next";
 import Calculator from "@/components/calcs/finance/auto-loan-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { AutoLoanDepreciationEquityChart } from "@/components/flagship/finance/editorial-charts";
 
 const PATH = "/calculators/finance/auto-loan-calculator";
-const TITLE = "Auto Loan Calculator: Car Payment, Interest & Trade-In";
+const TITLE = "Auto Loan Calculator: Monthly Car Payment, Free";
 const DESCRIPTION =
-  "Free auto loan calculator. Calculate exact monthly car payments, total interest, amortization schedule, and state sales tax with trade-in equity and down payment.";
+  "Enter price, rate, term, tax and trade-in to see monthly car payment, total interest and payoff schedule. Free, no ads, no sign up.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=auto-loan-calculator",
-        width: 1200, height: 630,
-        alt: "Auto Loan Calculator - CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=auto-loan-calculator"],
-    title: TITLE,
-    description: DESCRIPTION,
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -44,8 +18,13 @@ export default function Page() {
       category={{ href: "/pages/finance", label: "Finance" }}
       title="Auto Loan Calculator"
       intro={DESCRIPTION}
+      callout="A search answer can quote a sample payment. Here you can add tax, trade-in and down payment to see the payment you will actually sign."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-24"
+      exactFaq={true}
       mathExpression="PMT = P \\times \\frac{r(1 + r)^n}{(1 + r)^n - 1}"
             article={
         <>
@@ -184,43 +163,23 @@ export default function Page() {
           <div className="space-y-3 pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
             <h3>Related Transportation &amp; Borrowing Tools</h3>
             <p>
-              Evaluate broader vehicular economics with our <a href="/calculators/transportation/fuel-cost-calculator">Fuel Cost Calculator</a>, plan commuting impact with the <a href="/calculators/transportation/commute-cost-calculator">Commute Cost Calculator</a>, calculate loan APR fees via the <a href="/calculators/finance/apr-calculator">APR Calculator</a>, and model general installment financing using the <a href="/calculators/finance/loan-calculator">Loan Calculator</a>.
+              Evaluate broader vehicular economics with our <a href="/calculators/transportation/fuel-cost-calculator">Fuel Cost Calculator</a>, plan commuting impact with the <a href="/calculators/transportation/commute-cost-calculator">Commute Cost Calculator</a>, calculate loan APR fees via the <a href="/calculators/finance/apr-calculator">APR Calculator</a>, project long-term investment opportunity costs with our <a href="/calculators/finance/compound-interest-calculator">compound interest calculator</a>, and model general installment financing using the <a href="/calculators/finance/loan-calculator">loan calculator</a>.
             </p>
           </div>
         </>
       }
       faq={[
         {
-          q: "How does a trade-in affect vehicle sales tax?",
-          a: "In over 40 U.S. states, trade-in credit reduces the taxable vehicle purchase price. For example, buying a $35,000 vehicle with an $8,000 trade-in in a 7% sales tax state assesses sales tax only on the $27,000 net difference, saving $560 in cash out-of-pocket taxes.",
+          q: "What is the monthly payment on a $30,000 car?",
+          a: "With $5,000 down at 7% over 60 months, about $495 a month before tax and fees. Enter your price and terms here for your payment.",
         },
         {
-          q: "Is a 72-month or 84-month auto loan advisable?",
-          a: "While extended terms lower monthly payments, they drastically escalate cumulative interest expenses and keep borrowers trapped in negative equity for 2 to 4 years. A 60-month term or shorter is strongly recommended to protect financial resilience.",
+          q: "Does a longer loan term save money?",
+          a: "It lowers the monthly payment but raises total interest. Compare 48, 60 and 72 months here to see the trade off.",
         },
         {
-          q: "What is GAP insurance and when is it necessary?",
-          a: "Guaranteed Asset Protection (GAP) insurance pays the monetary shortfall between your auto insurer's actual cash value payout and your outstanding lender loan balance if the car is stolen or totaled. It is vital when financing with less than a 20% down payment.",
-        },
-        {
-          q: "Do dealer documentation fees get rolled into the loan amount?",
-          a: "Yes. Dealer documentation (doc) fees, delivery charges, and governmental registration expenses are routinely rolled into the financed principal unless the buyer explicitly requests to pay them in cash out-of-pocket at contract signing.",
-        },
-        {
-          q: "Can I refinance an auto loan to a lower interest rate later?",
-          a: "Yes. If your credit score has improved or macroeconomic interest rates have dropped, refinancing your auto loan through a credit union or bank can lower monthly payments and reduce remaining interest charges, provided your vehicle's LTV qualifies.",
-        },
-        {
-          q: "What credit score is needed to qualify for top-tier auto loan rates?",
-          a: "Lenders typically reserve prime and super-prime promotional interest rates (such as 0% to 3.9% dealer APR incentives) for borrowers with FICO credit scores of 740 or higher. Scores below 660 generally incur non-prime subprime APR surcharges.",
-        },
-        {
-          q: "How does making bi-weekly auto loan payments save interest?",
-          a: "By paying half of your monthly payment every two weeks, you execute 26 half-payments per calendar year, equaling 13 full monthly payments instead of 12. That extra payment reduces loan principal faster, shortening your loan term and slashing interest charges.",
-        },
-        {
-          q: "What is the difference between simple interest and precomputed auto loans?",
-          a: "Virtually all modern consumer auto loans utilize simple interest, where interest accrues daily based on remaining unpaid principal, rewarding early extra payments. Rare precomputed interest loans calculate all interest upfront, offering no interest savings for early payoff.",
+          q: "How does trade-in affect my payment?",
+          a: "Trade-in value reduces the amount financed, like a down payment. Enter it here to see the lower payment and interest.",
         },
       ]}
       related={[
