@@ -1,68 +1,30 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MacroCalculator } from "@/components/flagship/health/MacroCalculator";
+import { calcMetadata } from "@/components/flagship/CalcPage";
 import { CalculatorPage, DataTable, Editorial, Faq, Formula, JsonLd, RelatedLinks } from "@/components/flagship/shell";
 import { MacroFuelPartitioningChart } from "@/components/flagship/health/editorial-charts/MacroFuelPartitioningChart";
 import { SITE_URL } from "@/lib/site";
 
 const PATH = "/calculators/health/macro-calculator";
-const TITLE = "Macro Calculator";
+const TITLE = "Macro Calculator: Protein, Carbs and Fat in Grams";
 const DESCRIPTION =
-  "Free Macro Calculator (IIFYM). Calculate your daily macronutrient breakdown in grams for weight loss, lean muscle gain, keto, or maintenance with interactive.";
+  "Enter your calories and goal to split protein, carbs and fat into daily grams for fat loss, muscle gain or keto. Free, no ads.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/og-image.png"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const FAQ_ITEMS = [
   {
-    q: "How much protein do I need per day?",
-    a: "The Recommended Dietary Allowance (RDA) baseline is 0.8 grams per kilogram (0.36 g/lb) of body weight for sedentary adults. For active individuals, resistance training, or during a calorie deficit (fat loss), clinical sports nutrition guidelines recommend 1.6 to 2.2 grams per kilogram (0.8 to 1.0 g/lb) to preserve and synthesize lean muscle tissue.",
+    q: "How many grams of protein, carbs and fat should I eat?",
+    a: "It depends on calories and goal. At 2,000 calories with a 30/40/30 split, that is about 150 g protein, 200 g carbs and 67 g fat. Enter yours here.",
   },
   {
-    q: "What is IIFYM (If It Fits Your Macros)?",
-    a: "IIFYM, also known as flexible dieting, is a nutritional methodology emphasizing total daily energy balance and macronutrient targets (grams of protein, carbohydrates, and fats) rather than strictly categorizing specific foods as 'clean' or 'dirty'. As long as micronutrient and fiber needs are met, food selection can remain flexible.",
+    q: "What macro split is best for fat loss?",
+    a: "Higher protein helps protect muscle in a deficit. Many people start near 35 to 40% protein, then adjust carbs and fat to preference.",
   },
   {
-    q: "Why do dietary fats have more calories than proteins and carbohydrates?",
-    a: "Fat molecules (triglycerides) have higher carbon-hydrogen bond density and lower oxygen content, yielding 9 calories per gram upon metabolic oxidation. In contrast, proteins and carbohydrates yield 4 calories per gram.",
-  },
-  {
-    q: "Which macro ratio is best for fat loss (cutting)?",
-    a: "A high-protein macro split—such as 35–40% protein, 30–35% carbohydrates, and 25–30% fats—is clinically optimal during a calorie deficit. Higher protein intake suppresses the hunger hormone ghrelin, increases satiety peptide PYY, and spares muscle mass during energy restriction.",
-  },
-  {
-    q: "How many carbs are allowed on a Ketogenic (Keto) diet?",
-    a: "A standard ketogenic diet restricts daily net carbohydrates (total carbs minus fiber) to 20 to 50 grams per day, representing approximately 5% of total daily calorie intake, while dietary fats supply 70% to 75% of calories to induce metabolic ketosis.",
-  },
-  {
-    q: "Do I have to hit my macros exactly to the gram each day?",
-    a: "No. Reaching within ±5 grams of your protein and carbohydrate goals and ±3 grams of your fat target is more than sufficient for exceptional body composition results. Consistency across weekly averages matters far more than daily perfection.",
+    q: "How do keto macros differ?",
+    a: "Keto keeps carbs very low, often under 50 g a day, with fat making up most calories. Pick the keto option here to see your grams.",
   },
 ];
 
@@ -108,8 +70,9 @@ export default function Page() {
               url: `${SITE_URL}${PATH}`,
               description: DESCRIPTION,
               applicationCategory: "HealthApplication",
-              operatingSystem: "All",
+              operatingSystem: "Any",
               browserRequirements: "Requires JavaScript",
+              isPartOf: { "@type": "WebSite", name: "CalcDigi", url: `${SITE_URL}/` },
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             },
             {
@@ -132,6 +95,7 @@ export default function Page() {
         ]}
         title="Macro Calculator"
         intro="Calculate your optimal daily macronutrients (protein, carbohydrates, and fats) in grams and calories based on your body metrics and fitness goals. Includes flexible diet presets, visual donut charts, and per-meal distributions."
+        callout="A search answer can quote a 40/30/30 split. Here you can set your calories and goal and get gram targets you can actually follow."
       >
         <Suspense fallback={<div className="h-96 rounded-2xl bg-slate-100 dark:bg-slate-800 animate-pulse" />}>
           <MacroCalculator />
@@ -161,7 +125,7 @@ export default function Page() {
               <span>⚡ Quick Answer · What Are Macronutrients?</span>
             </div>
             <p className="text-sm leading-relaxed mb-3">
-              <strong>Macronutrients</strong> are the three primary nutritional compounds your body requires in large daily quantities to sustain life and fuel exercise: <strong>Protein</strong> (4 cal/g), <strong>Carbohydrates</strong> (4 cal/g), and <strong>Fats</strong> (9 cal/g). While total energy intake computed with our <a href="/calculators/health/calorie-calculator">Calorie Calculator</a> determines whether you gain, lose, or maintain weight, your macronutrient ratio determines whether that change is lean muscle or body fat. Explore our dedicated <a href="/calculators/health/protein-intake-calculator">Protein Intake Calculator</a> for optimal muscle protein synthesis or the <a href="/calculators/health/intermittent-fasting-calculator">Intermittent Fasting Calculator</a> for scheduled nutrient timing.
+              <strong>Macronutrients</strong> are the three primary nutritional compounds your body requires in large daily quantities to sustain life and fuel exercise: <strong>Protein</strong> (4 cal/g), <strong>Carbohydrates</strong> (4 cal/g), and <strong>Fats</strong> (9 cal/g). While total energy intake computed with our <a href="/calculators/health/calorie-calculator">calorie calculator</a> determines whether you gain, lose, or maintain weight, your macronutrient ratio determines whether that change is lean muscle or body fat. Explore our dedicated <a href="/calculators/health/protein-intake-calculator">daily protein intake calculator</a> for optimal muscle protein synthesis or the <a href="/calculators/health/intermittent-fasting-calculator">Intermittent Fasting Calculator</a> for scheduled nutrient timing.
             </p>
             <div className="grid sm:grid-cols-3 gap-3 text-xs pt-2 border-t border-emerald-100 dark:border-emerald-900/50">
               <div>

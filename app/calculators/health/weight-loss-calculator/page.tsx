@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { WeightLossTrajectoryChart } from "@/components/flagship/health/editorial-charts";
 
 const PATH = "/calculators/health/weight-loss-calculator";
-const TITLE = "Weight Loss Calculator";
+const TITLE = "Weight Loss Calculator: Calories and Target Date";
 const DESCRIPTION =
-  "Free weight loss calculator: calculate your optimal daily calorie deficit, target date, and lean muscle retention protein targets using Mifflin-St Jeor.";
+  "Enter current and goal weight to get your daily calorie target and the date you reach it at a safe pace. Free, no ads, no sign up.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const ENERGY_BALANCE_TABLE = [
   { model: "Wishnofsky 3,500 Rule (1958)", mechanism: "Static linear energy balance: assumes 1 lb fat = 3,500 kcal perpetually.", limitation: "Severely overestimates long-term weight loss; ignores metabolic slowdown and body mass contraction.", accuracy: "Reliable only for weeks 1–4." },
@@ -24,8 +24,27 @@ export default function WeightLossPage() {
       category={{ href: "/pages/health", label: "Health & Fitness" }}
       title="Weight Loss Calculator"
       intro="Calculate your scientific daily caloric intake, healthy target deficit, and realistic goal timeline. Powered by Mifflin-St Jeor resting calorimetry and the National Institutes of Health (NIH) dynamic metabolic adaptation model."
+      callout="A search answer can quote a 500 calorie deficit. Here you can enter your weights and pace to see your target date and daily calories."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-24"
+      exactFaq={true}
+      faq={[
+        {
+          q: "How many calories should I eat to lose weight?",
+          a: "Start 300 to 500 calories below maintenance for steady loss. Enter your details here to get maintenance and your deficit target.",
+        },
+        {
+          q: "How long will it take to lose 10 kg?",
+          a: "At about 0.5 kg a week, roughly 20 weeks. Your pace, starting weight and consistency change it. Enter your numbers here for a date.",
+        },
+        {
+          q: "What is a safe rate of weight loss?",
+          a: "About 0.5 to 1% of body weight per week is a common safe range. Faster usually costs muscle and is harder to keep.",
+        },
+      ]}
       mathExpression="Daily Calories = Maintenance TDEE - Target Deficit"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
@@ -234,7 +253,7 @@ export default function WeightLossPage() {
         <section className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
           <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Related Clinical &amp; Metabolic Companion Tools</h3>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Sustainable weight loss requires balancing caloric deficit against resting metabolic preservation. Determine your baseline caloric requirements with our <a href="/calculators/health/calorie-calculator">Calorie Calculator</a>, track resting energy changes via the <a href="/calculators/health/bmr-calculator">BMR Calculator</a>, configure target macronutrient ratios with the <a href="/calculators/health/macro-calculator">Macro Calculator</a>, and preserve metabolically active muscle using the <a href="/calculators/health/protein-intake-calculator">Protein Intake Calculator</a>.
+            Sustainable weight loss requires balancing caloric deficit against resting metabolic preservation. Determine your baseline caloric requirements with our <a href="/calculators/health/calorie-calculator">calorie calculator</a>, track resting energy changes via the <a href="/calculators/health/bmr-calculator">BMR Calculator</a>, configure target macronutrient ratios with the <a href="/calculators/health/macro-calculator">Macro Calculator</a>, and preserve metabolically active muscle using the <a href="/calculators/health/protein-intake-calculator">protein target calculator</a>.
           </p>
         </section>
               </>

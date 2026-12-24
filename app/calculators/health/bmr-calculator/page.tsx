@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { BmrAgeDeclineChart } from "@/components/flagship/health/editorial-charts";
 
 const PATH = "/calculators/health/bmr-calculator";
-const TITLE = "BMR Calculator";
+const TITLE = "BMR Calculator: Calories You Burn at Rest, Free";
 const DESCRIPTION =
-  "Free BMR calculator: calculate your Basal Metabolic Rate using the clinically validated Mifflin-St Jeor and Revised Harris-Benedict formulas with daily.";
+  "Enter age, weight and height to get calories you burn at rest, plus your daily maintenance target. Free BMR calculator, no ads.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,8 +17,27 @@ export default function Page() {
       category={{ href: "/pages/health", label: "Health & Fitness" }}
       title="BMR Calculator"
       intro="Accurately calculate your Basal Metabolic Rate (BMR)—the minimum daily calories your body burns at complete rest to sustain vital cellular, brain, and cardiac functions."
+      callout="A search answer can quote 1,600 calories. Here you can enter your body details and get your own resting burn and maintenance target."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-24"
+      exactFaq={true}
+      faq={[
+        {
+          q: "What is a normal BMR?",
+          a: "Many adults fall between about 1,200 and 2,000 calories a day at rest, depending on size, age and sex. Enter your details here for your number.",
+        },
+        {
+          q: "Is BMR the calories I should eat?",
+          a: "No. BMR is rest only. Eating at BMR is usually too low. Add activity to get TDEE, then set your target from there.",
+        },
+        {
+          q: "Which BMR formula is most accurate?",
+          a: "Mifflin-St Jeor is generally the best fit for most adults. This calculator shows it alongside Harris-Benedict so you can compare.",
+        },
+      ]}
       mathExpression="BMR = (10 * weight_kg) + (6.25 * height_cm) - (5 * age) + s"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
@@ -58,9 +77,9 @@ export default function Page() {
             demands 9%, and other tissues consume the remaining 20%.
           </p>
           <p>
-            For the average non-athlete, BMR constitutes the overwhelming majority—roughly <strong>60% to 75%</strong>—of
-            <a href="/calculators/health/tdee-calculator"> Total Daily Energy Expenditure (TDEE)</a>. The remaining energy burn is split between Non-Exercise Activity Thermogenesis
-            (NEAT, ~15%), the Thermic Effect of Food (TEF, ~10%), and deliberate physical exercise (EAT, ~5% to 15%). To compute your exact daily deficit or surplus targets, pair this with our <a href="/calculators/health/calorie-calculator">Calorie Calculator</a> or <a href="/calculators/health/weight-loss-calculator">Weight Loss Calculator</a>, or track your metabolically active tissue using the <a href="/calculators/health/lean-body-mass-calculator">Lean Body Mass Calculator</a>.
+            For the average non-athlete, BMR constitutes the overwhelming majority—roughly <strong>60% to 75%</strong>—of your{" "}
+            <a href="/calculators/health/tdee-calculator">TDEE calculator</a> target. The remaining energy burn is split between Non-Exercise Activity Thermogenesis
+            (NEAT, ~15%), the Thermic Effect of Food (TEF, ~10%), and deliberate physical exercise (EAT, ~5% to 15%). To compute your exact daily deficit or surplus targets, pair this with our <a href="/calculators/health/calorie-calculator">daily calorie calculator</a> or <a href="/calculators/health/weight-loss-calculator">Weight Loss Calculator</a>, or track your metabolically active tissue using the <a href="/calculators/health/lean-body-mass-calculator">Lean Body Mass Calculator</a>.
           </p>
 
           

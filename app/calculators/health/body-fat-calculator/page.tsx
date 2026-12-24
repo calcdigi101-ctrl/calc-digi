@@ -3,75 +3,28 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BodyFatCalculator } from "@/components/flagship/health/BodyFatCalculator";
 import { NavyBodyFatCircumferenceChart } from "@/components/flagship/health/editorial-charts/NavyBodyFatCircumferenceChart";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 
 const PATH = "/calculators/health/body-fat-calculator";
-const TITLE = "Body Fat Calculator";
+const TITLE = "Body Fat Calculator: Navy Method, Free and No Ads";
 const DESCRIPTION =
-  "Calculate your body fat percentage, lean body mass, and fat mass using the clinically validated US Navy circumference method. Review ACE healthy fitness.";
+  "Enter neck, waist and height to get your body fat percentage, fat mass and lean mass by the Navy tape method. Free, no ads, no sign up.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=body-fat-calculator",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=body-fat-calculator"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata: Metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const FAQ_ITEMS = [
   {
-    q: "How accurate is the US Navy body fat circumference method?",
-    a: "The US Navy circumference method, developed by Drs. JA Hodgdon and MB Beckett at the Naval Health Research Center, demonstrates an accuracy within 3% to 4% of dual-energy X-ray absorptiometry (DEXA) and underwater hydrostatic weighing across diverse demographic cohorts. Its accuracy depends on using an inelastic anthropometric tape measure pulled flat against skin at exact anatomical landmarks without tissue depression.",
+    q: "What is a healthy body fat percentage?",
+    a: "Roughly 10 to 20% for most men and 18 to 28% for most women is a common healthy range, and age shifts it. Enter your measurements here to see where you sit.",
   },
   {
-    q: "What is an optimal, healthy body fat percentage for adult men?",
-    a: "The American Council on Exercise (ACE) defines the optimal fitness body fat category for adult men as 14% to 17%, with 6% to 13% typical for competitive athletes and 18% to 24% representing acceptable population averages. Body fat levels below 2% to 5% threaten essential organ cushion and testosterone synthesis, while percentages exceeding 25% indicate clinical obesity with elevated cardiovascular risk.",
+    q: "How accurate is the Navy body fat method?",
+    a: "Usually within about 3 to 4 percentage points of lab methods when measurements are taken carefully. Measure at the same spots each time to track change.",
   },
   {
-    q: "What is an optimal, healthy body fat percentage for adult women?",
-    a: "For adult biological women, ACE classifies 21% to 24% as the healthy fitness range, 14% to 20% for athletes, and 25% to 31% as acceptable. Women require a minimum essential fat threshold of 10% to 13% to sustain steroid hormone production (estrogen, progesterone), maintain ovulatory menstrual cycles, and preserve bone mineral density. Body fat exceeding 32% denotes clinical obesity.",
-  },
-  {
-    q: "Why does the female formula require hip circumference while the male formula does not?",
-    a: "Sexual dimorphism in adipose storage patterns dictates distinct measurement sites. Under the influence of estrogen, biological females deposit subcutaneous adipose tissue preferentially around the pelvic girdle, gluteals, and upper thighs (gynoid distribution). In contrast, testosterone-dominated males preferentially accumulate visceral and subcutaneous fat in the abdominal depot (android distribution), requiring only waist and neck measurements.",
-  },
-  {
-    q: "Where exactly should the tape measure be placed on the waist and neck?",
-    a: "For men, measure horizontal waist circumference at the level of the umbilicus (navel), keeping arms relaxed at the sides after a normal passive expiration. For women, measure at the narrowest horizontal circumference of the torso between the lower costal rib margin and the superior iliac crest. For both sexes, measure the neck horizontally just inferior to the laryngeal prominence (Adam\'s apple).",
-  },
-  {
-    q: "How does body fat percentage differ fundamentally from Body Mass Index (BMI)?",
-    a: "Body Mass Index evaluates total body weight relative to squared height (kg/m²) as an epidemiological surrogate, failing to discriminate between metabolically dense skeletal muscle, skeletal bone mineral, and adipose tissue. Consequently, muscular strength athletes are frequently misdiagnosed as 'overweight' or 'obese' on BMI charts despite harboring minimal fat. Body fat assessment partitions total mass into functional tissue compartments.",
-  },
-  {
-    q: "What is the physiological difference between visceral fat and subcutaneous fat?",
-    a: "Subcutaneous adipose tissue resides directly beneath the dermis and serves as thermal insulation and energetic storage. Visceral adipose tissue is deposited deep within the peritoneal cavity surrounding internal organs like the liver, pancreas, and intestines. Visceral fat is metabolically active and secretes pro-inflammatory cytokines (TNF-alpha, IL-6), significantly increasing risks of hepatic steatosis, insulin resistance, and atherosclerosis.",
-  },
-  {
-    q: "What is the safest weekly rate of body fat loss to prevent muscle wasting?",
-    a: "Clinical sports nutrition recommends a fat loss velocity of 0.5% to 1.0% of total body weight per week (equivalent to 1 to 2 pounds of adipose tissue). More rapid weight loss accelerates skeletal muscle proteolysis, drops circulating leptin and active thyroid T3, reduces resting metabolic rate, and triggers severe neuroendocrine hunger signals.",
+    q: "How much fat mass do I carry?",
+    a: "Fat mass is body weight times body fat percentage. At 80 kg and 20%, that is 16 kg. Enter your numbers here for your fat and lean mass.",
   },
 ];
 
@@ -103,10 +56,16 @@ export default function BodyFatCalculatorPage() {
     <CalcPage
       path={PATH}
       intro={DESCRIPTION}
+      callout="A search answer can quote a healthy range. Here you can enter your own tape measurements and see your percentage, fat mass and lean mass."
       category={{ href: "/pages/health", label: "Health" }}
-      title={TITLE}
+      title="Body Fat Calculator"
+      schemaName="Body Fat Calculator"
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-24"
+      exactFaq={true}
       mathExpression="\\%\\text{BF} = 495 / D_b - 450"
       related={RELATED}
       faq={FAQ_ITEMS}
@@ -124,7 +83,7 @@ export default function BodyFatCalculatorPage() {
           </div>
           <h2>What Is Body Fat Percentage? (Quick Answer)</h2>
           <p>
-            <strong>Body fat percentage (% BF)</strong> represents the total mass of adipose tissue divided by total body weight, expressed as a percentage. Unlike simple scale weight or <Link href="/calculators/health/bmi-calculator">BMI</Link>, body fat percentage partitions your physical mass into two functional compartments: <strong>Fat Mass</strong> (subcutaneous and visceral adipose tissue) and <strong>Lean Body Mass (LBM)</strong> (skeletal muscle, internal organs, bone mineral, and body fluids).
+            <strong>Body fat percentage (% BF)</strong> represents the total mass of adipose tissue divided by total body weight, expressed as a percentage. Unlike simple scale weight or our <Link href="/calculators/health/bmi-calculator">BMI calculator</Link>, body fat percentage partitions your physical mass into two functional compartments: <strong>Fat Mass</strong> (subcutaneous and visceral adipose tissue) and your <Link href="/calculators/health/lean-body-mass-calculator">lean body mass calculator</Link> total (skeletal muscle, internal organs, bone mineral, and body fluids).
           </p>
           <p>
             The clinically recommended fitness range is <strong>14% to 17% for men</strong> and <strong>21% to 24% for women</strong>. To optimize body composition, individuals typically implement a modest caloric deficit calculated via our <Link href="/calculators/health/calorie-calculator">Calorie Calculator</Link> and track energy expenditure with our <Link href="/calculators/health/tdee-calculator">TDEE Calculator</Link> while engaging in progressive resistance training.

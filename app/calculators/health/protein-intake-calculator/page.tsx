@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { ProteinIntakeSpectrumChart } from "@/components/flagship/health/editorial-charts";
 
 const PATH = "/calculators/health/protein-intake-calculator";
-const TITLE = "Protein Intake Calculator";
+const TITLE = "Protein Intake Calculator: How Much Per Day? Free";
 const DESCRIPTION =
-  "Free protein intake calculator: determine your optimal daily protein target in grams based on body weight, resistance training, fat loss preservation.";
+  "Enter weight and goal to find daily protein in grams, from the 0.8 g/kg minimum to muscle gain targets. Free, no ads, no sign up.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,8 +17,27 @@ export default function Page() {
       category={{ href: "/pages/health", label: "Health & Fitness" }}
       title="Protein Intake Calculator"
       intro="Accurately calculate your optimal daily dietary protein requirements in grams and meal doses based on body weight, training intensity, and athletic goals according to International Society of Sports Nutrition (ISSN) guidelines."
+      callout="A search answer can quote 0.8 g/kg. Here you can enter your weight and training goal to get the gram target that fits you."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-24"
+      exactFaq={true}
+      faq={[
+        {
+          q: "How much protein do I need per day?",
+          a: "The minimum for most adults is about 0.8 g per kg of body weight. Active people often aim for 1.2 to 2.2 g/kg. Enter your weight and goal here.",
+        },
+        {
+          q: "How much protein for muscle gain?",
+          a: "Around 1.6 to 2.2 g/kg a day supports muscle gain for most lifters when calories and training are in place. Check your grams here.",
+        },
+        {
+          q: "Can I eat too much protein?",
+          a: "For healthy kidneys, higher protein is generally well tolerated, but total calories still matter. Set your target here and spread it across meals.",
+        },
+      ]}
       mathExpression="Daily Protein (g) = Weight (kg) * Goal Multiplier (0.8 to 2.4 g/kg)"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
@@ -148,7 +167,7 @@ export default function Page() {
           <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
             <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Related Nutrition &amp; Performance Tools</h3>
             <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Optimizing protein distribution must be balanced against total daily energy and macronutrient targets. Structure your complete carbohydrate, fat, and protein ratios with our <a href="/calculators/health/macro-calculator">Macro Calculator</a>, determine daily energy needs with the <a href="/calculators/health/calorie-calculator">Calorie Calculator</a>, track active lean body mass with the <a href="/calculators/health/lean-body-mass-calculator">Lean Body Mass Calculator</a>, and test strength progression using the <a href="/calculators/health/one-rep-max-calculator">One Rep Max Calculator</a>.
+              Optimizing protein distribution must be balanced against total daily energy and macronutrient targets. Structure your complete carbohydrate, fat, and protein ratios with our <a href="/calculators/health/macro-calculator">macro calculator</a>, establish daily calorie burn in the <a href="/calculators/health/tdee-calculator">TDEE calculator</a>, determine daily energy needs with the <a href="/calculators/health/calorie-calculator">Calorie Calculator</a>, track active lean body mass with the <a href="/calculators/health/lean-body-mass-calculator">Lean Body Mass Calculator</a>, and test strength progression using the <a href="/calculators/health/one-rep-max-calculator">One Rep Max Calculator</a>.
             </p>
           </div>
     
