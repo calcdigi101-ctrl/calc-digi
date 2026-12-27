@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { LANDING_HTML } from "../lib/landingHtml.ts";
 
 const REPO = process.cwd();
 
@@ -28,4 +29,6 @@ test("CD-014: Homepage calculator starts at 0, respects reduced motion, hides ma
 
   // Synced into landingHtml.ts
   assert.ok(!synced.includes("2026.42"), "landingHtml.ts out of sync with landing.html");
+  assert.ok(html.includes('<a href="/calculators" class="hero-explore-btn">Explore All Calculators →</a>'));
+  assert.ok(LANDING_HTML.includes('<a href="/calculators" class="hero-explore-btn">Explore All Calculators →</a>'));
 });
