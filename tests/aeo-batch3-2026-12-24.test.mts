@@ -19,6 +19,8 @@ const BATCH3_ROUTES = [
       "What is a healthy body fat percentage?",
       "How accurate is the Navy body fat method?",
       "How much fat mass do I carry?",
+      "Does body fat percentage change with age?",
+      "How often should I measure body fat?",
     ],
     requiredLinks: ["/calculators/health/bmi-calculator", "/calculators/health/lean-body-mass-calculator"],
   },
@@ -35,6 +37,8 @@ const BATCH3_ROUTES = [
       "What is a normal BMR?",
       "Is BMR the calories I should eat?",
       "Which BMR formula is most accurate?",
+      "Does BMR fall with age?",
+      "Can I raise my BMR?",
     ],
     requiredLinks: ["/calculators/health/tdee-calculator", "/calculators/health/calorie-calculator"],
   },
@@ -51,6 +55,8 @@ const BATCH3_ROUTES = [
       "How many grams of protein, carbs and fat should I eat?",
       "What macro split is best for fat loss?",
       "How do keto macros differ?",
+      "Do macros matter if calories are right?",
+      "How do I split macros for muscle gain?",
     ],
     requiredLinks: ["/calculators/health/protein-intake-calculator", "/calculators/health/calorie-calculator"],
     customJsonLd: true,
@@ -68,6 +74,8 @@ const BATCH3_ROUTES = [
       "How much water should I drink a day?",
       "Does exercise change how much water I need?",
       "Is 3 liters of water a day too much?",
+      "Do tea and coffee count toward water intake?",
+      "What are signs I am not drinking enough?",
     ],
     requiredLinks: ["/calculators/health/bmi-calculator", "/calculators/health/calorie-calculator"],
   },
@@ -84,6 +92,8 @@ const BATCH3_ROUTES = [
       "How much protein do I need per day?",
       "How much protein for muscle gain?",
       "Can I eat too much protein?",
+      "How much protein per meal?",
+      "Is plant protein enough?",
     ],
     requiredLinks: ["/calculators/health/macro-calculator", "/calculators/health/tdee-calculator"],
   },
@@ -100,6 +110,8 @@ const BATCH3_ROUTES = [
       "How many calories should I eat to lose weight?",
       "How long will it take to lose 10 kg?",
       "What is a safe rate of weight loss?",
+      "Why did my weight loss stall?",
+      "How much protein while losing weight?",
     ],
     requiredLinks: ["/calculators/health/calorie-calculator", "/calculators/health/protein-intake-calculator"],
   },
@@ -116,6 +128,8 @@ const BATCH3_ROUTES = [
       "What is the monthly payment on a $30,000 car?",
       "Does a longer loan term save money?",
       "How does trade-in affect my payment?",
+      "How much down payment should I put on a car?",
+      "What credit score gets the best auto loan rate?",
     ],
     requiredLinks: ["/calculators/finance/loan-calculator", "/calculators/finance/compound-interest-calculator"],
   },
@@ -132,6 +146,8 @@ const BATCH3_ROUTES = [
       "How long to pay off $5,000 on a credit card?",
       "Why do minimum payments take so long?",
       "How much extra payment clears debt faster?",
+      "Should I pay more than the minimum?",
+      "Which card should I pay first?",
     ],
     requiredLinks: ["/calculators/finance/debt-payoff-calculator", "/calculators/finance/loan-calculator"],
   },
@@ -148,6 +164,8 @@ const BATCH3_ROUTES = [
       "How much should I save each month?",
       "How does compound interest grow savings?",
       "What if I start saving later?",
+      "How much emergency fund should I save?",
+      "Where should I keep savings?",
     ],
     requiredLinks: ["/calculators/finance/compound-interest-calculator", "/calculators/finance/retirement-calculator"],
   },
@@ -181,12 +199,14 @@ test("Batch 3 AEO Upgrade (2026-12-24): all 9 new routes + Salary cross-referenc
     for (const link of item.requiredLinks) {
       assert.ok(src.includes(link), `${item.route} missing internal link ${link}`);
     }
-    assert.equal(lastmod[item.route], "2026-12-24", `${item.route} lastmod should be 2026-12-24`);
+    assert.equal(lastmod[item.route], "2026-12-27", `${item.route} lastmod should be 2026-12-27`);
   }
 
-  // Cross-reference 10: Salary Calculator must NOT be overwritten
+  // Cross-reference 10: Salary Calculator must NOT be overwritten and must have 5 FAQs
   const salarySrc = fs.readFileSync(path.join(REPO, "app/calculators/finance/salary-calculator/page.tsx"), "utf8");
   assert.ok(salarySrc.includes("Salary Calculator: Hourly, Monthly and Yearly Pay | CalcDigi"));
   assert.ok(salarySrc.includes("exactFaq={true}"));
+  assert.ok(salarySrc.includes("How many working hours are in a standard year?"));
+  assert.ok(salarySrc.includes("What is the difference between bi-weekly and semi-monthly pay?"));
   assert.equal(lastmod["/calculators/finance/salary-calculator"], "2026-12-23");
 });

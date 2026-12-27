@@ -22,7 +22,7 @@ export default function Page() {
       appCategory="FinanceApplication"
       preserveAppCategory={true}
       operatingSystemOverride="Any"
-      dateModifiedOverride="2026-12-24"
+      dateModifiedOverride="2026-12-27"
       exactFaq={true}
       mathExpression="N = -\\frac{\\ln(1 - (B \\times r) / P)}{\\ln(1 + r)}"
       article={
@@ -166,6 +166,14 @@ export default function Page() {
         {
           q: "How much extra payment clears debt faster?",
           a: "Even $50 extra a month can cut months and hundreds in interest. Add your extra amount here to see the new payoff date.",
+        },
+        {
+          q: "Should I pay more than the minimum?",
+          a: "Yes, if you can. Fixed payments above the minimum clear the balance years sooner and save serious interest.",
+        },
+        {
+          q: "Which card should I pay first?",
+          a: "Paying the highest APR card first saves the most interest. Keep minimums on the rest while you attack it.",
         },
       ]}
       related={[

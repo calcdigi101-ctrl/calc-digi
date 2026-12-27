@@ -26,6 +26,14 @@ const FAQ_ITEMS = [
     q: "How do keto macros differ?",
     a: "Keto keeps carbs very low, often under 50 g a day, with fat making up most calories. Pick the keto option here to see your grams.",
   },
+  {
+    q: "Do macros matter if calories are right?",
+    a: "Calories decide weight change, macros decide what that change is made of. Enough protein protects muscle while you lose fat.",
+  },
+  {
+    q: "How do I split macros for muscle gain?",
+    a: "A small calorie surplus with protein near 1.6 to 2.2 g/kg works for most people. Set your goal here to get the grams.",
+  },
 ];
 
 const MACRO_ENERGY_ROWS = [

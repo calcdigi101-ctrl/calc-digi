@@ -22,7 +22,7 @@ export default function Page() {
       appCategory="HealthApplication"
       preserveAppCategory={true}
       operatingSystemOverride="Any"
-      dateModifiedOverride="2026-12-24"
+      dateModifiedOverride="2026-12-27"
       exactFaq={true}
       faq={[
         {
@@ -36,6 +36,14 @@ export default function Page() {
         {
           q: "Is 3 liters of water a day too much?",
           a: "For many active adults it is fine, spread across the day. Needs vary with size, climate and health conditions, so check your personal target here.",
+        },
+        {
+          q: "Do tea and coffee count toward water intake?",
+          a: "Yes. Drinks and food water all count toward the daily total, not only plain water.",
+        },
+        {
+          q: "What are signs I am not drinking enough?",
+          a: "Dark yellow urine, thirst, headache and tiredness are common signs. Pale yellow urine usually means intake is about right.",
         },
       ]}
       mathExpression="Daily Water (oz) = (Weight_lbs * 0.55) + (Workout_min / 30 * 12) * Climate_factor"

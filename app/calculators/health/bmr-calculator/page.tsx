@@ -22,7 +22,7 @@ export default function Page() {
       appCategory="HealthApplication"
       preserveAppCategory={true}
       operatingSystemOverride="Any"
-      dateModifiedOverride="2026-12-24"
+      dateModifiedOverride="2026-12-27"
       exactFaq={true}
       faq={[
         {
@@ -36,6 +36,14 @@ export default function Page() {
         {
           q: "Which BMR formula is most accurate?",
           a: "Mifflin-St Jeor is generally the best fit for most adults. This calculator shows it alongside Harris-Benedict so you can compare.",
+        },
+        {
+          q: "Does BMR fall with age?",
+          a: "Yes, roughly 1 to 2% per decade after age 20 as muscle mass drops. Strength training helps hold it up.",
+        },
+        {
+          q: "Can I raise my BMR?",
+          a: "Building muscle is the main lever, since muscle burns more at rest than fat. Sleep and enough protein also help.",
         },
       ]}
       mathExpression="BMR = (10 * weight_kg) + (6.25 * height_cm) - (5 * age) + s"

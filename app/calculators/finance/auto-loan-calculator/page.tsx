@@ -23,7 +23,7 @@ export default function Page() {
       appCategory="FinanceApplication"
       preserveAppCategory={true}
       operatingSystemOverride="Any"
-      dateModifiedOverride="2026-12-24"
+      dateModifiedOverride="2026-12-27"
       exactFaq={true}
       mathExpression="PMT = P \\times \\frac{r(1 + r)^n}{(1 + r)^n - 1}"
             article={
@@ -180,6 +180,14 @@ export default function Page() {
         {
           q: "How does trade-in affect my payment?",
           a: "Trade-in value reduces the amount financed, like a down payment. Enter it here to see the lower payment and interest.",
+        },
+        {
+          q: "How much down payment should I put on a car?",
+          a: "A common guide is 20% down on a new car, which keeps the loan below the car's falling value. Try different amounts here.",
+        },
+        {
+          q: "What credit score gets the best auto loan rate?",
+          a: "Scores above roughly 720 usually get the lowest rates. Even a 1% rate difference changes total interest a lot over 60 months.",
         },
       ]}
       related={[

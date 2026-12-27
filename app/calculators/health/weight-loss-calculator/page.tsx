@@ -29,7 +29,7 @@ export default function WeightLossPage() {
       appCategory="HealthApplication"
       preserveAppCategory={true}
       operatingSystemOverride="Any"
-      dateModifiedOverride="2026-12-24"
+      dateModifiedOverride="2026-12-27"
       exactFaq={true}
       faq={[
         {
@@ -43,6 +43,14 @@ export default function WeightLossPage() {
         {
           q: "What is a safe rate of weight loss?",
           a: "About 0.5 to 1% of body weight per week is a common safe range. Faster usually costs muscle and is harder to keep.",
+        },
+        {
+          q: "Why did my weight loss stall?",
+          a: "As weight falls, maintenance calories fall too, so the old deficit shrinks. Recalculate here with your new weight to reset the target.",
+        },
+        {
+          q: "How much protein while losing weight?",
+          a: "Around 1.6 to 2.2 g/kg helps protect muscle in a deficit. Check your target with the protein intake calculator.",
         },
       ]}
       mathExpression="Daily Calories = Maintenance TDEE - Target Deficit"

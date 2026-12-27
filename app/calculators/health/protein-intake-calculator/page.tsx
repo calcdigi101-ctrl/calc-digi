@@ -22,7 +22,7 @@ export default function Page() {
       appCategory="HealthApplication"
       preserveAppCategory={true}
       operatingSystemOverride="Any"
-      dateModifiedOverride="2026-12-24"
+      dateModifiedOverride="2026-12-27"
       exactFaq={true}
       faq={[
         {
@@ -36,6 +36,14 @@ export default function Page() {
         {
           q: "Can I eat too much protein?",
           a: "For healthy kidneys, higher protein is generally well tolerated, but total calories still matter. Set your target here and spread it across meals.",
+        },
+        {
+          q: "How much protein per meal?",
+          a: "Spreading the daily total over 3 to 4 meals, roughly 25 to 40 g each, works well for muscle protein synthesis.",
+        },
+        {
+          q: "Is plant protein enough?",
+          a: "Yes, with varied sources like lentils, beans, tofu and grains across the day. Total grams matter most.",
         },
       ]}
       mathExpression="Daily Protein (g) = Weight (kg) * Goal Multiplier (0.8 to 2.4 g/kg)"

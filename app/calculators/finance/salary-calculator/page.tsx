@@ -164,6 +164,14 @@ export default function Page() {
           q: "How much is $25 an hour per month?",
           a: "At 40 hours a week, about $4,333 gross per month before tax. Adjust hours in the calculator for your schedule.",
         },
+        {
+          q: "How many working hours are in a standard year?",
+          a: "A standard 40 hour work week totals 2,080 hours across 52 weeks. Divide your yearly salary by 2,080 to find your base hourly rate.",
+        },
+        {
+          q: "What is the difference between bi-weekly and semi-monthly pay?",
+          a: "Bi-weekly pay runs every two weeks for 26 paychecks a year, while semi-monthly pays twice a month for 24 paychecks. Adjust the schedule here to compare each paycheck.",
+        },
       ]}
       related={[
         { href: "https://www.calcdigi.com/calculators/finance/take-home-pay-calculator", icon: "💵", name: "Take-Home Pay Calculator" },
