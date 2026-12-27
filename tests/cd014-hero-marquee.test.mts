@@ -29,6 +29,6 @@ test("CD-014: Homepage calculator starts at 0, respects reduced motion, hides ma
 
   // Synced into landingHtml.ts
   assert.ok(!synced.includes("2026.42"), "landingHtml.ts out of sync with landing.html");
-  assert.ok(html.includes('<a href="/calculators" class="hero-explore-btn">Explore All Calculators →</a>'));
-  assert.ok(LANDING_HTML.includes('<a href="/calculators" class="hero-explore-btn">Explore All Calculators →</a>'));
+  assert.ok(html.includes('<a href="/calculators" class="hero-explore-btn font-sans">Explore All Calculators</a>'));
+  assert.ok(LANDING_HTML.includes('<a href="/calculators" class="hero-explore-btn font-sans">Explore All Calculators</a>'));
 });

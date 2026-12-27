@@ -421,7 +421,7 @@
         max-width: 36rem;
         margin-left: auto;
         margin-right: auto;
-        justify-content: flex-start;
+        justify-content: center;
       }
     }
 
@@ -434,16 +434,20 @@
     .hero-explore-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 14px 28px;
-      border-radius: 9999px;
+      justify-content: center;
+      width: 50%;
+      min-width: 260px;
+      height: 56px;
+      padding: 0 24px;
+      border-radius: 14px;
       background-color: #046a38;
       color: #ffffff !important;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 17px;
       line-height: 1.25;
+      text-align: center;
       text-decoration: none !important;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 12px rgba(4, 106, 56, 0.16), 0 2px 4px rgba(15, 23, 42, 0.06);
       transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
       white-space: nowrap;
     }
@@ -452,7 +456,7 @@
       color: #ffffff !important;
       text-decoration: none !important;
       transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(4, 106, 56, 0.22);
+      box-shadow: 0 6px 16px rgba(4, 106, 56, 0.24), 0 3px 6px rgba(15, 23, 42, 0.08);
     }
     .hero-explore-btn:focus-visible {
       outline: 2px solid #10b981;
@@ -771,7 +775,7 @@
           </div>
 
           <div class="hero-cta-row w-full max-w-xl">
-            <a href="/calculators" class="hero-explore-btn">Explore All Calculators →</a>
+            <a href="/calculators" class="hero-explore-btn font-sans">Explore All Calculators</a>
           </div>
 
         </div>
