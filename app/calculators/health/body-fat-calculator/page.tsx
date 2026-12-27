@@ -26,6 +26,14 @@ const FAQ_ITEMS = [
     q: "How much fat mass do I carry?",
     a: "Fat mass is body weight times body fat percentage. At 80 kg and 20%, that is 16 kg. Enter your numbers here for your fat and lean mass.",
   },
+  {
+    q: "Does body fat percentage change with age?",
+    a: "Yes. Muscle usually falls and fat rises with age, so the same weight can mean a higher percentage later. Recheck here every few months to track the trend.",
+  },
+  {
+    q: "How often should I measure body fat?",
+    a: "Every 2 to 4 weeks is enough to see real change. Daily readings mostly show water shifts, not fat change.",
+  },
 ];
 
 const ACE_ROWS = [
@@ -64,7 +72,7 @@ export default function BodyFatCalculatorPage() {
       appCategory="HealthApplication"
       preserveAppCategory={true}
       operatingSystemOverride="Any"
-      dateModifiedOverride="2026-12-24"
+      dateModifiedOverride="2026-12-27"
       exactFaq={true}
       mathExpression="\\%\\text{BF} = 495 / D_b - 450"
       related={RELATED}

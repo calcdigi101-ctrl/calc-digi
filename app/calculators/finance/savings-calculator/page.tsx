@@ -22,7 +22,7 @@ export default function Page() {
       appCategory="FinanceApplication"
       preserveAppCategory={true}
       operatingSystemOverride="Any"
-      dateModifiedOverride="2026-12-24"
+      dateModifiedOverride="2026-12-27"
       exactFaq={true}
       mathExpression="PMT = \\frac{FV - P(1 + r/n)^{nt}}{\\left[ \\frac{(1 + r/n)^{nt} - 1}{r/n} \\right]}"
       article={
@@ -184,6 +184,14 @@ export default function Page() {
         {
           q: "What if I start saving later?",
           a: "Starting later means a bigger monthly deposit for the same goal. Move the start date here to see the difference.",
+        },
+        {
+          q: "How much emergency fund should I save?",
+          a: "Three to six months of essential expenses is the common target. Set that as your goal here to get the monthly deposit.",
+        },
+        {
+          q: "Where should I keep savings?",
+          a: "A high yield savings account keeps money safe and earning while staying easy to reach. Match the return in this calculator to your account rate.",
         },
       ]}
       related={[
