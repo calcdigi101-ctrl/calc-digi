@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { InflationPurchasingPowerDecayChart } from "@/components/flagship/finance/editorial-charts";
 
 const PATH = "/calculators/finance/inflation-calculator";
-const TITLE = "Inflation Calculator: Historical US Dollar Purchasing Power";
+const TITLE = "Inflation Calculator: Buying Power Since 1913, Free";
 const DESCRIPTION =
-  "Calculate the buying power of the US dollar over time using official Consumer Price Index (CPI) datasets from 1913 to the present year.";
+  "Free inflation calculator, no ads. See what a dollar from any year since 1913 buys today, and what prices may look like in future.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -22,8 +22,13 @@ export default function Page() {
         { href: "https://www.calcdigi.com/calculators/finance/credit-card-payoff-calculator", icon: "💳", name: "Credit Card Payoff Calculator" },
       ]} title="Inflation Calculator"
       intro="Measure how price inflation degrades your fiat purchasing power over time. Project future living costs, compute historical equivalent basket values, and calculate real purchasing power."
+      callout="A search answer can quote this year inflation rate. Here you enter an amount and a year and see what that money buys today."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-28"
+      exactFaq={true}
       mathExpression="FV = PV \\times (1 + i)^n \\quad \\mid \\quad \\text{Purchasing Power} = \\frac{PV}{(1 + i)^n}"
       article={
         <>
@@ -143,43 +148,31 @@ export default function Page() {
 
           <h3>Related Wealth and Purchasing Power Solvers</h3>
           <p>
-            Safeguard your multi-decade savings against monetary dilution: calculate forward compound growth with the <a href="/calculators/finance/compound-interest-calculator" className="text-emerald-600 dark:text-emerald-400 hover:underline">Compound Interest Calculator</a>, model real retirement runway via the <a href="/calculators/finance/retirement-calculator" className="text-emerald-600 dark:text-emerald-400 hover:underline">Retirement Calculator</a>, plan salary adjustments with our <a href="/calculators/finance/salary-calculator" className="text-emerald-600 dark:text-emerald-400 hover:underline">Salary Calculator</a>, and audit your personal balance sheet solvency using the <a href="/calculators/finance/net-worth-calculator" className="text-emerald-600 dark:text-emerald-400 hover:underline">Net Worth Calculator</a>.
+            Safeguard your multi-decade savings against monetary dilution: project long-term portfolio growth with our <a href="/calculators/finance/investment-calculator" className="text-emerald-600 dark:text-emerald-400 hover:underline">investment calculator</a>, calculate forward compound growth with the <a href="/calculators/finance/compound-interest-calculator" className="text-emerald-600 dark:text-emerald-400 hover:underline">Compound Interest Calculator</a>, model real retirement runway via the <a href="/calculators/finance/retirement-calculator" className="text-emerald-600 dark:text-emerald-400 hover:underline">retirement calculator</a>, and plan salary adjustments with our <a href="/calculators/finance/salary-calculator" className="text-emerald-600 dark:text-emerald-400 hover:underline">Salary Calculator</a>.
           </p>
         </>
       }
       faq={[
         {
-          q: "What is the difference between headline CPI-U and Core CPI?",
-          a: "Headline CPI-U measures price changes across the entire consumer basket including food and energy. Core CPI strips out food and energy commodities because their spot prices fluctuate wildly due to weather events and geopolitical shocks. Central banks and economists monitor Core CPI to identify persistent underlying structural inflation trends."
+          q: "How much has inflation changed the dollar since 1913?",
+          a: "A dollar in 1913 bought roughly what more than 30 dollars buys today. Enter any year and amount here for the exact comparison.",
         },
         {
-          q: "How does the Rule of 72 calculate purchasing power halving?",
-          a: "Dividing 72 by the annual inflation rate yields the approximate number of years required for the general price level to double, which cuts the purchasing power of static cash in half. For example, at a 3.0% inflation rate, purchasing power is halved in approximately 72 / 3 = 24 years."
+          q: "What is CPI?",
+          a: "The Consumer Price Index tracks the average price of a basket of goods and services. Inflation is how fast that index rises, usually measured year over year.",
         },
         {
-          q: "What is the Fisher Equation and why does real interest rate matter?",
-          a: "The Fisher Equation states that the real interest rate equals (1 + Nominal Rate) / (1 + Inflation Rate) - 1, roughly approximated as Nominal Rate minus Inflation Rate. If a bond pays 4% nominal interest but annual inflation is 5%, your real return is -1%, meaning your purchasing power shrinks despite earning interest."
+          q: "Why does inflation hurt savings?",
+          a: "Cash that earns less than inflation loses buying power each year. At 3% inflation, money under the mattress buys about 26% less after 10 years.",
         },
         {
-          q: "Can cash held in a high-yield savings account (HYSA) beat inflation?",
-          a: "Rarely over multi-decade cycles. While HYSAs offer high yields when the Federal Reserve raises interest rates, interest income is subject to ordinary federal and state income taxes. After factoring in a 24% or 32% marginal tax bracket, after-tax HYSA yields typically trail inflation, resulting in slow purchasing power erosion."
+          q: "How do I work out a future price?",
+          a: "Grow today price by the inflation rate for each year. Enter the amount, rate and years here to see the future cost.",
         },
         {
-          q: "How does inflation benefit fixed-rate mortgage borrowers?",
-          a: "Inflation benefits fixed-rate borrowers by depreciating the real economic value of their debt. While your monthly mortgage principal and interest payment remains frozen for 30 years, nominal wages and property market values rise with inflation. Over time, servicing the fixed monthly payment consumes an ever-smaller percentage of your income."
+          q: "What inflation rate should I plan with?",
+          a: "Many long term plans use about 2 to 3% a year. Try a low and a high rate here to see how much the answer moves.",
         },
-        {
-          q: "What is shrinkflation versus skimpflation?",
-          a: "Shrinkflation occurs when manufacturers downsize product packaging (e.g., reducing a cereal box from 16 oz to 14 oz) while keeping the retail price unchanged. Skimpflation occurs when service providers downgrade operational quality, such as eliminating daily hotel housekeeping or replacing human customer service with automated chatbots."
-        },
-        {
-          q: "What asset classes have historically provided the most reliable inflation hedge?",
-          a: "Broad diversified equities (S&P 500) and real estate have historically provided the strongest multi-decade inflation hedges because corporations raise prices to preserve margins, and landlords raise rents. For short-term guaranteed capital preservation, Treasury Inflation-Protected Securities (TIPS) adjust principal values directly with the CPI."
-        },
-        {
-          q: "How does inflation compound over a 30-year retirement horizon?",
-          a: "At a mild 2.5% annual inflation rate, prices increase by 110% over 30 years, meaning a retiree spending $60,000 in year one will need $125,850 in year thirty just to maintain the same standard of living. Retirement plans must incorporate equity growth rather than relying entirely on fixed-income annuities."
-        }
       ]}
     >
       <Calculator />

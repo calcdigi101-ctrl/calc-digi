@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { RetirementNestEggDrawdownChart } from "@/components/flagship/finance/editorial-charts";
 
 const PATH = "/calculators/finance/retirement-calculator";
-const TITLE = "Retirement Calculator";
+const TITLE = "Retirement Calculator: How Much Do You Need? Free";
 const DESCRIPTION =
-  "Free retirement calculator: calculate target nest egg requirements, annual drawdown longevity, Social Security integration, and the 4% safe withdrawal rule.";
+  "Free retirement calculator, no ads. Find your target nest egg, monthly savings needed and how long your money lasts after you retire.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,8 +17,13 @@ export default function Page() {
       category={{ href: "/pages/finance", label: "Finance" }}
       title="Retirement Calculator"
       intro="Determine your target retirement nest egg, required monthly savings, and portfolio drawdown longevity. Model Social Security benefits, pension cash flows, inflation decay, and safe withdrawal rates."
+      callout="A search answer can quote a round number. Here you enter your age, savings and spending and see your own target and monthly amount."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-28"
+      exactFaq={true}
       mathExpression="\\text{Target Nest Egg} = \\frac{\\text{Annual Retirement Spending} - \\text{Social Security} - \\text{Pension}}{\\text{Safe Withdrawal Rate (SWR)}}"
       article={
         <>
@@ -139,43 +144,31 @@ export default function Page() {
           <div className="space-y-3 pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
             <h3>Related Retirement &amp; Tax Solvers</h3>
             <p>
-              Maximize employer match benefits via our <a href="/calculators/finance/401k-calculator">401(k) Calculator</a>, evaluate tax-free retirement growth with the <a href="/calculators/finance/roth-ira-calculator">Roth IRA Calculator</a>, project claiming age benefits using the <a href="/calculators/finance/social-security-calculator">Social Security Calculator</a>, and model multi-decade compounding using the <a href="/calculators/finance/compound-interest-calculator">Compound Interest Calculator</a>.
+              Maximize employer match benefits via our <a href="/calculators/finance/401k-calculator">401(k) calculator</a>, model portfolio returns with our <a href="/calculators/finance/investment-calculator">investment calculator</a>, evaluate tax-free retirement growth with the <a href="/calculators/finance/roth-ira-calculator">Roth IRA Calculator</a>, and project claiming age benefits using the <a href="/calculators/finance/social-security-calculator">Social Security Calculator</a>.
             </p>
           </div>
         </>
       }
       faq={[
         {
-          q: "What is the 4% rule in retirement planning?",
-          a: "The 4% rule originated from the 1998 Trinity Study. It states that an investor who withdraws 4% of their retirement portfolio in their first year of retirement, and adjusts that dollar amount annually for inflation, has a 95%+ probability of having capital left after 30 years.",
+          q: "How much money do I need to retire?",
+          a: "A common rule is 25 times yearly spending, so 40,000 a year points to about 1,000,000. Enter your spending here for a target that fits your plan.",
         },
         {
-          q: "How much money do I need to retire comfortably?",
-          a: "Most financial planners suggest replacing 70% to 80% of your pre-retirement annual income. Under the 4% rule, if you need $60,000 per year from your portfolio (beyond Social Security), you will need a target nest egg of $1,500,000 ($60,000 ÷ 0.04).",
+          q: "What is the 4% rule?",
+          a: "It suggests withdrawing about 4% of savings in the first retirement year, then adjusting for inflation. It is a planning guide, not a guarantee.",
         },
         {
-          q: "What is sequence of returns risk?",
-          a: "Sequence of returns risk is the danger of experiencing a major market downturn in the first few years of retirement. Liquidating depressed stocks to fund living expenses permanently impairs portfolio capital, drastically increasing the odds of running out of money.",
+          q: "How much should I save each month?",
+          a: "It depends on age, current savings and target. Starting earlier lowers the monthly amount a lot. Enter your numbers here to see yours.",
         },
         {
-          q: "When must I start taking Required Minimum Distributions (RMDs)?",
-          a: "Under the federal SECURE 2.0 Act, RMDs must begin by April 1 of the year following the year you turn age 73 (rising to age 75 in 2033). Failing to withdraw your full RMD triggers a 25% IRS excise tax penalty on the shortfall.",
+          q: "Does Social Security count toward my target?",
+          a: "Yes. Expected Social Security lowers what your savings must cover each year. Add it here so the target is not overstated.",
         },
         {
-          q: "Should early retirees (FIRE) use a 4% withdrawal rate?",
-          a: "No. The 4% rule was modeled for traditional 30-year retirements. Individuals retiring early at age 40 or 50 facing 40 to 50-year retirement horizons should utilize a more conservative safe withdrawal rate between 3.25% and 3.50% to prevent capital exhaustion.",
-        },
-        {
-          q: "How does inflation affect my retirement portfolio?",
-          a: "Inflation erodes the purchasing power of fixed income and cash. Over a 25-year retirement at 3% annual inflation, consumer prices double, meaning an initial $60,000 budget requires $125,000 in nominal dollars, making equity exposure necessary.",
-        },
-        {
-          q: "Can I work part-time in retirement without losing Social Security?",
-          a: "If you have reached Full Retirement Age (FRA, currently age 67), you can earn unlimited income without any reduction in Social Security benefits. If you claim before FRA, earning above statutory annual limits reduces current benefits by $1 for every $2 earned.",
-        },
-        {
-          q: "What is a bucket strategy for retirement withdrawals?",
-          a: "The bucket strategy divides wealth into three pools: Bucket 1 holds 1 to 2 years of living expenses in cash/HYSA; Bucket 2 holds 3 to 7 years in fixed-income bonds; Bucket 3 holds long-term equities for growth, preventing forced selling during bear markets.",
+          q: "What if I start saving late?",
+          a: "The monthly amount rises, but a later retirement age, higher savings rate or lower spending target can close much of the gap. Try those levers here.",
         },
       ]}
       related={[
