@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { FourOhOneKEmployerMatchGrowthChart } from "@/components/flagship/finance/editorial-charts";
 
 const PATH = "/calculators/finance/401k-calculator";
-const TITLE = "401(k) Calculator";
+const TITLE = "401(k) Calculator: Employer Match and Balance at 65";
 const DESCRIPTION =
-  "Free 401(k) calculator: calculate pre-tax employer match growth, employee contribution limits, vesting schedules, and retirement nest egg accumulation.";
+  "Free 401(k) calculator, no ads. Project your balance at 65 with employer match, 2026 contribution limits and compound growth.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,8 +17,13 @@ export default function Page() {
       category={{ href: "/pages/finance", label: "Finance" }}
       title="401(k) Calculator"
       intro="Project your 401(k) retirement nest egg, employer matching contributions, tax-deferred compounding, and terminal distribution balances under current IRS contribution limits."
+      callout="A search answer can quote the contribution limit. Here you enter salary, contribution and match and see your projected balance at 65."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-28"
+      exactFaq={true}
       mathExpression="\\text{Total 401k Contribution} = C_{\\text{employee}} + \\min(S \\times m_{\\text{cap}}, \\; S \\times C_{\\text{rate}} \\times m_{\\text{match}})"
       article={
         <>
@@ -137,43 +142,31 @@ export default function Page() {
           <div className="space-y-3 pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
             <h3>Related Retirement &amp; Tax Planning Solvers</h3>
             <p>
-              Plan your total retirement runway with our <a href="/calculators/finance/retirement-calculator">Retirement Calculator</a>, compare tax-free growth using the <a href="/calculators/finance/roth-ira-calculator">Roth IRA Calculator</a>, model paycheck deductions with the <a href="/calculators/finance/take-home-pay-calculator">Take-Home Pay Calculator</a>, and audit federal brackets via the <a href="/calculators/finance/tax-calculator">Tax Calculator</a>.
+              Plan your total retirement runway with our <a href="/calculators/finance/retirement-calculator">retirement calculator</a>, compare tax-free growth using the <a href="/calculators/finance/roth-ira-calculator">Roth IRA Calculator</a>, model paycheck deductions with the <a href="/calculators/finance/take-home-pay-calculator">Take-Home Pay Calculator</a>, and audit federal brackets via the <a href="/calculators/finance/tax-calculator">income tax calculator</a>.
             </p>
           </div>
         </>
       }
       faq={[
         {
-          q: "What is an employer 401(k) match and why is it important?",
-          a: "An employer match is additional money contributed by your employer to your 401(k) account based on your salary deferrals. Common formulas include a 50% match up to 6% of pay. Not contributing enough to capture the full match is essentially turning down free compensation.",
+          q: "How much should I put in my 401(k)?",
+          a: "At least enough to get the full employer match, since that is part of your pay. Many people aim for 10 to 15% of salary including the match.",
         },
         {
-          q: "What is the difference between a Traditional 401(k) and a Roth 401(k)?",
-          a: "Traditional 401(k) contributions are made with pre-tax dollars, lowering your taxable income today, but withdrawals in retirement are taxed as ordinary income. Roth 401(k) contributions use after-tax dollars, providing no immediate tax deduction, but qualified withdrawals in retirement are 100% tax-free.",
+          q: "What is an employer match?",
+          a: "Your employer adds money based on what you contribute, for example 50 cents per dollar up to 6% of pay. Enter your match here, it changes the projection a lot.",
         },
         {
-          q: "What happens to my 401(k) when I change employers?",
-          a: "You have four primary options: roll over the balance into a Traditional or Roth IRA (often providing lower fees and wider investment options), roll it into your new employer's 401(k), leave it in the former employer's plan (if balance exceeds $5,000), or cash it out (which triggers taxes and a 10% penalty).",
+          q: "Is 401(k) money taxed?",
+          a: "Traditional 401(k) contributions lower taxable income now and are taxed when withdrawn in retirement. Roth 401(k) is taxed now and qualified withdrawals are tax free.",
         },
         {
-          q: "Can I borrow money from my 401(k)?",
-          a: "Most plans permit 401(k) loans allowing you to borrow up to 50% of your vested balance (maximum $50,000) repaid via payroll deductions over 5 years. However, if you leave your job with an outstanding loan, the unpaid balance may become taxable as a premature distribution with a 10% penalty.",
+          q: "What happens if I leave my job?",
+          a: "Your own contributions are always yours. Employer money may follow a vesting schedule, so check how much is vested before you move.",
         },
         {
-          q: "What is a 401(k) vesting schedule?",
-          a: "A vesting schedule determines how much of the employer matching dollars you legally own based on your years of service. Your own personal contributions are always 100% vested immediately, while employer match dollars may require 1 to 6 years of service to become fully vested.",
-        },
-        {
-          q: "What is the early withdrawal penalty for a 401(k)?",
-          a: "Withdrawing funds from a 401(k) before age 59½ generally incurs ordinary federal and state income taxes plus a mandatory 10% IRS early withdrawal penalty, unless qualifying for specific IRS exceptions (such as the Rule of 55, total disability, or medical expenses).",
-        },
-        {
-          q: "What are the 2026 401(k) contribution limits?",
-          a: "For 2026, the IRS employee elective deferral limit is $24,500. Workers age 50 and older can add an $8,000 catch-up ($32,500 total), while workers aged 60 to 63 qualify for the $11,250 SECURE 2.0 super catch-up. Total combined contributions from employee and employer are capped at $72,000 before catch-ups.",
-        },
-        {
-          q: "What is the Rule of 55 for 401(k) withdrawals?",
-          a: "The Rule of 55 is an IRS provision allowing employees who separate from their employer during or after the calendar year in which they turn age 55 to take penalty-free distributions from that specific employer's 401(k) plan, avoiding the 10% early withdrawal tax.",
+          q: "Can I take money out early?",
+          a: "Usually yes, but taxes and often a 10% penalty apply before age 59 and a half, with some exceptions. Loans from the plan may be an option, check your plan rules.",
         },
       ]}
       related={[

@@ -1,49 +1,36 @@
 import ScientificCalculator from "@/components/calcs/math/scientific-calculator";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { BaseConversionVisualizerChart } from "@/components/flagship/math/editorial-charts/BaseConversionVisualizerChart";
 
 const PATH = "/calculators/math/scientific-calculator";
-const TITLE = "Scientific Calculator";
+const TITLE = "Scientific Calculator Online: Trig, Log and Roots";
 const DESCRIPTION =
-  "Free online scientific calculator. Calculate trigonometry (sin, cos, tan), logarithms (ln, log), powers, roots, factorials, permutations, combinations.";
+  "Free scientific calculator online, no ads. Solve sin, cos, tan, logs, powers, roots and factorials in degrees or radians, instantly.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const FAQ_ITEMS = [
   {
-    q: "What functions distinguish a scientific calculator from a basic calculator?",
-    a: "Unlike four-function arithmetic calculators, scientific calculators handle transcendental functions (trigonometric sin, cos, tan and inverses), logarithmic functions (natural ln, base-10 log), exponentiation, square/cube roots, factorials, combinations, permutations, and angle conversions.",
+    q: "Should I use degrees or radians?",
+    a: "School geometry usually uses degrees. Calculus and most programming use radians. Pick the mode here before you press sin, cos or tan, the answer changes with it.",
   },
   {
-    q: "What is the difference between Radian and Degree mode?",
-    a: "Degrees divide a full circle into 360 arbitrary segments, which is standard in surveying and navigation. Radians measure angles by arc length divided by radius (2π radians = 360°), which is mathematically essential for calculus because derivative formulas like d/dx(sin x) = cos x hold true only in radians.",
+    q: "What is the difference between log and ln?",
+    a: "Log usually means base 10, ln means base e, about 2.718. This calculator has both keys, so check which base your problem wants.",
   },
   {
-    q: "How does the Shunting-Yard algorithm parse algebraic order of operations (PEMDAS)?",
-    a: "Invented by Edsger Dijkstra in 1961, the Shunting-Yard algorithm uses an operator stack to convert standard human infix notation (e.g., 3 + 4 × 2) into Reverse Polish Notation (RPN, 3 4 2 × +), automatically enforcing multiplication and division precedence over addition and subtraction.",
+    q: "How do I calculate a square root or cube root?",
+    a: "Use the root key for square root, or raise the number to the power 1/3 for cube root. Enter it here to see the result instantly.",
   },
   {
-    q: "How do scientific calculators compute transcendental functions like sin and log?",
-    a: "Scientific calculators evaluate transcendental functions using the CORDIC (Coordinate Rotation Digital Computer) algorithm or Chebyshev polynomial approximations. CORDIC computes trigonometric and hyperbolic values using only addition, subtraction, bit-shifts, and a tiny lookup table.",
+    q: "What does factorial mean?",
+    a: "5 factorial, written 5!, is 5 x 4 x 3 x 2 x 1, which is 120. It counts arrangements, and the n! key here works it out for any whole number.",
   },
   {
-    q: "What do the memory buttons (MC, MR, M+, M-) do?",
-    a: "Memory buttons manage a persistent storage register: MC clears the memory register to zero, MR recalls the stored value onto the display, M+ adds the current displayed value to the memory register, and M- subtracts the displayed value from memory.",
-  },
-  {
-    q: "What is the difference between the natural logarithm (ln) and common logarithm (log)?",
-    a: "The natural logarithm (ln) uses Euler's mathematical constant e ≈ 2.71828 as its base, describing continuous compound growth and decay. The common logarithm (log) uses base 10, describing decimal orders of magnitude (such as the Richter earthquake scale and pH acidity).",
-  },
-  {
-    q: "Why does evaluating tan(90°) or tan(π/2) produce an error?",
-    a: "The tangent function is defined as tan(θ) = sin(θ) / cos(θ). At 90° (π/2 radians), cos(90°) = 0, causing division by zero. The function approaches positive infinity from the left and negative infinity from the right, creating a vertical asymptote.",
-  },
-  {
-    q: "What is Reverse Polish Notation (RPN) on vintage scientific calculators?",
-    a: "RPN is a postfix mathematical notation where operators follow their operands (e.g., typing '3 [ENTER] 4 +' instead of '3 + 4 ='). Championed by Hewlett-Packard scientific calculators (like the HP-35), RPN eliminates the need for parentheses and minimizes keystrokes.",
+    q: "Why does sin 30 give a different answer on my phone?",
+    a: "It is almost always the angle mode. Sin 30 degrees is 0.5, sin 30 radians is about minus 0.99. Set the mode here to match your question.",
   },
 ];
 
@@ -72,8 +59,13 @@ export default function Page() {
       category={{ href: "/pages/math", label: "Math" }}
       title="Scientific Calculator"
       intro="Advanced multi-function scientific calculator supporting trigonometry, logarithms, exponentiation, root radicals, combinatorics, and memory registers."
+      callout="A search answer can give one value. Here you can run the full expression, switch degrees or radians, and check each step yourself."
       description={DESCRIPTION}
       appCategory="UtilitiesApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-28"
+      exactFaq={true}
       mathExpression="f(x) Scientific Engine"
       related={RELATED_CALC}
       faq={FAQ_ITEMS}
@@ -202,7 +194,7 @@ export default function Page() {
 
           <h2>Related Mathematical and Computational Calculators</h2>
           <p>
-            To expand your analytical toolkit, explore our specialized <Link href="/calculators/math/scientific-notation-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">Scientific Notation Calculator</Link>, <Link href="/calculators/math/logarithm-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">Logarithm Calculator</Link>, <Link href="/calculators/math/exponent-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">Exponent Calculator</Link>, and <Link href="/calculators/math/square-root-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">Square Root Calculator</Link>.
+            To expand your analytical toolkit, explore our specialized <Link href="/calculators/math/scientific-notation-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">Scientific Notation Calculator</Link>, <Link href="/calculators/math/logarithm-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">Logarithm Calculator</Link>, <Link href="/calculators/math/exponent-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">Exponent Calculator</Link>, and <Link href="/calculators/math/square-root-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">Square Root Calculator</Link>. Students tracking college coursework can also use our <Link href="/calculators/education/gpa-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">GPA calculator</Link>.
           </p>
         
           <h2>The CORDIC Algorithm, IEEE 754 Double Precision & Transcendental Evaluation</h2>

@@ -4,10 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { RentVsBuyWealthChart } from "@/components/flagship/housing/editorial-charts/RentVsBuyWealthChart";
 
 const PATH = "/calculators/housing/rent-vs-buy-calculator";
-const TITLE = "Rent vs Buy Calculator: Breakeven Horizon & True Cost";
-const DESCRIPTION = "Free rent vs buy calculator. Compare 10-year net wealth, monthly housing costs, mortgage equity, and true breakeven year with zero signup.";
+const TITLE = "Rent vs Buy Calculator: Which Is Cheaper, and When?";
+const DESCRIPTION =
+  "Free rent vs buy calculator, no ads. Compare 10 year net wealth, monthly costs and the breakeven year before you decide.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -16,8 +17,35 @@ export default function Page() {
       category={{ href: "/pages/housing", label: "Housing & Building" }}
       title="Rent vs Buy Calculator"
       intro="Determine whether renting or buying builds more wealth over your planned timeline using real-world appreciation, equity amortization, and opportunity costs."
+      callout="A search answer can say buying builds equity. Here you enter rent, price and how long you will stay and see your own breakeven year."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-28"
+      exactFaq={true}
+      faq={[
+        {
+          q: "Is it cheaper to rent or buy?",
+          a: "It depends on price, rent, interest rate and how long you stay. Enter your numbers here, the breakeven year is the answer that matters.",
+        },
+        {
+          q: "What is the breakeven year?",
+          a: "The year when buying pulls ahead of renting after all costs. Staying past it usually favors buying, moving before it usually favors renting.",
+        },
+        {
+          q: "What buying costs do people forget?",
+          a: "Closing costs, property tax, insurance, maintenance and selling costs later. This comparison includes them so the result is honest.",
+        },
+        {
+          q: "How long should I plan to stay before buying?",
+          a: "Often at least 5 years, because early mortgage payments are mostly interest and transaction costs need time to spread out. Test your stay length here.",
+        },
+        {
+          q: "Is rent really throwing money away?",
+          a: "No. Rent buys flexibility and avoids repair and interest costs. In some markets renting and investing the difference comes out ahead, which this calculator can show.",
+        },
+      ]}
       mathExpression="Breakeven = Point where [Home Equity - Selling Costs] exceeds [Invested Down Payment & Rent Savings Portfolio]"
       related={[
         { href: "https://www.calcdigi.com/calculators/housing/home-affordability-calculator", icon: "🏡", name: "Home Affordability Calculator" },

@@ -1,43 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import ProfitMarginCalculatorComponent from "@/components/calcs/business/profit-margin-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { ProfitMarginWaterfallTiersChart } from "@/components/flagship/business/editorial-charts";
 
 const PATH = "/calculators/business/profit-margin-calculator";
-const TITLE = "Profit Margin Calculator";
+const TITLE = "Profit Margin Calculator: Gross, Operating and Net";
 const DESCRIPTION =
-  "Calculate Gross Margin, Operating Margin (EBIT), and Net Profit Margin percentages with comprehensive cost waterfall analysis and industry benchmark spreads.";
+  "Free profit margin calculator, no ads. Find gross, operating and net margin from revenue and costs, with industry benchmarks.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=profit-margin-calculator",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=profit-margin-calculator"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/business/roi-calculator", icon: "📈", name: "ROI Calculator (Return on Investment)" },
@@ -48,28 +20,24 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "What are the three primary profit margin tiers on corporate income statements?",
-    a: "The three standard tiers are: 1. Gross Profit Margin = (Revenue - COGS) / Revenue. 2. Operating Margin (EBIT Margin) = Operating Income / Revenue, reflecting core profitability after SG&A expenses. 3. Net Profit Margin = Net Income after taxes and interest / Revenue, representing bottom-line retained earnings.",
+    q: "How do I calculate profit margin?",
+    a: "Margin is profit divided by revenue, times 100. Revenue 100,000 with profit 15,000 is a 15% margin. Enter your numbers here for gross, operating and net.",
   },
   {
-    q: "How does a high gross margin enable higher customer acquisition spend?",
-    a: "Gross margin dictates how many cents of every revenue dollar remain to fund customer acquisition and operational expansion. A SaaS firm with an 85% gross margin can deploy $0.85 per revenue dollar into marketing, whereas a grocery retailer with a 20% gross margin can deploy only $0.20 before operating in the red.",
+    q: "What is the difference between margin and markup?",
+    a: "Margin is profit as a share of selling price. Markup is profit as a share of cost. A 50% markup is a 33% margin, they are not the same number.",
   },
   {
-    q: "What is an average healthy net profit margin across US small businesses?",
-    a: "While margins vary dramatically by industry sector, the median net profit margin across US small businesses typically sits between 7.0% and 10.0%. Retail and grocery operate on lean 2.0% to 5.0% margins, manufacturing averages 8.0% to 12.0%, and enterprise software often exceeds 20.0% to 25.0%.",
+    q: "What is a good profit margin?",
+    a: "It varies a lot by industry. Many businesses treat 10% net margin as healthy and 20% as strong, while grocery often runs far lower.",
   },
   {
-    q: "Why can an enterprise report strong operating profit yet negative net income?",
-    a: "A company can generate healthy operating profit (EBIT) yet post a net loss due to excessive debt service interest payments, non-operating asset write-downs, foreign currency losses, or heavy tax adjustments. Highly leveraged corporate acquisitions frequently suffer from this divergence.",
+    q: "Why is my gross margin fine but net margin low?",
+    a: "Operating costs, interest or tax are eating the profit below the gross line. Compare the three margins here to see where it leaks.",
   },
   {
-    q: "What is operating leverage and how does it expand profit margins?",
-    a: "Operating leverage is the degree to which a firm uses fixed costs in its operational structure. When fixed costs (such as software development or factory leases) are high relative to variable costs, incremental revenue growth generates disproportionately massive operating margin expansion once the break-even threshold is surpassed.",
-  },
-  {
-    q: "How does this profit margin model connect with capital expenditure ROI?",
-    a: "Expanding operating profit margins directly elevates returns on invested capital. Evaluating capital deployment efficiency alongside our ROI Calculator ensures asset additions enhance long-term shareholder value.",
+    q: "How do I improve profit margin?",
+    a: "Raise prices carefully, cut cost of goods, or reduce overhead. Small price rises often move margin more than equal cost cuts, test both here.",
   },
 ];
 
@@ -79,9 +47,15 @@ export default function ProfitMarginCalculatorPage() {
       path={PATH}
       category={{ href: "/pages/business", label: "Business & Entrepreneurship" }}
       title="Profit Margin Waterfall & Financial Analysis Calculator"
+      schemaName="Profit Margin Calculator"
       intro="Analyze Gross Profit Margin, Operating Margin (EBIT), and Net Profit Margin percentages across corporate revenue streams with comprehensive cost waterfall decompositions."
+      callout="A search answer can define margin. Here you enter revenue and costs and see gross, operating and net margin side by side."
       description={DESCRIPTION}
-      appCategory="UtilitiesApplication"
+      appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-28"
+      exactFaq={true}
       faq={FAQ_ITEMS}
       related={RELATED_CALCULATORS}
       article={
@@ -261,25 +235,8 @@ export default function ProfitMarginCalculatorPage() {
             </li>
           </ol>
 
-          <h2>Frequently Asked Questions</h2>
-          <div className="space-y-4">
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white">Why is EBITDA frequently preferred over Net Income in corporate valuations?</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
-                EBITDA (Earnings Before Interest, Taxes, Depreciation, and Amortization) neutralizes variations in capital structure (debt vs. equity), statutory tax jurisdictions, and historical accounting depreciation schedules, providing a standardized measure of normalized core operational cash generation across competing firms.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white">How does price elasticity directly impact operating profit margins?</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
-                If a product possesses inelastic demand, raising prices flows 100% directly to gross profit and operating profit without diminishing unit transaction volume. For products with high price elasticity, price hikes trigger volume contraction that can diminish overall dollar gross margin despite a higher unit percentage.
-              </p>
-            </div>
-          </div>
-
-
           <p>
-            In capital-intensive industrial enterprises, corporate controllers monitor Economic Value Added (EVA) alongside traditional accounting margins. EVA measures the true economic profit generated by subtracting the firm&apos;s total cost of capital from net operating profit after tax (NOPAT), verifying that reported profit margins exceed shareholder hurdle rate expectations.
+            In capital-intensive industrial enterprises, corporate controllers monitor Economic Value Added (EVA) alongside traditional accounting margins. EVA measures the true economic profit generated by subtracting the firm&apos;s total cost of capital from net operating profit after tax (NOPAT), verifying that reported profit margins exceed shareholder hurdle rate expectations. To model how retained business earnings compound over multiple years, use our <Link href="/calculators/finance/investment-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">investment calculator</Link>.
           </p>
 
           <h2>Authoritative Accounting Standards & Corporate Citations</h2>

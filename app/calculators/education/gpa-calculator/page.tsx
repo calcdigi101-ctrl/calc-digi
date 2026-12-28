@@ -1,45 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import GpaCalculatorComponent from "@/components/calcs/education/gpa-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { Formula } from "@/components/flagship/shell";
 import { GpaScaleWeightingComparisonChart } from "@/components/flagship/education/editorial-charts";
 import { StandardGpaScaleTable } from "@/components/calcs/education/StandardGpaScaleTable";
 
 const PATH = "/calculators/education/gpa-calculator";
-const CANONICAL_URL = "https://www.calcdigi.com/calculators/education/gpa-calculator";
-const TITLE = "College GPA Calculator: 4.0 Scale and Semester Grade Planner";
+const TITLE = "GPA Calculator: Semester and Cumulative GPA, Free";
 const DESCRIPTION =
-  "Calculate semester and cumulative college GPA on a weighted 4.0 scale with credit hour weightings and letter grade conversions.";
+  "Free GPA calculator, no ads. Work out semester and cumulative GPA on a 4.0 scale, with credit hours, letter grades and weighted classes.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: CANONICAL_URL },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: CANONICAL_URL,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=gpa-calculator",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=gpa-calculator"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/education/grade-calculator", icon: "📊", name: "Grade Calculator" },
@@ -50,32 +21,24 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "How do you calculate your cumulative GPA?",
-    a: "Multiply each course's grade point value (e.g., 4.0 for an A, 3.0 for a B) by its credit hours to find the quality points. Sum all quality points together and divide by your total attempted credit hours.",
+    q: "How do I calculate my GPA?",
+    a: "Multiply each grade point by its credit hours, add those up, then divide by total credit hours. Enter your courses here and it does the weighting for you.",
   },
   {
-    q: "What is the difference between Weighted and Unweighted GPA?",
-    a: "An unweighted GPA is measured on a standard 4.0 scale regardless of class difficulty. A weighted GPA accounts for advanced course rigor, awarding up to 4.5 for Honors courses and up to 5.0 for Advanced Placement (AP), International Baccalaureate (IB), or Dual Enrollment courses.",
+    q: "What is a good GPA?",
+    a: "On a 4.0 scale, 3.0 is a B average and 3.5 or above is strong for most programs. Your school may set its own cutoffs for honors or probation.",
   },
   {
-    q: "What letter grade is a 3.7 GPA?",
-    a: "On a standard 4.0 scale, a 3.7 GPA corresponds to an **A- minus** average, which represents a grade percentage between 90% and 92%.",
+    q: "Does a 3 credit class count more than a 1 credit class?",
+    a: "Yes. GPA is weighted by credit hours, so a 3 credit grade moves your GPA about three times as much as a 1 credit grade.",
   },
   {
-    q: "What is the mathematical difference between unweighted and weighted GPA?",
-    a: "An unweighted GPA measures academic achievement on a strict 4.0 scale regardless of course rigor, treating an A in standard physical education identically to an A in Advanced Placement (AP) Chemistry. Conversely, a weighted GPA awards an extra 0.5 quality points for Honors classes (4.5 max) and an extra 1.0 quality point for AP, International Baccalaureate (IB), or dual-enrollment college coursework (5.0 max), compensating students for undertaking rigorous collegiate-level curriculums.",
+    q: "How do I raise my cumulative GPA?",
+    a: "New grades move the average slowly when many credits are already done. Enter your current GPA, credits done and target here to see what grades you need.",
   },
   {
-    q: "How does a single failing or low grade impact cumulative GPA over time?",
-    a: "Cumulative GPA operates as a credit-weighted moving average. In a student's freshman year with only 30 completed credits, a single 3-credit F pulls down a 3.80 GPA to 3.42 (a 0.38-point drop). However, by senior year with 105 accumulated credits, that identical failing mark pulls the cumulative index down by only 0.10 points, illustrating how credit volume dampens marginal grade sensitivity.",
-  },
-  {
-    q: "Can a cumulative college GPA ever exceed 4.0?",
-    a: "In undergraduate collegiate institutions, official transcripts almost universally cap cumulative GPA at 4.00, meaning honors or graduate-level courses do not award bonus quality points toward the degree index. However, in secondary education (high schools), weighted GPAs frequently reach 4.60 or higher when students take exhaustive rosters of AP and IB coursework.",
-  },
-  {
-    q: "How are grades for repeated or retaken courses factored into GPA?",
-    a: "Institutional policies vary: under grade replacement policies, the university completely substitutes the new attempt's quality points into the cumulative calculation while recording the original attempt as an administrative note. Under grade averaging policies, both course attempts remain active in the denominator, requiring students to compute both credit blocks within the weighted credit summation.",
+    q: "Is an A+ worth more than an A?",
+    a: "At most schools both are 4.0, though some give 4.3 for an A+. Check your school scale, then pick the matching option here.",
   },
 ];
 
@@ -83,11 +46,17 @@ export default function GpaCalculatorPage() {
   return (
     <CalcPage
       path={PATH}
-      intro={DESCRIPTION}
+      intro="Calculate semester and cumulative college GPA on a weighted 4.0 scale with credit hour weightings and letter grade conversions."
+      callout="A search answer can explain the 4.0 scale. Here you enter your own grades and credit hours and see your exact semester and cumulative GPA."
       category={{ href: "/pages/education", label: "Education & School" }}
-      title={TITLE}
+      title="College GPA Calculator: 4.0 Scale and Semester Grade Planner"
+      schemaName="GPA Calculator"
       description={DESCRIPTION}
-      appCategory="EducationalApplication"
+      appCategory="EducationApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-28"
+      exactFaq={true}
       mathExpression="\\text{Cumulative GPA} = \\frac{\\sum (\\text{Grade Points} \\times \\text{Credit Hours})}{\\sum \\text{Total Credit Hours}}"
       related={RELATED_CALCULATORS}
       faq={FAQ_ITEMS}
@@ -258,7 +227,7 @@ export default function GpaCalculatorPage() {
 
         
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            University registrars also conduct comprehensive graduation clearance audits to verify that cumulative quality points satisfy both general university residency requirements and specific departmental major prerequisites before conferring formal Latin degree diplomas.
+            University registrars also conduct comprehensive graduation clearance audits to verify that cumulative quality points satisfy both general university residency requirements and specific departmental major prerequisites before conferring formal Latin degree diplomas. For STEM coursework requiring trigonometric, logarithmic, or exponential calculations alongside grade tracking, use our <Link href="/calculators/math/scientific-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">scientific calculator</Link>.
           </p>
 
         </>

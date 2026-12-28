@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { HomeAffordabilityCurveChart } from "@/components/flagship/housing/editorial-charts";
 
 const PATH = "/calculators/housing/home-affordability-calculator";
-const TITLE = "Home Affordability Calculator: How Much House?";
+const TITLE = "Home Affordability Calculator: How Much House? Free";
 const DESCRIPTION =
-  "Free home affordability calculator. Calculate maximum home purchase price based on gross annual income, monthly debts, 28/36 DTI ratio, and down payment.";
+  "Free home affordability calculator, no ads. See how much house you can afford by income, debts, down payment and the 28/36 rule.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,8 +17,35 @@ export default function Page() {
       category={{ href: "/pages/housing", label: "Housing & Building" }}
       title="Home Affordability Calculator"
       intro="Determine how much home you can afford based on gross household income, monthly debts, down payment, and Fannie Mae 28/36 debt-to-income benchmarks."
+      callout="A search answer can quote the 28/36 rule. Here you enter income, debts and down payment and see the price range that fits your budget."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-28"
+      exactFaq={true}
+      faq={[
+        {
+          q: "How much house can I afford?",
+          a: "Lenders often cap housing costs near 28% of gross monthly income and all debts near 36%. Enter your income and debts here for your price range.",
+        },
+        {
+          q: "What is the 28/36 rule?",
+          a: "Housing payment under 28% of gross income, and housing plus other debts under 36%. Staying inside both usually keeps the payment manageable.",
+        },
+        {
+          q: "Does a bigger down payment help?",
+          a: "Yes. It lowers the loan, the monthly payment and often removes mortgage insurance at 20% down. Try two down payment amounts here to compare.",
+        },
+        {
+          q: "What costs sit on top of the mortgage payment?",
+          a: "Property tax, home insurance, possible HOA fees and maintenance. Budget for all of them, not only principal and interest.",
+        },
+        {
+          q: "Should I buy at the top of my range?",
+          a: "The lender maximum is not a comfort target. A lower price leaves room for savings and surprises, so test a payment you could still carry in a bad month.",
+        },
+      ]}
       mathExpression="Max Housing Payment = Min(Gross Income * 0.28, (Gross Income * 0.36) - Debts)"
       related={[
         { href: "https://www.calcdigi.com/calculators/housing/rent-vs-buy-calculator", icon: "🔑", name: "Rent vs Buy Calculator" },

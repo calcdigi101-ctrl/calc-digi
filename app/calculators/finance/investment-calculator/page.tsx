@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { InvestmentPortfolioHorizonChart } from "@/components/flagship/finance/editorial-charts";
 
 const PATH = "/calculators/finance/investment-calculator";
-const TITLE = "Investment Calculator";
+const TITLE = "Investment Calculator: How Much Will It Grow? Free";
 const DESCRIPTION =
-  "Free investment calculator: project portfolio accumulation with recurring contributions, compound asset allocation returns, expense ratio fee erosion.";
+  "Free investment calculator, no ads. Project portfolio growth with monthly contributions, fees and inflation, year by year.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,8 +17,13 @@ export default function Page() {
       category={{ href: "/pages/finance", label: "Finance" }}
       title="Investment Calculator"
       intro="Simulate long-term investment portfolio accumulation. Model starting capital, periodic contributions, expected asset class returns, expense ratio drag, and inflation-adjusted real wealth."
+      callout="A search answer can quote average returns. Here you enter your amount, monthly contribution and years and see growth year by year."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-28"
+      exactFaq={true}
       mathExpression="FV = PV(1 + R)^t + PMT \\times \\left[ \\frac{(1 + R)^t - 1}{R} \\right]"
       article={
         <>
@@ -157,43 +162,31 @@ export default function Page() {
           <div className="space-y-3 pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
             <h3>Related Wealth Accumulation &amp; Financial Solvers</h3>
             <p>
-              Project retirement horizons with the <a href="/calculators/finance/retirement-calculator">Retirement Calculator</a>, evaluate compound interest curves via the <a href="/calculators/finance/compound-interest-calculator">Compound Interest Calculator</a>, track dividend compounding using the <a href="/calculators/finance/dividend-calculator">Dividend Calculator</a>, and model inflation decay via the <a href="/calculators/finance/inflation-calculator">Inflation Calculator</a>.
+              Project retirement horizons with the <a href="/calculators/finance/retirement-calculator">retirement calculator</a>, evaluate compound interest curves via the <a href="/calculators/finance/compound-interest-calculator">Compound Interest Calculator</a>, track dividend compounding using the <a href="/calculators/finance/dividend-calculator">Dividend Calculator</a>, and model inflation decay via the <a href="/calculators/finance/inflation-calculator">inflation calculator</a>.
             </p>
           </div>
         </>
       }
       faq={[
         {
-          q: "What is a realistic expected rate of return for a stock portfolio?",
-          a: "For a diversified broad-market equity portfolio (such as the S&P 500 or total global stock market index), historical long-term returns have averaged 9.5% to 10.5% nominal before inflation, or approximately 6.5% to 7.0% real return after subtracting purchasing power decay.",
+          q: "How much will my investment grow?",
+          a: "It depends on amount, monthly contributions, return and time. Enter yours here to see the year by year projection, with fees and inflation included.",
         },
         {
-          q: "How does an expense ratio affect my investment returns?",
-          a: "An expense ratio is deducted daily from your fund's net asset value. While a 1.00% fee may sound small, it compounds negatively over time, stripping away 20% to 35% of your final portfolio value over a 30-year investment horizon compared to a 0.05% low-cost index fund.",
+          q: "What return should I assume?",
+          a: "Long term stock market plans often use about 6 to 8% a year before inflation, with no guarantee. Try a lower rate here to stress test your plan.",
         },
         {
-          q: "What is the difference between active and passive investing?",
-          a: "Active investing attempts to beat the market through individual stock picking and market timing, typically incurring higher fees and taxes. Passive investing tracks a market benchmark index (like the S&P 500) at near-zero cost, historically outperforming active managers over 15+ years.",
+          q: "Why do fees matter so much?",
+          a: "A 1% yearly fee on a growing balance compounds against you. Over decades it can take a large share of final value, compare fee levels here.",
         },
         {
-          q: "How should asset allocation change as I approach retirement?",
-          a: "As retirement approaches, investors generally shift asset allocation from aggressive growth (80% to 90% equities) toward capital preservation and income (40% to 60% bonds and cash equivalents) to protect against sequence of returns risk.",
+          q: "Is monthly investing better than one lump sum?",
+          a: "Lump sum usually wins when markets rise, monthly investing is easier to stick with and spreads timing risk. Model your monthly amount here either way.",
         },
         {
-          q: "What is sequence of returns risk?",
-          a: "Sequence of returns risk is the danger that severe market downturns occur in the first few years of retirement when you begin withdrawing living expenses. Selling declining assets permanently impairs portfolio longevity, making defensive asset allocation critical near retirement.",
-        },
-        {
-          q: "Is dollar-cost averaging better than investing a lump sum?",
-          a: "Historically, lump-sum investing outperforms dollar-cost averaging roughly two-thirds of the time because markets trend upward. However, dollar-cost averaging provides behavioral peace of mind, preventing the emotional paralysis of trying to time market entries.",
-        },
-        {
-          q: "What are capital gains taxes and how do they impact investments?",
-          a: "Profits realized from selling investments held over one year are taxed at preferential long-term capital gains rates (0%, 15%, or 20% federally). Assets held under one year are taxed at higher ordinary income rates up to 37%. Tax-sheltered accounts (IRAs/401ks) eliminate immediate capital gains taxes.",
-        },
-        {
-          q: "How often should I rebalance my investment portfolio?",
-          a: "Most institutional advisors recommend rebalancing once annually, or whenever an asset class deviates by more than 5% from its target allocation percentage, restoring risk balance without generating unnecessary trading costs.",
+          q: "How does inflation change my result?",
+          a: "Inflation lowers what the final amount buys. This calculator can show the result in today money so the target stays realistic.",
         },
       ]}
       related={[

@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { FederalTaxBracketProgressiveCurveChart } from "@/components/flagship/finance/editorial-charts";
 
 const PATH = "/calculators/finance/tax-calculator";
-const TITLE = "Income Tax Calculator";
+const TITLE = "Income Tax Calculator: 2026 Brackets and Take-Home";
 const DESCRIPTION =
-  "Free federal income tax calculator: calculate marginal tax brackets, effective tax rates, standard deductions, FICA payroll withholdings, and take-home pay.";
+  "Free income tax calculator, no ads. See 2026 federal tax, your marginal and effective rate, FICA and take-home pay in seconds.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,9 +17,13 @@ export default function Page() {
       category={{ href: "/pages/finance", label: "Finance" }}
       title="Income Tax Calculator"
       intro="Calculate your exact federal income tax liability, marginal tax bracket, effective tax rate, and mandatory FICA payroll deductions under current IRS progressive tax schedules."
+      callout="A search answer can quote a bracket. Here you enter your own income and see your marginal rate, effective rate and take home pay together."
       description={DESCRIPTION}
       appCategory="FinanceApplication"
-      dateModifiedOverride="2026-12-13"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-28"
+      exactFaq={true}
       mathExpression="T_{\\text{fed}} = \\sum_{j=1}^{m} \\tau_j \\times \\max\\left(0, \\; \\min(Y_{\\text{taxable}}, U_j) - L_j\\right)"
       article={
         <>
@@ -134,43 +138,31 @@ export default function Page() {
           <div className="space-y-3 pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
             <h3>Related Payroll &amp; Income Solvers</h3>
             <p>
-              Calculate your net paycheck via the <a href="/calculators/finance/take-home-pay-calculator">Take-Home Pay Calculator</a>, evaluate gross earnings using the <a href="/calculators/finance/salary-calculator">Salary Calculator</a>, model self-employment taxes with the <a href="/calculators/finance/freelancer-tax-calculator">Freelancer Tax Calculator</a>, and audit sales tax liabilities using our <a href="/calculators/business/sales-tax-calculator">Sales Tax Calculator</a>.
+              Calculate your net paycheck via the <a href="/calculators/finance/take-home-pay-calculator">Take-Home Pay Calculator</a>, evaluate gross earnings using the <a href="/calculators/finance/salary-calculator">Salary Calculator</a>, plan pre-tax savings with our <a href="/calculators/finance/401k-calculator">401(k) calculator</a>, model long-term nest eggs on the <a href="/calculators/finance/retirement-calculator">retirement calculator</a>, and model self-employment taxes with the <a href="/calculators/finance/freelancer-tax-calculator">Freelancer Tax Calculator</a>.
             </p>
           </div>
         </>
       }
       faq={[
         {
-          q: "Does getting a raise ever result in less take-home pay due to a higher tax bracket?",
-          a: "No, never. In the US progressive tax system, only the dollars above the new bracket threshold are taxed at the higher marginal percentage. Every additional dollar you earn always increases your net take-home pay.",
+          q: "What is the difference between marginal and effective tax rate?",
+          a: "Marginal is the rate on your next dollar. Effective is total tax divided by total income, and it is almost always lower. Enter your income here to see both.",
         },
         {
-          q: "What is the difference between marginal tax rate and effective tax rate?",
-          a: "Your marginal tax rate is the highest bracket applied to your last dollar of income (e.g. 22%). Your effective tax rate is your total tax paid divided by your total income (e.g. 12.25%), reflecting your true overall tax burden.",
+          q: "Does a raise ever lower my take home pay?",
+          a: "No. Only the income inside the higher bracket is taxed at the higher rate, not all of it. A raise still leaves you with more after tax.",
         },
         {
-          q: "What is FICA tax and who pays it?",
-          a: "FICA stands for Federal Insurance Contributions Act. It consists of Social Security tax (6.2% up to the $184,500 wage base in 2026) and Medicare tax (1.45% uncapped). W-2 employees pay 7.65% from their paychecks, while employers pay a matching 7.65%.",
+          q: "What is FICA tax?",
+          a: "FICA covers Social Security and Medicare payroll tax, withheld from wages on top of federal income tax. This calculator shows it separately so take home pay is clear.",
         },
         {
-          q: "What are above-the-line tax deductions?",
-          a: "Above-the-line deductions reduce your gross income to arrive at Adjusted Gross Income (AGI). They can be claimed even if you take the standard deduction, and include HSA contributions, student loan interest (up to $2,500), and traditional IRA contributions.",
+          q: "How does the standard deduction help?",
+          a: "It lowers the income that gets taxed at all. Enter your income here and the deduction is applied before brackets are worked out.",
         },
         {
-          q: "What is the Alternative Minimum Tax (AMT)?",
-          a: "The AMT is a parallel tax system designed to ensure high-income taxpayers do not eliminate their tax liabilities through excessive deductions. It recalculates tax liability by disallowing certain deductions (like state taxes) and applies flat rates of 26% or 28%.",
-        },
-        {
-          q: "How can I lower my taxable income legally?",
-          a: "Max out pre-tax retirement contributions (Traditional 401(k) up to $24,500 in 2026), fund a Health Savings Account (HSA), utilize Flexible Spending Accounts (FSA), and claim all qualifying tax credits.",
-        },
-        {
-          q: "What happens if I under-withhold taxes during the year?",
-          a: "If you owe more than $1,000 at tax time and did not pay at least 90% of your current year tax or 100% of your prior year tax (110% for high earners), the IRS assesses an underpayment penalty under Form 2210.",
-        },
-        {
-          q: "Are state income taxes deductible on federal tax returns?",
-          a: "If you itemize deductions on Schedule A, you can deduct state income taxes (or sales taxes) and local property taxes up to the federal SALT cap of $10,000 per year ($5,000 if married filing separately).",
+          q: "Is this calculator exact for filing?",
+          a: "It is a close estimate for planning, not a tax return. Credits, state tax and special income can change the final bill, so confirm before filing.",
         },
       ]}
       related={[
