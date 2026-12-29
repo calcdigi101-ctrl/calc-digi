@@ -1,42 +1,14 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
 import DueDateCalculator from "@/components/calcs/baby/due-date-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { PregnancyMilestoneVisualizer } from "@/components/flagship/baby/editorial-charts";
 
 const PATH = "/calculators/baby/due-date-calculator";
-const TITLE = "Pregnancy Due Date Calculator: Estimate by LMP and Conception";
+const TITLE = "Pregnancy Due Date Calculator: When Is Baby Due?";
 const DESCRIPTION =
-  "Calculate your estimated due date (EDD) and pregnancy milestones accurately based on your last menstrual period (LMP) or conception date.";
+  "Free pregnancy due date calculator, no ads. Estimate your due date and milestones from your last period or conception date.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=due-date-calculator",
-        width: 1200, height: 630,
-        alt: "Pregnancy Due Date Calculator - CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=due-date-calculator"],
-    title: TITLE,
-    description: DESCRIPTION,
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/baby/baby-weight-percentile-calculator", icon: "⚖️", name: "Baby Weight Percentile Calculator" },
@@ -47,28 +19,24 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "How is an estimated date of delivery (EDD) medically calculated?",
-    a: "The standard clinical obstetric method applies Naegele's Rule: add 280 days (40 completed weeks) to the first day of your last menstrual period (LMP), adjusting for cycle lengths different from the standard 28-day cycle. If an early ultrasound crown-rump length (CRL) measurement before 14 weeks differs from LMP dating by more than 5 to 7 days, American College of Obstetricians and Gynecologists (ACOG) guidelines dictate re-dating the pregnancy to the ultrasound estimate.",
+    q: "How is a pregnancy due date calculated?",
+    a: "It is usually 280 days, or 40 weeks, from the first day of your last period. Enter that date here, with your cycle length, for your estimated due date.",
   },
   {
-    q: "What percentage of women give birth on their exact estimated due date?",
-    a: "Only approximately 4% to 5% of women deliver on their exact estimated due date. However, roughly 80% of healthy births occur within a two-week window before or after (between gestational weeks 38 and 42). Obstetricians treat your EDD as an anchor point for vital medical screenings and fetal growth tracking rather than an absolute deadline.",
+    q: "Will my baby arrive on the due date?",
+    a: "Only about 4 to 5% of babies arrive on the exact date. Most arrive within about two weeks either side, so treat it as a guide, not a deadline.",
   },
   {
-    q: "What defines preterm, early term, full term, and late term delivery?",
-    a: "According to strict ACOG and NICHD definitions: Preterm is delivery prior to 37 completed weeks (36 weeks 6 days); Early Term is 37 weeks 0 days through 38 weeks 6 days; Full Term is 39 weeks 0 days through 40 weeks 6 days (associated with lowest neonatal morbidity); Late Term is 41 weeks 0 days through 41 weeks 6 days; Post-Term is 42 weeks 0 days and beyond.",
+    q: "What if my cycle is not 28 days?",
+    a: "A longer cycle usually means later ovulation and a later due date. Enter your average cycle length here so the estimate adjusts for it.",
   },
   {
-    q: "How does irregular menstrual cycle length alter due date calculations?",
-    a: "Standard Naegele's rule assumes ovulation occurs on cycle day 14. If your average cycle is 35 days, ovulation occurs around day 21 (7 days later), shifting your estimated due date 7 days later. Conversely, a 24-day cycle shifts ovulation to day 10, bringing your estimated due date 4 days earlier. Our calculator integrates Parikh's mathematical formula to automatically compensate for your unique cycle length.",
+    q: "Can I calculate from the conception date?",
+    a: "Yes. If you know the conception date, add about 266 days. Enter it here and the calculator works out the due date and current week.",
   },
   {
-    q: "What warning symptoms warrant immediate emergency obstetric evaluation?",
-    a: "Seek emergency medical care immediately if you experience heavy vaginal bleeding (soaking a menstrual pad in an hour), severe continuous abdominal or shoulder pain, sudden severe facial/hand swelling accompanied by visual disturbances (flashing lights or scotoma), regular painful contractions before 37 weeks, persistent leakage of clear amniotic fluid, or a noticeable decrease in fetal kick movement after 28 weeks.",
-  },
-  {
-    q: "Can IVF embryo transfer dates provide an exact due date?",
-    a: "Yes. In vitro fertilization (IVF) provides the highest dating accuracy because fertilization or blastocyst transfer timing is precisely documented. For a 3-day embryo transfer, add 263 days to the transfer date; for a 5-day or 6-day blastocyst transfer, add 261 days to the transfer date.",
+    q: "When does an ultrasound change the due date?",
+    a: "An early ultrasound is the most accurate dating. If it differs enough from period dating, your clinician may move the due date to the scan estimate.",
   },
 ];
 
@@ -79,8 +47,13 @@ export default function DueDatePage() {
       category={{ href: "/pages/baby", label: "Baby & Parenting" }}
       title="Pregnancy Due Date Calculator"
       intro="Determine your estimated date of delivery (EDD), current gestational age, and fetal development milestones. Powered by clinical Naegele's rule with personalized cycle length adjustments."
+      callout="A search answer can explain 40 weeks. Here you enter your last period or conception date and see your due date and milestones."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-29"
+      exactFaq={true}
       faq={FAQ_ITEMS}
       related={RELATED_CALCULATORS}
       article={
@@ -199,7 +172,7 @@ export default function DueDatePage() {
             <li><strong>Folic Acid Supplementation:</strong> Ingest 400 to 800 mcg of folic acid daily during pre-conception and the first trimester to reduce neural tube defect risks by up to 70%.</li>
             <li><strong>Hydration and Hemoglobin Support:</strong> Maternal plasma volume expands by 45% during pregnancy. Maintain at least 2.5 to 3 liters of water daily and consume dietary iron to prevent physiological gestational anemia.</li>
             <li><strong>Nursery and Household Budgeting:</strong> Early preparation prevents financial strain. Structure your family finances with our <a href="/calculators/finance/budget-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">household budget calculator</a> and establish a liquidity buffer with our <a href="/calculators/finance/emergency-fund-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">emergency fund calculator</a> to accommodate upcoming delivery deductibles and future <a href="/calculators/baby/childcare-cost-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">childcare costs</a>.</li>
-            <li><strong>Fetal Kick Counting:</strong> From week 28 onward, monitor fetal movements daily during a quiet rest period. Feeling at least 10 distinct movements within a 2-hour window indicates reassuring fetal well-being.</li>
+            <li><strong>Fetal Kick Counting &amp; Cycle Tools:</strong> From week 28 onward, monitor fetal movements daily during a quiet rest period. To track cycle timing or count exact calendar spans between milestones, visit our <a href="/calculators/health/ovulation-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">ovulation calculator</a> and <a href="/calculators/datetime/date-difference-calculator" className="font-semibold text-blue-600 underline hover:text-blue-800 dark:text-blue-400">date difference calculator</a>.</li>
           </ul>
         </>
       }

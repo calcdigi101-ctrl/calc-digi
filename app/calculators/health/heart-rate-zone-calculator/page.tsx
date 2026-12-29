@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { HeartRateZoneSpectrumChart } from "@/components/flagship/health/editorial-charts";
 
 const PATH = "/calculators/health/heart-rate-zone-calculator";
-const TITLE = "Heart Rate Zone Calculator";
+const TITLE = "Heart Rate Zone Calculator: Find Your Zone 2, Free";
 const DESCRIPTION =
-  "Free heart rate zone calculator: determine target heart rate training zones for fat burning, Zone 2 aerobic endurance, lactate threshold, and VO2 max.";
+  "Free heart rate zone calculator, no ads. Find your 5 training zones, max heart rate and Zone 2 fat burning range by age.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 export default function Page() {
   return (
@@ -17,8 +17,35 @@ export default function Page() {
       category={{ href: "/pages/health", label: "Health & Fitness" }}
       title="Heart Rate Zone Calculator"
       intro="Accurately determine your five cardiovascular training zones, maximum heart rate (HRmax), and optimal Zone 2 fat-burning aerobic target using the clinically validated Karvonen Heart Rate Reserve (HRR) and Tanaka formulas."
+      callout="A search answer can quote a zone. Here you enter age and resting heart rate and see your own 5 zones in beats per minute."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-29"
+      exactFaq={true}
+      faq={[
+        {
+          q: "What is Zone 2 heart rate?",
+          a: "Zone 2 is about 60 to 70% of max heart rate, an easy aerobic pace where you can still talk in sentences. Enter age and resting rate here for your range.",
+        },
+        {
+          q: "How is max heart rate estimated?",
+          a: "A common estimate is 208 minus 0.7 times age. At 35 that is about 184 beats per minute. It is an estimate, real max varies person to person.",
+        },
+        {
+          q: "Why does resting heart rate matter?",
+          a: "Zones based on heart rate reserve use resting rate too, so fitter people get personal ranges. A 35 year old with resting 60 gets Zone 2 about 134 to 147.",
+        },
+        {
+          q: "What are the 5 heart rate zones?",
+          a: "Zone 1 recovery, Zone 2 aerobic base, Zone 3 tempo, Zone 4 threshold and Zone 5 max effort. Most easy training time belongs in Zone 2.",
+        },
+        {
+          q: "How much Zone 2 training is enough?",
+          a: "Many plans use 3 to 4 hours a week of easy Zone 2 work, built up slowly. Start with what you can repeat weekly and add time gradually.",
+        },
+      ]}
       mathExpression="Target HR = (HRmax - Resting HR) * Intensity % + Resting HR"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
@@ -199,7 +226,7 @@ export default function Page() {
           </ul>
           <h2>The 80/20 Polarized Training Model</h2>
           <p>
-            Endurance physiology research across Olympic athletes demonstrates that spending 80% of weekly training volume in low-intensity Zone 2 and 20% in high-intensity Zones 4 and 5 yields superior mitochondrial density and capillary growth compared to chronic &quot;moderate&quot; threshold training (Zone 3). Zone 2 builds the aerobic foundation while high-intensity intervals expand maximal stroke volume and VO2 max.
+            Endurance physiology research across Olympic athletes demonstrates that spending 80% of weekly training volume in low-intensity Zone 2 and 20% in high-intensity Zones 4 and 5 yields superior mitochondrial density and capillary growth compared to chronic &quot;moderate&quot; threshold training (Zone 3). Zone 2 builds the aerobic foundation while high-intensity intervals expand maximal stroke volume and VO2 max. Track your muscle preservation alongside endurance workouts using our <a href="/calculators/health/lean-body-mass-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">lean body mass calculator</a>.
           </p>
 
         </>

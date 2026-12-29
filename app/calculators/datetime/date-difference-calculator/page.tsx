@@ -1,43 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import DateDifferenceCalculatorComponent from "@/components/calcs/datetime/date-difference-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { CalendarDriftGregorianVsJulianChart } from "@/components/flagship/datetime/editorial-charts";
 
 const PATH = "/calculators/datetime/date-difference-calculator";
-const TITLE = "Date Difference Calculator";
+const TITLE = "Date Difference Calculator: Days Between Two Dates";
 const DESCRIPTION =
-  "Calculate exact days between two dates, elapsed weeks, months, business workdays, and explore astronomical Julian Day Number algorithms and Gregorian.";
+  "Free date difference calculator, no ads. Count exact days, weeks, months and business workdays between any two dates instantly.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=date-difference-calculator",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=date-difference-calculator"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/datetime/age-calculator", icon: "🎂", name: "Age Calculator" },
@@ -48,20 +20,24 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "How does the Julian Day Number (JDN) algorithm eliminate calendar irregularities?",
-    a: "The Julian Day Number (JDN) is an integer assigned to a whole solar day in a continuous count starting from January 1, 4713 BCE (proleptic Julian calendar). By converting civil Gregorian calendar dates into continuous astronomical integers, calculating the difference between two dates simplifies to a single subtraction (JDN_end - JDN_start), completely bypassing irregular month day counts, variable leap years, and calendar reform shifts.",
+    q: "How many days are between two dates?",
+    a: "Pick both dates here and it counts the exact days, including leap years. You also get weeks and months so the gap is easy to read.",
   },
   {
-    q: "What is the difference between inclusive and exclusive date counting?",
-    a: "Exclusive counting (standard civil convention) computes the exact elapsed duration: if you start on Monday and end on Tuesday, the elapsed span is exactly 1 day (Tuesday minus Monday). Inclusive counting counts both the starting anchor day and the ending anchor day: Monday and Tuesday together equal 2 active calendar days. Inclusive counting is universally used in legal statutes, vacation booking nights, and project sprints.",
+    q: "Does it count the start and end date?",
+    a: "Most counts measure the gap between dates, so Monday to Tuesday is 1 day. If you need both endpoints included, add 1 to the result.",
   },
   {
-    q: "Why do financial bond markets use 30/360 or Actual/Actual day count conventions?",
-    a: "In commercial fixed-income bond underwriting and interest rate swaps, financial institutions calculate interest accrual using standardized day-count conventions. The 30/360 European or US convention assumes every month has exactly 30 days and the year has 360 days to simplify coupon calculations. In contrast, sovereign Treasury bonds use Actual/Actual ICMA conventions, counting exact astronomical calendar days to reflect true capital opportunity cost.",
+    q: "How do I count business workdays only?",
+    a: "Use the workday result here, it leaves out Saturdays and Sundays. Public holidays vary by place, so subtract those yourself if they fall in the range.",
   },
   {
-    q: "How did the 1582 Gregorian calendar transition affect date differences across European borders?",
-    a: "When Pope Gregory XIII enacted the Gregorian calendar in October 1582, Catholic nations (Spain, Portugal, Italy, France) immediately skipped 10 days (October 4 was followed by October 15). However, Protestant Britain and its American colonies did not adopt the reform until September 1752 (dropping 11 days), and Russia adopted it in 1918 (dropping 13 days). Cross-border historical date calculations during those centuries require applying national adoption offset tables.",
+    q: "How many days are in a leap year?",
+    a: "A leap year has 366 days, with February 29 added. Years divisible by 4 are leap years, except most century years. This calculator handles it automatically.",
+  },
+  {
+    q: "How old am I in days?",
+    a: "Enter your birth date and today date here. The day count is your age in days, and weeks and months are shown beside it.",
   },
 ];
 
@@ -69,10 +45,16 @@ export default function DateDifferenceCalculatorPage() {
   return (
     <CalcPage
       path={PATH}
-      intro={DESCRIPTION}
+      intro="Calculate exact days between two dates, elapsed weeks, months, business workdays, and explore astronomical Julian Day Number algorithms and Gregorian."
+      callout="A search answer can count one gap. Here you pick any two dates and see days, weeks, months and workdays together."
       category={{ href: "/pages/datetime", label: "Date & Time" }}
-      title={TITLE}
+      title="Date Difference Calculator"
       description={DESCRIPTION}
+      appCategory="UtilitiesApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-29"
+      exactFaq={true}
       related={RELATED_CALCULATORS}
       faq={FAQ_ITEMS}
       article={
@@ -171,7 +153,7 @@ export default function DateDifferenceCalculatorPage() {
             In international travel and immigration law, calculating date differences is a critical legal compliance task. Under European Schengen Area visa rules, third-country nationals are restricted to 90 days within any rolling 180-day period. Overstaying by even a single calendar day results in substantial civil fines, entry bans, and deportation.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            In corporate project management, date differences establish the Total Slack (float) along critical path project networks (CPM). Whether tracking subscription billing periods, residential tenancy lease expiries, or clinical medication washout intervals, precise temporal arithmetic ensures flawless execution. Visit our centralized <Link href="/pages/datetime" className="text-emerald-600 dark:text-emerald-400 font-medium underline">Date &amp; Time directory</Link> and calculate milestone countdowns in our <Link href="/calculators/datetime/days-until-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">days until calculator</Link>.
+            In corporate project management, date differences establish the Total Slack (float) along critical path project networks (CPM). Whether tracking subscription billing periods, residential tenancy lease expiries, or clinical medication washout intervals, precise temporal arithmetic ensures flawless execution. For maternity and cycle date planning, use our <Link href="/calculators/baby/due-date-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">pregnancy due date calculator</Link> and <Link href="/calculators/health/ovulation-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ovulation calculator</Link>, or visit our centralized <Link href="/pages/datetime" className="text-emerald-600 dark:text-emerald-400 font-medium underline">Date &amp; Time directory</Link> and calculate milestone countdowns in our <Link href="/calculators/datetime/days-until-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">days until calculator</Link>.
           </p>
         
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

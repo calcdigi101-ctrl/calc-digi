@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { LbmCompositionSpectrumChart } from "@/components/flagship/health/editorial-charts/LbmCompositionSpectrumChart";
 
 const PATH = "/calculators/health/lean-body-mass-calculator";
-const TITLE = "Lean Body Mass Calculator";
+const TITLE = "Lean Body Mass Calculator: LBM and FFMI, Free";
 const DESCRIPTION =
-  "Calculate your lean body mass (LBM), fat mass, and Fat-Free Mass Index (FFMI) with clinical precision using Boer, James, and Hume formulas.";
+  "Free lean body mass calculator, no ads. Estimate LBM, fat mass and FFMI with Boer, James and Hume formulas in kg or lbs.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const FORMULA_COMPARISON_TABLE = [
   {
@@ -53,8 +53,35 @@ export default function LeanBodyMassPage() {
       category={{ href: "/pages/health", label: "Health & Fitness" }}
       title="Lean Body Mass Calculator"
       intro="Accurately determine your Lean Body Mass (LBM), skeletal muscle reserve, and Fat-Free Mass Index (FFMI) using the three clinical gold-standard equations: Boer, James, and Hume."
+      callout="A search answer can define lean mass. Here you enter height, weight and sex and see LBM, fat mass and FFMI together."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-29"
+      exactFaq={true}
+      faq={[
+        {
+          q: "What is lean body mass?",
+          a: "It is everything in your body that is not fat, including muscle, bone, organs and water. Enter height and weight here for an estimate in kg or lbs.",
+        },
+        {
+          q: "How is lean body mass calculated?",
+          a: "Formulas like Boer, James and Hume estimate it from height, weight and sex. They give slightly different answers, so this page shows them side by side.",
+        },
+        {
+          q: "What is FFMI?",
+          a: "Fat free mass index relates lean mass to height, like BMI but for lean tissue. Higher values usually mean more muscle for your height.",
+        },
+        {
+          q: "Is lean body mass the same as muscle mass?",
+          a: "No. Muscle is only part of lean mass, which also includes bone, organs and water. Lean mass is always higher than muscle mass alone.",
+        },
+        {
+          q: "Why track lean body mass while losing weight?",
+          a: "The goal is losing fat while keeping muscle. If lean mass holds steady as weight drops, the loss is mostly fat, which is what you want.",
+        },
+      ]}
       mathExpression="LBM_{Boer} = 0.407 \\cdot W + 0.267 \\cdot H - 19.2 \\;(\\text{male})"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
@@ -245,7 +272,7 @@ export default function LeanBodyMassPage() {
         <section className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
           <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Related Clinical &amp; Metabolic Companion Tools</h3>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Lean tissue mass is the primary driver of basal metabolic expenditure and physical performance. Contrast your lean mass against total adipose tissue with the <a href="/calculators/health/body-fat-calculator">Body Fat Calculator</a>, calculate resting caloric demand using the <a href="/calculators/health/bmr-calculator">BMR Calculator</a>, assess muscle hypertrophy targets with the <a href="/calculators/health/protein-intake-calculator">Protein Intake Calculator</a>, and determine frame-relative goals with our <a href="/calculators/health/ideal-weight-calculator">Ideal Weight Calculator</a>.
+            Lean tissue mass is the primary driver of basal metabolic expenditure and physical performance. Contrast your lean mass against total adipose tissue with the <a href="/calculators/health/body-fat-calculator">Body Fat Calculator</a>, calculate resting caloric demand using the <a href="/calculators/health/bmr-calculator">BMR Calculator</a>, assess muscle hypertrophy targets with the <a href="/calculators/health/protein-intake-calculator">Protein Intake Calculator</a>, set aerobic fat-burning training targets with our <a href="/calculators/health/heart-rate-zone-calculator">heart rate zone calculator</a>, and switch between pounds and kilograms in our <a href="/calculators/measurements/weight-converter">weight converter</a>.
           </p>
         </section>
               </>

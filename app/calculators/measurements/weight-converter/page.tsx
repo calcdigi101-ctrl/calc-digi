@@ -1,43 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import WeightConverterComponent from "@/components/calcs/measurements/weight-converter";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { MassWeightPlanetaryGravitationalChart } from "@/components/flagship/measurements/editorial-charts";
 
 const PATH = "/calculators/measurements/weight-converter";
-const TITLE = "Weight Converter: Pounds, Kilograms, Ounces, and Stone";
+const TITLE = "Weight Converter: lbs to kg, kg to lbs and Stone, Free";
 const DESCRIPTION =
-  "Convert weights instantly between pounds (lbs), kilograms (kg), ounces (oz), grams, and stone with real-time bidirectional accuracy.";
+  "Free weight converter, no ads. Convert pounds, kilograms, ounces, grams and stone both ways instantly, with exact conversion factors.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=weight-converter",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=weight-converter"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/measurements/length-converter", icon: "📏", name: "Length Converter" },
@@ -48,20 +20,24 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "What is the critical scientific distinction between mass and weight?",
-    a: "Mass represents the fundamental quantitative measure of an object's inertia and amount of matter, expressed in kilograms (kg) and invariant across the cosmos. Weight is the gravitational force exerted upon that mass by a planetary body, expressed in Newtons (N) per W = m × g. While an 80 kg person has an Earth weight of ~785 N (~176 lbf), their weight on the Moon drops to ~130 N (~29 lbf) while their mass remains exactly 80 kg.",
+    q: "How many pounds are in a kilogram?",
+    a: "One kilogram is about 2.2046 pounds. Enter your weight here to convert both ways with the exact factor, 1 pound equals 0.45359237 kilograms.",
   },
   {
-    q: "How is the kilogram defined in the revised SI system?",
-    a: "Prior to May 20, 2019, the kilogram was defined by the physical platinum-iridium cylinder (the International Prototype of the Kilogram, IPK) stored in Sèvres, France. Following the 2019 CGPM revision, the kilogram is defined by fixing the numerical value of the Planck constant h to exactly 6.62607015 × 10⁻³⁴ J·s, realized via Kibble balances.",
+    q: "How do I convert stone to kilograms?",
+    a: "One stone is 14 pounds, about 6.35 kilograms. So 10 stone is about 63.5 kilograms. Enter stones here for pounds and kilograms together.",
   },
   {
-    q: "What is the exact legal definition of an avoirdupois pound?",
-    a: "Under the 1959 International Yard and Pound Agreement, one international avoirdupois pound (lb) is legally defined as exactly 0.45359237 kilograms. This exact decimal terminates without recurring fractions, harmonizing trade standards across the English-speaking world.",
+    q: "How many ounces are in a pound?",
+    a: "There are 16 ounces in one pound. One ounce is about 28.35 grams, handy for recipes and parcel weights.",
   },
   {
-    q: "What is the difference between a metric ton, an Imperial long ton, and a US short ton?",
-    a: "A metric ton (tonne, t) equals exactly 1,000 kg (2,204.62 lbs). A US short ton equals 2,000 lbs (907.185 kg), commonly used in North American freight. A British Imperial long ton equals 2,240 lbs (1,016.047 kg), traditionally used in maritime displacement and commodities shipping.",
+    q: "Is a ton the same everywhere?",
+    a: "No. A metric tonne is 1,000 kilograms, a US short ton is 2,000 pounds, and a UK long ton is 2,240 pounds. Pick the right one here before converting.",
+  },
+  {
+    q: "Why does my weight look different in kg and lbs?",
+    a: "It is the same mass, just a different unit. A 70 kilogram person is about 154.3 pounds. Enter either number here and the other updates instantly.",
   },
 ];
 
@@ -69,10 +45,17 @@ export default function WeightConverterPage() {
   return (
     <CalcPage
       path={PATH}
-      intro={DESCRIPTION}
+      intro="Convert weights instantly between pounds (lbs), kilograms (kg), ounces (oz), grams, and stone with real-time bidirectional accuracy."
+      callout="A search answer can give one conversion. Here you enter any weight and see pounds, kilograms, ounces, grams and stone together."
       category={{ href: "/pages/measurements", label: "Measurements & Conversions" }}
-      title={TITLE}
+      title="Weight Converter: Pounds, Kilograms, Ounces, and Stone"
+      schemaName="Weight Converter"
       description={DESCRIPTION}
+      appCategory="UtilitiesApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-29"
+      exactFaq={true}
       related={RELATED_CALCULATORS}
       faq={FAQ_ITEMS}
       article={
@@ -187,7 +170,7 @@ export default function WeightConverterPage() {
             In everyday healthcare, tracking body mass in kilograms versus stones and pounds is common across international health databases. In the UK and Ireland, personal weight is traditionally quoted in stones (1 stone = 14 pounds = 6.3503 kg). In nutritional science, calculating macronutrient intake requires converting grams of protein, carbohydrates, and fats into dietary calories.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            In global maritime logistics, container vessels load standard twenty-foot equivalent units (TEU) governed by the International Maritime Organization (IMO) Safety of Life at Sea (SOLAS) Verified Gross Mass (VGM) rules, mandating certified weight certificates for all shipping containers prior to vessel stowage. For comprehensive unit conversions across all engineering and physical fields, explore our centralized <Link href="/pages/measurements" className="text-emerald-600 dark:text-emerald-400 font-medium underline">Measurements and Conversions hub</Link>.
+            In global maritime logistics, container vessels load standard twenty-foot equivalent units (TEU) governed by the International Maritime Organization (IMO) Safety of Life at Sea (SOLAS) Verified Gross Mass (VGM) rules, mandating certified weight certificates for all shipping containers prior to vessel stowage. For comprehensive unit conversions across all engineering and physical fields, explore our <Link href="/calculators/measurements/length-converter" className="text-emerald-600 dark:text-emerald-400 font-medium underline">length converter</Link> and centralized <Link href="/pages/measurements" className="text-emerald-600 dark:text-emerald-400 font-medium underline">Measurements and Conversions hub</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
