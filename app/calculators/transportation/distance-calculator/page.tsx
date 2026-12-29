@@ -1,30 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import DistanceCalculatorComponent from "@/components/calcs/transportation/distance-calculator";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { TransitModeSpeedDistanceMatrixChart } from "@/components/flagship/transportation/editorial-charts";
 
 const PATH = "/calculators/transportation/distance-calculator";
-const TITLE = "Distance Calculator: Travel Distance, Time, and Speed Formulas";
+const TITLE = "Distance Calculator: How Far and How Long to Drive?";
 const DESCRIPTION =
-  "Calculate travel distance, driving duration, and average speed using exact distance formula calculations and route speed metrics.";
+  "Free distance calculator, no ads. Work out travel distance, driving time and average speed for your trip in miles or kilometers.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [{ url: "https://www.calcdigi.com/api/og?type=calc&slug=distance-calculator", width: 1200, height: 630, alt: "Distance Calculator - CalcDigi" }],
-  },
-  twitter: { card: "summary_large_image",
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=distance-calculator"], title: TITLE, description: DESCRIPTION, creator: "@CalcDigi", site: "@CalcDigi" },
-};
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/transportation/fuel-cost-calculator", icon: "⛽", name: "Fuel Cost Calculator" },
@@ -35,39 +20,41 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    "q": "What is the difference between a statute mile, nautical mile, and kilometer?",
-    "a": "A statute mile (standard US road mile) equals exactly 5,280 feet or 1,609.344 meters. A nautical mile (used in aviation and maritime navigation) equals exactly 1,852 meters (approx 1.1508 statute miles), representing one minute of latitude arc along a meridian. A kilometer equals 1,000 meters (0.621371 statute miles)."
+    q: "How do I calculate travel time?",
+    a: "Divide distance by average speed. A 300 mile drive at 60 miles per hour takes 5 hours of driving, before stops. Enter yours here.",
   },
   {
-    "q": "How do airlines calculate flight block time versus actual flight time?",
-    "a": "\"Flight time\" represents the duration the aircraft is airborne from wheels-up takeoff to touchdown. \"Block time\" (gate-to-gate) begins when the aircraft pushes back from the departure gate and concludes when it parks at the arrival gate, encompassing pushback, engine start, taxiway queues, and runway taxiing."
+    q: "How do I find average speed?",
+    a: "Divide total distance by total time. If you covered 240 kilometers in 3 hours, average speed is 80 kilometers per hour, even if speed varied.",
   },
   {
-    "q": "Why does high-speed rail generate significantly lower CO2 emissions than flying?",
-    "a": "Electric high-speed trains draw power from national electric grids increasingly powered by renewables, nuclear, and hydro. Furthermore, steel wheels on steel rails exhibit minimal rolling friction, and trains carry hundreds of passengers per vehicle without expending fuel to lift mass to 35,000 feet."
+    q: "How far can I drive in 2 hours?",
+    a: "Multiply speed by time. At 65 miles per hour for 2 hours you cover about 130 miles. Enter speed and time here for miles or kilometers.",
   },
   {
-    "q": "How does vehicle speed affect highway travel fuel consumption?",
-    "a": "Because aerodynamic air drag increases with the square of speed, cruising at 80 mph consumes roughly 25% more fuel per mile than cruising at 65 mph, substantially accelerating fuel costs calculated in our{\" \"} fuel cost calculator ."
+    q: "Why is real driving time longer than the estimate?",
+    a: "Traffic, fuel stops, road works and slower stretches lower your true average speed. Add buffer time, especially on long trips.",
   },
   {
-    "q": "How does travel distance impact household moving budgets?",
-    "a": "In long-distance interstate moves, freight mileage dictates diesel fuel, driver line-haul rates, and lodging expenses modeled in our{\" \"} moving cost calculator ."
+    q: "Miles or kilometers, which should I use?",
+    a: "Use the unit your road signs and speedometer use. This calculator converts both ways, 1 mile is about 1.609 kilometers.",
   },
-  {
-    "q": "How does commute distance impact vehicle loan financing decisions?",
-    "a": "High-distance commuting rapidly exhausts warranty thresholds while accelerating depreciation, making short-term financing modeled in our{\" \"} car payment calculator {\" \"} vital to avoid negative equity."
-  }
 ];
 
 export default function DistanceCalculatorPage() {
   return (
     <CalcPage
       path={PATH}
-      intro={DESCRIPTION}
+      intro="Calculate travel distance, driving duration, and average speed using exact distance formula calculations and route speed metrics."
+      callout="A search answer can quote one trip. Here you enter distance and speed, or time, and see how far and how long together."
       category={{ href: "/pages/transportation", label: "Transportation & Travel" }}
       title="Distance Calculator"
       description={DESCRIPTION}
+      appCategory="UtilitiesApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-29"
+      exactFaq={true}
       faq={FAQ_ITEMS}
       related={RELATED_CALCULATORS}
       article={
@@ -80,11 +67,12 @@ export default function DistanceCalculatorPage() {
               Measuring long-distance journey duration requires distinguishing between nominal cruising speed and true door-to-door effective velocity. For trips under 300 miles, high-speed rail and personal driving frequently outperform commercial aviation when accounting for airport security check-in and boarding buffers. You can evaluate vehicular trip pacing in our{" "}
               <Link href="/calculators/transportation/speed-distance-time-calculator" className="font-medium underline hover:text-amber-900">
                 speed distance time calculator
-              </Link>{" "}
-              and fuel costs in the{" "}
+              </Link>,{" "}
               <Link href="/calculators/transportation/fuel-cost-calculator" className="font-medium underline hover:text-amber-900">
                 fuel cost calculator
-              </Link>.
+              </Link>, metric-to-imperial unit scales in the{" "}
+              <Link href="/calculators/measurements/length-converter" className="font-medium underline hover:text-amber-900">length converter</Link>, and multi-day trip dates in the{" "}
+              <Link href="/calculators/datetime/date-difference-calculator" className="font-medium underline hover:text-amber-900">date difference calculator</Link>.
             </p>
           </div>
 

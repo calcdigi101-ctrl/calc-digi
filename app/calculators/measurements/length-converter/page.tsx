@@ -1,43 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import LengthConverterComponent from "@/components/calcs/measurements/length-converter";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { LengthScaleDynamicRangeChart } from "@/components/flagship/measurements/editorial-charts";
 
 const PATH = "/calculators/measurements/length-converter";
-const TITLE = "Length Converter";
+const TITLE = "Length Converter: Feet to Meters, Inches and Miles";
 const DESCRIPTION =
-  "Convert meters, feet, inches, centimeters, kilometers, miles, and nautical leagues with exact SI dimensional constants and interactive scale modeling.";
+  "Free length converter, no ads. Convert meters, feet, inches, centimeters, kilometers and miles instantly with exact SI factors.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=length-converter",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=length-converter"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/measurements/weight-converter", icon: "⚖️", name: "Weight Converter" },
@@ -48,20 +20,24 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "What is the exact physical definition of the meter in modern metrology?",
-    a: "Under the International Bureau of Weights and Measures (BIPM) 1983 redefinition, the meter is defined by fundamental physical constants: the path length traveled by light in a vacuum during a time interval of exactly 1 / 299,792,458 of a second. This ties metric spatial measurement directly to the invariant universal speed of light rather than an arbitrary artifact bar.",
+    q: "How many centimeters are in an inch?",
+    a: "One inch is exactly 2.54 centimeters. So 10 inches is 25.4 centimeters. Enter inches here for feet, meters and miles too.",
   },
   {
-    q: "How is the international yard and inch legally defined relative to the metric system?",
-    a: "Under the 1959 International Yard and Pound Agreement signed by the United States, United Kingdom, Canada, Australia, New Zealand, and South Africa, the international yard was harmonized to exactly 0.9144 meters. Consequently, an international inch is legally defined as exactly 25.4 millimeters (0.0254 meters), and an international foot is exactly 0.3048 meters.",
+    q: "How do I convert feet and inches to centimeters?",
+    a: "Convert feet to inches first, add the extra inches, then multiply by 2.54. A height of 5 feet 10 inches is 70 inches, about 177.8 centimeters.",
   },
   {
-    q: "What is the functional difference between a statute mile and a nautical mile?",
-    a: "A statute mile (5,280 feet or exactly 1,609.344 meters) represents traditional land surveyor distance originating from the Roman mille passus. A nautical mile (NM or nmi) is internationally standardized at exactly 1,852 meters (approximately 6,076.12 feet), designed to correspond to one minute (1/60th of a degree) of latitude along any planetary meridian line.",
+    q: "How many kilometers are in a mile?",
+    a: "One mile is about 1.609 kilometers. So 10 miles is about 16.09 kilometers, useful for runs, drives and speed limits.",
   },
   {
-    q: "Why do engineering tolerances require high-precision dimensional conversion?",
-    a: "In precision aerospace, mechanical manufacturing, and semiconductor lithography, small rounding discrepancies compound across multi-part assemblies. For instance, converting 10,000 microinches to micrometers using an imprecise 25 mm factor yields cumulative positional errors that violate ISO 2768 clearance fits, leading to mechanical interference and premature bearing fatigue.",
+    q: "How many meters are in a foot?",
+    a: "One foot is exactly 0.3048 meters. Enter feet here to see meters and centimeters instantly, both ways.",
+  },
+  {
+    q: "What is a nautical mile?",
+    a: "A nautical mile is 1,852 meters, longer than a land mile at about 1,609 meters. Ships and planes use it, so pick the right mile here.",
   },
 ];
 
@@ -69,10 +45,16 @@ export default function LengthConverterPage() {
   return (
     <CalcPage
       path={PATH}
-      intro={DESCRIPTION}
+      intro="Convert meters, feet, inches, centimeters, kilometers, miles, and nautical leagues with exact SI dimensional constants and interactive scale modeling."
+      callout="A search answer can give one height. Here you enter any length and see feet, inches, meters, centimeters and miles together."
       category={{ href: "/pages/measurements", label: "Measurements & Conversions" }}
-      title={TITLE}
+      title="Length Converter"
       description={DESCRIPTION}
+      appCategory="UtilitiesApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-29"
+      exactFaq={true}
       related={RELATED_CALCULATORS}
       faq={FAQ_ITEMS}
       article={
@@ -195,7 +177,7 @@ export default function LengthConverterPage() {
             Beyond heavy industrial engineering, daily consumer life routinely involves cross-system translations. In residential architectural remodeling, sheet goods such as 4×8-foot drywall and plywood panels correspond to 1,219.2 mm × 2,438.4 mm, contrasting with standard continental metric modular boards of 1,200 mm × 2,400 mm. In competitive athletics, understanding that an Olympic 100-meter sprint equals 109.361 yards helps compare track-and-field metrics against traditional gridiron football combines.
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            When shipping commercial parcels overseas, dimensional weight calculations require multiplying length, width, and height before dividing by volumetric divisor constants. For related engineering and consumer tools, explore our full suite via the <Link href="/pages/measurements" className="text-emerald-600 dark:text-emerald-400 font-medium underline">Measurements &amp; Conversions hub</Link> or calculate academic dimensional analyses in our <Link href="/calculators/education/gpa-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">GPA calculator</Link> and <Link href="/calculators/math/percentage-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage calculator</Link>.
+            When shipping commercial parcels overseas, dimensional weight calculations require multiplying length, width, and height before dividing by volumetric divisor constants. For related engineering and consumer tools, check parcel weights with our <Link href="/calculators/measurements/weight-converter" className="text-emerald-600 dark:text-emerald-400 font-medium underline">weight converter</Link>, plan driving routes on our <Link href="/calculators/transportation/distance-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">distance calculator</Link>, or explore our full suite via the <Link href="/pages/measurements" className="text-emerald-600 dark:text-emerald-400 font-medium underline">Measurements &amp; Conversions hub</Link> or calculate academic dimensional analyses in our <Link href="/calculators/education/gpa-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">GPA calculator</Link> and <Link href="/calculators/math/percentage-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">percentage calculator</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

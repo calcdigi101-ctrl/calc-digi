@@ -1,43 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import VolumeConverterComponent from "@/components/calcs/measurements/volume-converter";
-import { CalcPage } from "@/components/flagship/CalcPage";
+import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { VolumeMetricImperialVolumetricRatioChart } from "@/components/flagship/measurements/editorial-charts";
 
 const PATH = "/calculators/measurements/volume-converter";
-const TITLE = "Volume Converter: Gallons, Liters, Cups, and Fluid Ounces";
+const TITLE = "Volume Converter: Gallons to Liters, Cups and fl oz";
 const DESCRIPTION =
-  "Convert liquid and dry volume measurements between gallons, liters, milliliters, cups, tablespoons, and fluid ounces instantly.";
+  "Free volume converter, no ads. Convert gallons, liters, milliliters, cups, tablespoons and fluid ounces instantly, US and UK units.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-    url: PATH,
-    siteName: "CalcDigi",
-    images: [
-      {
-        url: "https://www.calcdigi.com/api/og?type=calc&slug=volume-converter",
-        width: 1200,
-        height: 630,
-        alt: "CalcDigi",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://www.calcdigi.com/api/og?type=calc&slug=volume-converter"],
-    creator: "@CalcDigi",
-    site: "@CalcDigi",
-  },
-};
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const RELATED_CALCULATORS = [
   { href: "https://www.calcdigi.com/calculators/measurements/length-converter", icon: "📏", name: "Length Converter" },
@@ -48,20 +20,24 @@ const RELATED_CALCULATORS = [
 
 const FAQ_ITEMS = [
   {
-    q: "Why is a British Imperial gallon significantly larger than a US customary gallon?",
-    a: "Under the British Weights and Measures Act of 1824, the Imperial gallon was standardized as the exact volume occupied by 10 pounds of distilled water at 62°F, equaling exactly 4.54609 liters (277.42 cubic inches). The US gallon retained the earlier British Queen Anne wine gallon of 1707, defined as exactly 231 cubic inches (3.78541 liters). As a result, the Imperial gallon is approximately 20% larger than the US gallon.",
+    q: "How many liters are in a US gallon?",
+    a: "One US gallon is about 3.785 liters. A UK imperial gallon is bigger, about 4.546 liters, so check which gallon your recipe or tank uses.",
   },
   {
-    q: "How are fluid ounces defined in the US versus British Imperial systems?",
-    a: "In the US customary system, 1 gallon contains 128 US fluid ounces, making 1 US fl oz equal to 29.5735 mL. In the British Imperial system, 1 Imperial gallon contains 160 Imperial fluid ounces, making 1 Imperial fl oz equal to 28.4131 mL. Thus, while an Imperial gallon is larger, an individual Imperial fluid ounce is about 4% smaller than a US fluid ounce.",
+    q: "How many cups are in a liter?",
+    a: "About 4.23 US cups. One US cup is about 237 milliliters. Enter liters here to get cups, fluid ounces and tablespoons together.",
   },
   {
-    q: "What is the exact cubic relationship between a liter and a cubic meter?",
-    a: "The liter (L) is officially accepted for use with the SI system and is defined as exactly 1 cubic decimeter (1 dm³). Since 1 meter equals 10 decimeters, 1 cubic meter (m³) contains exactly 10 × 10 × 10 = 1,000 liters. Conversely, 1 milliliter (mL) equals exactly 1 cubic centimeter (1 cm³ or cc).",
+    q: "How many tablespoons are in a cup?",
+    a: "There are 16 tablespoons in one US cup, and 3 teaspoons in one tablespoon. This converter handles the small kitchen units too.",
   },
   {
-    q: "What is a standard petroleum barrel (bbl) and how many gallons does it contain?",
-    a: "In global oil commodities trading, a standard oil barrel (bbl) is legally fixed at exactly 42 US gallons (approximately 158.987 liters or 34.97 Imperial gallons). This standard originated in the early Pennsylvania oil boom of the 1860s, using 42-gallon whiskey barrels to account for transit spillage.",
+    q: "What is the difference between fluid ounces and ounces?",
+    a: "Fluid ounces measure volume, ounces measure weight. They only match for water, so do not swap them for flour or oil.",
+  },
+  {
+    q: "How do I convert milliliters to fluid ounces?",
+    a: "Divide milliliters by about 29.57. So 500 milliliters is about 16.9 fluid ounces. Enter it here for the exact number.",
   },
 ];
 
@@ -69,10 +45,17 @@ export default function VolumeConverterPage() {
   return (
     <CalcPage
       path={PATH}
-      intro={DESCRIPTION}
+      intro="Convert liquid and dry volume measurements between gallons, liters, milliliters, cups, tablespoons, and fluid ounces instantly."
+      callout="A search answer can quote one gallon. Here you enter your amount and see liters, cups, fluid ounces and tablespoons at once."
       category={{ href: "/pages/measurements", label: "Measurements & Conversions" }}
-      title={TITLE}
+      title="Volume Converter: Gallons, Liters, Cups, and Fluid Ounces"
+      schemaName="Volume Converter"
       description={DESCRIPTION}
+      appCategory="UtilitiesApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-29"
+      exactFaq={true}
       related={RELATED_CALCULATORS}
       faq={FAQ_ITEMS}
       article={
@@ -176,7 +159,7 @@ export default function VolumeConverterPage() {
             In chemical plants and HVAC water chillers, volumetric flow rate Q represents fluid volume passing through a conduit cross-section per unit time: Q = A × v, where A is internal pipe area and v is mean flow velocity. Common engineering flow units include cubic meters per hour (m³/h), liters per minute (L/min), and gallons per minute (GPM).
           </p>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
-            Maintaining fluid velocity within optimal bounds (typically 1.5 to 2.5 m/s for pumped water) prevents excessive pipe friction, pipe erosion, and water hammer surges. You can evaluate linear pipe runs in our <Link href="/calculators/measurements/length-converter" className="text-emerald-600 dark:text-emerald-400 font-medium underline">length converter</Link> and calculate flow ratios in the <Link href="/calculators/math/ratio-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ratio calculator</Link>.
+            Maintaining fluid velocity within optimal bounds (typically 1.5 to 2.5 m/s for pumped water) prevents excessive pipe friction, pipe erosion, and water hammer surges. You can evaluate linear pipe runs in our <Link href="/calculators/measurements/length-converter" className="text-emerald-600 dark:text-emerald-400 font-medium underline">length converter</Link> and calculate flow ratios in the <Link href="/calculators/math/ratio-calculator" className="text-emerald-600 dark:text-emerald-400 font-medium underline">ratio calculator</Link>, or translate liquid volumes into mass using our <Link href="/calculators/measurements/weight-converter" className="text-emerald-600 dark:text-emerald-400 font-medium underline">weight converter</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">

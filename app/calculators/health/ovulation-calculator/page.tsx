@@ -4,11 +4,11 @@ import { DataTable, Formula } from "@/components/flagship/shell";
 import { MenstrualHormonePhaseChart } from "@/components/flagship/health/editorial-charts/MenstrualHormonePhaseChart";
 
 const PATH = "/calculators/health/ovulation-calculator";
-const TITLE = "Ovulation Calculator";
+const TITLE = "Ovulation Calculator: Fertile Window and Peak Days";
 const DESCRIPTION =
-  "Calculate your exact ovulation day, 6-day fertile window, and peak conception dates. Track luteal phase duration, cervical mucus biomarkers, and hormone shifts.";
+  "Free ovulation calculator, no ads. Find your ovulation day, 6 day fertile window and peak conception dates from your cycle.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const CONCEPTION_PROBABILITY_TABLE = [
   { cycleTiming: "5 Days Before Ovulation (Day -5)", conceptionOdds: "4% – 5%", biologicalState: "Sperm must survive in crypts of cervix; depends on early fertile mucus." },
@@ -48,8 +48,35 @@ export default function OvulationPage() {
       category={{ href: "/pages/health", label: "Health & Fitness" }}
       title="Ovulation Calculator"
       intro="Determine your precise day of ovulation, peak 6-day fertile window, and conception probabilities using evidence-based reproductive endocrinology calibrated to your unique menstrual cycle."
+      callout="A search answer can name day 14. Here you enter your last period and cycle length and see your fertile window and peak days."
       description={DESCRIPTION}
       appCategory="HealthApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-29"
+      exactFaq={true}
+      faq={[
+        {
+          q: "When do I ovulate?",
+          a: "In a 28 day cycle ovulation is usually around day 14, about 14 days before the next period. Enter your last period and cycle length here for your dates.",
+        },
+        {
+          q: "What is the fertile window?",
+          a: "It is about 6 days, the 5 days before ovulation plus ovulation day itself, because sperm can survive several days. Peak days are just before ovulation.",
+        },
+        {
+          q: "What if my cycle is irregular?",
+          a: "Estimates get less certain. Use your average cycle length here, and track signs like basal temperature or ovulation tests to narrow the window.",
+        },
+        {
+          q: "How long does the egg survive?",
+          a: "About 12 to 24 hours after ovulation. That is why the days before ovulation matter most for conception timing.",
+        },
+        {
+          q: "Can this calculator guarantee pregnancy or prevent it?",
+          a: "No. It estimates timing from cycle dates only. For planning or avoiding pregnancy, talk to a clinician about methods that fit you.",
+        },
+      ]}
       mathExpression="\\text{Ovulation Day} = \\text{LMP} + (\\text{Cycle Length} - \\text{Luteal Phase (14 days)})"
       related={[
         { href: "https://www.calcdigi.com/calculators/health/bmi-calculator", icon: "⚖️", name: "BMI Calculator (Body Mass Index)" },
@@ -229,7 +256,7 @@ export default function OvulationPage() {
         <section className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
           <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Related Clinical &amp; Metabolic Companion Tools</h3>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Ovulation timing forms the foundation of family planning and reproductive wellness. Model cycle lengths and luteal phase variations with our <a href="/calculators/health/period-calculator">Period Calculator</a>, evaluate cumulative conception probability with the <a href="/calculators/health/fertility-calculator">Fertility Calculator</a>, and compute estimated milestones using the <a href="/calculators/baby/due-date-calculator">Pregnancy Due Date Calculator</a>.
+            Ovulation timing forms the foundation of family planning and reproductive wellness. Model cycle lengths and luteal phase variations with our <a href="/calculators/health/period-calculator">Period Calculator</a>, evaluate cumulative conception probability with the <a href="/calculators/health/fertility-calculator">Fertility Calculator</a>, compute estimated milestones using the <a href="/calculators/baby/due-date-calculator">pregnancy due date calculator</a>, and count exact calendar days between cycle dates on our <a href="/calculators/datetime/date-difference-calculator">date difference calculator</a>.
           </p>
         </section>
               </>

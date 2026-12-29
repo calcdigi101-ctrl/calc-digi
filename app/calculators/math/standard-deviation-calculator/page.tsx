@@ -1,49 +1,36 @@
 import StandardDeviationCalculator from "@/components/calcs/math/standard-deviation-calculator";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CalcPage, calcMetadata } from "@/components/flagship/CalcPage";
 import { DataTable, Formula } from "@/components/flagship/shell";
 import { NormalDistributionVisualizerChart } from "@/components/flagship/math/editorial-charts/NormalDistributionVisualizerChart";
 
 const PATH = "/calculators/math/standard-deviation-calculator";
-const TITLE = "Standard Deviation Calculator: Sample and Population Steps";
+const TITLE = "Standard Deviation Calculator: Sample and Population";
 const DESCRIPTION =
-  "Calculate sample and population standard deviation, variance, and mean with step-by-step mathematical working and normal distribution guides.";
+  "Free standard deviation calculator, no ads. Find sample and population deviation, variance and mean with step by step working.";
 
-export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION);
+export const metadata = calcMetadata(PATH, TITLE, DESCRIPTION, { absoluteTitle: true });
 
 const FAQ_ITEMS = [
   {
-    q: "What is standard deviation in statistics?",
-    a: "Standard deviation is a fundamental statistical metric measuring the degree of dispersion, spread, or variability of data points around their arithmetic mean. A low standard deviation indicates that data points cluster tightly near the mean, while a high standard deviation reflects greater dispersion and volatility.",
+    q: "What does standard deviation tell me?",
+    a: "It tells how spread out numbers are around the mean. A small value means numbers sit close together, a large value means they vary a lot.",
   },
   {
-    q: "What is the difference between sample and population standard deviation?",
-    a: "Population standard deviation (σ) is used when analyzing every individual member of an entire group, dividing the sum of squared deviations by N. Sample standard deviation (s) is used when estimating parameters from a representative subset, dividing by (n − 1) - known as Bessel's correction - to eliminate negative bias.",
+    q: "Sample or population, which one do I use?",
+    a: "Use population when your list is the whole group. Use sample when your list is only part of a bigger group, it divides by one less to correct the estimate.",
   },
   {
-    q: "Why do we divide by (n − 1) instead of n for sample standard deviation?",
-    a: "Because the sample mean is calculated from the sample itself rather than the true population mean, sample observations cluster slightly closer to the sample mean than to the true mean. Dividing by n systematically underestimates true population variance. Bessel's correction (n − 1) produces an unbiased estimator.",
+    q: "How is standard deviation calculated?",
+    a: "Find the mean, subtract it from each number, square those gaps, average them for variance, then take the square root. Paste your numbers here to see each step.",
   },
   {
-    q: "What is the Empirical Rule (68-95-99.7 Rule)?",
-    a: "In a normal (Gaussian) distribution: approximately 68.27% of observations fall within ±1 standard deviation of the mean (μ ± 1σ), approximately 95.45% fall within ±2 standard deviations (μ ± 2σ), and approximately 99.73% fall within ±3 standard deviations (μ ± 3σ).",
+    q: "What is variance?",
+    a: "Variance is standard deviation squared. It is in squared units, so deviation is usually easier to read because it is back in the original unit.",
   },
   {
-    q: "Can standard deviation be negative?",
-    a: "No. Standard deviation can never be negative. Because it is computed as the principal square root of the variance (which is the average of non-negative squared deviations), standard deviation is always ≥ 0. A value of 0 occurs only if every observation in the dataset is identical.",
-  },
-  {
-    q: "How does standard deviation relate to variance?",
-    a: "Standard deviation is simply the square root of variance: s = √s² or σ = √σ². While variance is expressed in squared units (e.g., dollars squared, centimeters squared), standard deviation restores the measurement to the original physical units of the dataset.",
-  },
-  {
-    q: "What is the standard error of the mean (SEM)?",
-    a: "The standard error of the mean measures the sampling variability of the sample mean itself across repeated samples: SEM = s ÷ √n. As sample size n increases, the standard error decreases, reflecting greater estimation precision.",
-  },
-  {
-    q: "How does standard deviation measure investment risk?",
-    a: "In finance and modern portfolio theory, annualized standard deviation represents asset volatility. A stock with a standard deviation of 25% experiences far larger price swings and downside risk than a bond portfolio with a standard deviation of 4%.",
+    q: "Can standard deviation be zero?",
+    a: "Yes, only when every number is identical, so there is no spread at all. Any difference between values makes it greater than zero.",
   },
 ];
 
@@ -76,8 +63,13 @@ export default function Page() {
       category={{ href: "/pages/math", label: "Math" }}
       title="Standard Deviation Calculator"
       intro="Calculate sample and population standard deviation, variance, mean, and sum of squared deviations for any dataset with step-by-step mathematical solutions."
+      callout="A search answer can define deviation. Here you paste your numbers and see mean, variance and both deviation types with working."
       description={DESCRIPTION}
       appCategory="UtilitiesApplication"
+      preserveAppCategory={true}
+      operatingSystemOverride="Any"
+      dateModifiedOverride="2026-12-29"
+      exactFaq={true}
       mathExpression="s = sqrt( sum(x_i - mean)^2 / (n - 1) )"
       related={RELATED}
       faq={FAQ_ITEMS}
@@ -200,7 +192,7 @@ export default function Page() {
 
           <h2>Empirical Three-Sigma Rule & Kurtosis Characteristics</h2>
           <p>
-            Under the classical empirical three-sigma rule (68-95-99.7 rule), approximately 68.27% of observations in a normal Gaussian distribution fall within one standard deviation of the mean, 95.45% within two standard deviations, and 99.73% within three standard deviations. In financial econometrics, leptokurtic fat-tailed distributions exhibit higher kurtosis than Gaussian bell curves, indicating elevated risk of extreme tail market events.
+            Under the classical empirical three-sigma rule (68-95-99.7 rule), approximately 68.27% of observations in a normal Gaussian distribution fall within one standard deviation of the mean, 95.45% within two standard deviations, and 99.73% within three standard deviations. In financial econometrics, leptokurtic fat-tailed distributions exhibit higher kurtosis than Gaussian bell curves, indicating elevated risk of extreme tail market events. When preparing time-series intervals across dates, pair datasets with our <Link href="/calculators/datetime/date-difference-calculator" className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 underline underline-offset-2">date difference calculator</Link>.
           </p>
 </>
       }
